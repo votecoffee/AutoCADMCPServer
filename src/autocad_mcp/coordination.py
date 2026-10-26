@@ -112,11 +112,14 @@ class Coordinator:
             else contextlib.nullcontext()
         ):
             with self.pool("workers", self.workers, timeout, cancelled=cancelled):
-                _worker_leases.held = {**held, self.scope: native}
-                try:
-                    yield
-                finally:
-                    _worker_leases.held = held
+                from .frontdoor_limits import drawing_budget
+
+                with drawing_budget(self):
+                    _worker_leases.held = {**held, self.scope: native}
+                    try:
+                        yield
+                    finally:
+                        _worker_leases.held = held
 
 
 class RequestScheduler:
@@ -130,8 +133,12 @@ class RequestScheduler:
         self.pending = self.active = self.pending_controls = self.completed = self.rejected = 0
 
     def status(self):
+        from .frontdoor_limits import budget_status
+
+        memory = budget_status(reclaim=True)
         with self.guard:
             return {
+                "frontdoor_memory": memory,
                 "max_active_requests_per_process": self.workers,
                 "max_queued_requests_per_process": self.queued,
                 "active": self.active,

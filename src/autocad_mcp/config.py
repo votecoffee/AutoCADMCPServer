@@ -26,10 +26,10 @@ class Config:
     max_pages: int = 2000
     max_concurrent_requests: int = 4
     max_queued_requests: int = 32
-    max_worker_processes: int = 4
+    max_worker_processes: int = 2
     max_oda_processes: int = 1
     max_server_instances: int = 2
-    max_frontdoor_instances: int = 4
+    max_frontdoor_instances: int = 20
     max_index_jobs: int = 8
     lock_timeout_seconds: int = 180
     execution_profile: str = PROFILE
@@ -67,10 +67,10 @@ class Config:
         for key, default, low, high in (
             ("max_concurrent_requests", 4, 1, 32),
             ("max_queued_requests", 32, 0, 1024),
-            ("max_worker_processes", 4, 1, 16),
+            ("max_worker_processes", 2, 1, 16),
             ("max_oda_processes", 1, 1, 4),
             ("max_server_instances", 2, 1, 8),
-            ("max_frontdoor_instances", 4, 1, 4),
+            ("max_frontdoor_instances", 20, 1, 20),
             ("max_index_jobs", 8, 1, 32),
             ("lock_timeout_seconds", 180, 1, 600),
         ):

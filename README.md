@@ -12,13 +12,16 @@ The default is **direct standalone offline** on Windows: local PDF/DXF and Elect
 
 The current implementation provides 38 tools, revision/hash-pinned workflow guidance, bounded background index jobs, chunked artifact reads and durable request receipts. Windows workers use app-owned Job Objects and creation-checked resource records. Stdio lifetime monitoring retains the original client pipe before SDK descriptor diversion; numerical libraries are limited to one numerical thread per app/worker process. See the [implementation guide](docs/implementation.md) for responsibilities and limits.
 
-Offline chats use up to four lightweight frontdoors. Status and guidance remain available
-when the shared drawing-worker pool is busy; drawing work acquires capacity per operation.
+Offline chats can admit up to twenty metadata frontdoors with a 128 MiB job budget.
+Two shared drawing workers and two memory-expansion reservations keep drawing work
+separate from idle connections. High memory or uncertain cleanup retains its reservation;
+status and guidance remain available while drawing work is busy. New connection leases
+last through OS exit; older generations and console helpers are accounted separately.
 The stable runtime freshly verifies and retains sharing leases on loaded code/assets,
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1026.90437**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.90437`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. Source/package verification does not establish installed or native acceptance.
+Current source release: **26.1026.145810**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.145810`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. The twenty-connection policy is source preparation; source/package verification does not establish installed, simultaneous-client or native acceptance.
 
 ## Table of Contents
 
@@ -188,7 +191,7 @@ This registers `autocad@autocad-local` using the Codex CLI after the verified fr
 
 Use a new local chat or reload the plugin connection to discover the current tools after installation. The local Codex CLI must be available. `python scripts/install_plugin.py --prepare-only` creates the local package without changing Codex registration. Packaging follows [OpenAI's plugin format](https://developers.openai.com/plugins/build/plugins).
 
-The direct server admits four active normal requests and 32 queued requests per process by default. Processes sharing app state coordinate a four-worker child-process budget, refuse native conversion and AutoCAD UI calls in the offline profile. The app-owned framework host additionally serializes calls to one backend. All state-changing tools accept `request_id` for durable replay and recovery; inspect `cad_get_transaction` after a lost response. Index batches commit per file. See [concurrency and transaction boundaries](docs/concurrency.md).
+The direct server admits four active normal requests and 32 queued requests per process by default. Processes sharing app state coordinate a two-worker child-process budget and two drawing-memory reservations, and refuse native conversion and AutoCAD UI calls in the offline profile. The app-owned framework host additionally serializes calls to one backend. All state-changing tools accept `request_id` for durable replay and recovery; inspect `cad_get_transaction` after a lost response. Index batches commit per file. See [concurrency and transaction boundaries](docs/concurrency.md).
 
 Direct stdio MCP configuration uses the absolute `.venv/Scripts/python.exe` command with arguments `['-m', 'autocad_mcp', '--config', 'ABSOLUTE_CONFIG_PATH', 'serve']` and the checkout as working directory. No shell invocation is needed.
 

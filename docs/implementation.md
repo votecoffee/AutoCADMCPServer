@@ -45,7 +45,7 @@ sheet/revision context and handles/reference paths or PDF page/bounding boxes. S
 ## Concurrency and recovery
 
 Defaults admit four active normal requests and 32 queued requests per process, with
-four extraction workers and one ODA converter per shared state. Server-instance,
+two extraction workers and one ODA converter per shared state. Server-instance,
 index-job, queue and payload limits are independent; configured values are visible
 through status/capability tools. Framework prototype calls to one backend serialize.
 There is no project-wide transaction rollback or private per-chat drawing selection.

@@ -4,10 +4,10 @@
   "execution_profile": "offline",
   "max_concurrent_requests": 4,
   "max_queued_requests": 32,
-  "max_worker_processes": 4,
+  "max_worker_processes": 2,
   "max_oda_processes": 1,
   "max_server_instances": 2,
-  "max_frontdoor_instances": 4,
+  "max_frontdoor_instances": 20,
   "max_index_jobs": 8,
   "lock_timeout_seconds": 180
 }

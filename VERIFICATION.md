@@ -111,3 +111,15 @@ idle/active/queued EOF, startup refusal and reconnect. Budget Windows console he
 explicitly; do not change scarce worker limits. Reviewed bytecode must have an authenticated
 manifest hash plus matching interpreter/header/source, and injected caches must not execute.
 Keep exact original process handles and active/unknown write receipts through fault cases.
+
+For the twenty-frontdoor source policy, run `tests/test_frontdoor_budget.py` and
+`tests/test_frontdoor_lifetime_policy.py` with private temporary roots. These cover
+mixed old-v1 byte locks, twenty raw reservations/overflow refusal, actual-exit
+admission, nested/concurrent expansion, retained high memory, live-child refusal,
+policy/readback/unlock uncertainty and no effect replay. The harmless Windows case
+uses no MCP client or CAD input, inventories original indirect process generations,
+and serializes original-handle signals and empty-job proof before cleanup. Keep its
+private captures and genuine owner receipts. These focused checks do not establish
+installed twenty-client availability. Independent exact source/package/pin review
+precedes changed actual MCP, domain or normal-promotion cases; do not repeat a
+settled installation or reinterpret earlier timing/observer failures as passed.

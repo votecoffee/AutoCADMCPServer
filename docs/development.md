@@ -91,7 +91,7 @@ verification, imports, schema construction and lock contention before changing t
 Test simultaneous cold clients, not just sequential startup or one warm connection.
 Record private commit, working set, threads and exact process generations, including
 SDK console helpers. Explicitly account for observer/client overhead separately from
-the app's per-frontdoor eight-actor/768-MiB ceiling. Guidance and status must remain
+the app's metadata/drawing job policies and two expansion-memory reservations. Guidance and status must remain
 available while expensive work is busy; do not raise scarce worker limits or terminate
 old clients to make a proof pass.
 

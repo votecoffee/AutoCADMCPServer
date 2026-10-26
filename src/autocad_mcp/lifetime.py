@@ -118,9 +118,17 @@ def server_lifetime(config, *, backend=False, stdio=False):
     role = "frontdoors:offline-v1" if offline else ("servers:backend" if backend else "servers:owner")
     maximum = config.max_frontdoor_instances if offline else config.max_server_instances
     closing = threading.Event()
+    lease = None
     try:
-        lease = coordinator.pool(role, maximum, timeout=0)
-        lease.__enter__()
+        if offline:
+            from .lifetime_leases import LifetimePool
+
+            pool = LifetimePool(config.state)
+            instance = pool.acquire(role, maximum)
+            instance.until_exit()
+        else:
+            lease = coordinator.pool(role, maximum, timeout=0)
+            lease.__enter__()
     except ValueError:
         from .coordination import ResourceBusy
 
@@ -129,11 +137,16 @@ def server_lifetime(config, *, backend=False, stdio=False):
         ) from None
     try:
         if offline:
-            from .frontdoor_limits import contain_frontdoor
+            from .frontdoor_limits import contain_metadata_frontdoor
 
-            contain_frontdoor()
+            contain_metadata_frontdoor(pool)
         with parent_lifetime(stdio=stdio, on_loss=closing.set, grace=1 if offline else 3):
             yield closing
     finally:
         closing.set()
-        lease.__exit__(None, None, None)
+        if offline:
+            from .frontdoor_limits import close_budget_admission
+
+            close_budget_admission()
+        elif lease is not None:
+            lease.__exit__(None, None, None)
