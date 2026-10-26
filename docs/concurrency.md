@@ -22,10 +22,12 @@ Configure `max_concurrent_requests`, `max_queued_requests`, `max_worker_processe
 
 An idle offline chat holds only its connection slot. Guidance, capabilities, status and
 receipt lookup do not acquire drawing execution capacity or import CAD/numerical engines.
-Normal operations acquire the existing shared worker pool immediately before execution;
+Synchronous drawing operations acquire the existing shared worker pool immediately before execution;
 nested extraction on the same thread/state reuses that lease. Saturation returns a bounded
 busy error before a new write receipt or effect begins. Background jobs acquire their own
-execution lease and can cancel while waiting. Older clients use the same drawing pool,
+execution lease and can cancel while waiting. Job submission has its own selection
+admission inside the submission transaction; a refusal can retain a failed submission
+receipt without starting a job. Older clients use the same drawing pool,
 so separate connection admission does not increase scarce drawing capacity.
 
 Each offline frontdoor contains only itself and its private descendants in a Windows job

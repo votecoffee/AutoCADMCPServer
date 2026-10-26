@@ -34,6 +34,9 @@ def propose(home, settings, output, *, evidence=None):
     if expected is not None and not isinstance(expected, dict):
         raise ValueError("Unexpected current AutoCAD route")
     desired = {**(expected or {}), "enabled": True, **binding(home)}
+    # Preserve an operator's explicit timeout. New host bindings allow the
+    # measured SDK/native-module cold import cost under simultaneous startup.
+    desired.setdefault("startup_timeout_sec", 60)
     output.mkdir(parents=True, exist_ok=False)
     backup = output / "expected-config.toml"
     backup.write_bytes(raw)

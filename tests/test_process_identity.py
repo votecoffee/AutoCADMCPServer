@@ -29,4 +29,4 @@ def test_actual_serving_image_and_unredirected_install_root():
     captured = driver.capture(os.getpid())
     assert driver.state(captured) == "alive"
     assert captured["executable"] == process_identity.canonical_image_path(captured["executable"])
-    assert default_home() == Path.home() / "Applications" / "AutoCADMCPServer"
+    assert default_home() == Path.home() / "Applications" / "AutoCADMCPServer" / "Service"

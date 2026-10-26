@@ -12,7 +12,13 @@ The default is **direct standalone offline** on Windows: local PDF/DXF and Elect
 
 The current implementation provides 38 tools, revision/hash-pinned workflow guidance, bounded background index jobs, chunked artifact reads and durable request receipts. Windows workers use app-owned Job Objects and creation-checked resource records. Stdio lifetime monitoring retains the original client pipe before SDK descriptor diversion; numerical libraries are limited to one numerical thread per app/worker process. See the [implementation guide](docs/implementation.md) for responsibilities and limits.
 
-Current source release: **26.1024.92515**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1024.92515`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. Source/package verification does not establish installed or native acceptance.
+Offline chats use up to four lightweight frontdoors. Status and guidance remain available
+when the shared drawing-worker pool is busy; drawing work acquires capacity per operation.
+The stable runtime freshly verifies and retains sharing leases on loaded code/assets,
+with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
+[concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
+
+Current source release: **26.1026.90437**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.90437`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. Source/package verification does not establish installed or native acceptance.
 
 ## Table of Contents
 

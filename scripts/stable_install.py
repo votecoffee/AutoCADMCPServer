@@ -11,6 +11,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import py_compile
 import re
 import shutil
 import subprocess
@@ -23,14 +24,22 @@ try:
     from scripts.stable_entry import (
         PINS,
         canonical_json,
-        inventory,
         load_json,
         regular,
+        sealed_inventory,
         sha256,
         verify_inventory,
     )
 except ModuleNotFoundError:
-    from stable_entry import PINS, canonical_json, inventory, load_json, regular, sha256, verify_inventory
+    from stable_entry import (
+        PINS,
+        canonical_json,
+        load_json,
+        regular,
+        sealed_inventory,
+        sha256,
+        verify_inventory,
+    )
 
 
 def default_home():
@@ -50,16 +59,33 @@ def default_home():
     if result != 0:
         raise OSError("Unredirected user profile is unavailable")
     try:
-        return Path(value.value) / "Applications" / "AutoCADMCPServer"
+        return Path(value.value) / "Applications" / "AutoCADMCPServer" / "Service"
     finally:
         ole.CoTaskMemFree(value)
 
 
 def files(root):
     return {
-        name: {"bytes": path.stat().st_size, "sha256": sha256(path)}
-        for name, path in sorted(inventory(root).items())
+        name: {"bytes": row["identity"]["bytes"], "sha256": sha256(row["path"])}
+        for name, row in sorted(sealed_inventory(root).items())
     }
+
+
+def compile_sources(root):
+    """Produce reviewed PEP 552 caches before immutable inventories are made."""
+    if sys.version_info[:3] != (3, 13, 9):
+        raise ValueError("Build installed bytecode with reviewed CPython 3.13.9")
+    root = Path(root)
+    for path in sorted(root.rglob("*.py")):
+        relative = path.relative_to(root)
+        if any(part.lower() in {"test", "tests", "demos", "__pycache__"} for part in relative.parts):
+            continue
+        py_compile.compile(
+            str(path),
+            dfile="<autocad-installed>/" + relative.as_posix(),
+            doraise=True,
+            invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH,
+        )
 
 
 def immutable(path, data):
@@ -133,6 +159,7 @@ def bootstrap(home, python_source, entry):
                 destination = contained(home, target / folder / path.relative_to(origin))
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, destination)
+    compile_sources(target)
     manifest = {"schema_version": 1, "python_version": "3.13.9", "files": files(target)}
     immutable(manifest_path, canonical_json(manifest))
     immutable(home / "StartMcp.py", Path(entry).read_bytes())
@@ -175,6 +202,7 @@ def dependencies(home, wheelhouse, lock, uv, *, offline=True):
     if any(versions.get(name) != value for name, value in PINS.items()):
         raise ValueError("Dependency staging did not produce the reviewed SDK/framework pins")
     wheel_hashes = {path.name: sha256(path) for path in sorted(Path(wheelhouse).glob("*.whl"))}
+    compile_sources(site)
     record = {
         "schema_version": 1,
         "versions": versions,
@@ -251,6 +279,7 @@ def dependencies_from_seed(home, seed_site, lock):
                         raise ValueError("Conflicting dependency payload")
                 else:
                     shutil.copyfile(source, destination)
+    compile_sources(target)
     metadata = {
         "schema_version": 1,
         "versions": pinned,
@@ -308,6 +337,7 @@ def snapshot(home, wheel, config, registry, library_id, *, environment=None):
     if len(app) != 1 or app[0].metadata["Name"] != "autocad-mcp-server":
         raise ValueError("Expected exactly this application's wheel")
     shutil.copyfile(home / "StartMcp.py", stage / "worker.py")
+    compile_sources(stage)
     env = {
         **NUMERICAL_ENVIRONMENT,
         "AUTOCAD_MCP_EXECUTION_PROFILE": "offline",
@@ -410,7 +440,7 @@ def publish(home, generation, *, expected_current):
             ],
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=600,
             check=True,
         )
         attested = json.loads(result.stdout)

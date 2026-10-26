@@ -30,9 +30,9 @@ accepted package bytes. See [framework integration](shared-app-framework.md).
 ## Root CMD and installation checks
 
 `InstallAndRun.cmd` forwards arguments to `scripts/launcher.py`, prefers this
-checkout's `.venv`, then tries the Python launcher/Python. The launcher creates its
-environment inside the checkout, verifies locked dependencies, preserves existing
-roots and starts loopback HTTP unless `--stdio` or `--install-only` is selected.
+checkout's `.venv`, then tries the Python launcher/Python. Setup creates the dedicated
+app-owned interpreter/dependency closure, verifies locked bytes, preserves existing
+drawing configuration and starts loopback HTTP unless `--stdio` or `--install-only` is selected.
 Default setup may refresh AutoCAD's standalone plugin; `--codex-integration none`
 skips registration. `--stdio` does not implicitly install a plugin.
 
@@ -78,3 +78,39 @@ Use `scripts/release_version.py` for an explicit chosen release timestamp and
 license and byte manifest and excludes `.local/` and dependencies. Verify the ZIP,
 extract it into a fresh directory and run `scripts/package.py --verify`. Source and
 package passes leave installed/native acceptance separate.
+
+## Connection repair acceptance
+
+Follow the shared [connection readiness contract](https://github.com/votecoffee/CodexMCPBroker/blob/main/docs/server-development/connection-readiness.md)
+and the app's [stable launcher](stable-launcher.md) and [concurrency](concurrency.md)
+boundaries. Keep source/package, installed selection, actual SDK connection, concurrent
+availability, fresh host activation and native behavior separate in every report.
+
+Inspect the real saved command/cwd/environment and host startup deadline. Diagnose
+verification, imports, schema construction and lock contention before changing timeouts.
+Test simultaneous cold clients, not just sequential startup or one warm connection.
+Record private commit, working set, threads and exact process generations, including
+SDK console helpers. Explicitly account for observer/client overhead separately from
+the app's per-frontdoor eight-actor/768-MiB ceiling. Guidance and status must remain
+available while expensive work is busy; do not raise scarce worker limits or terminate
+old clients to make a proof pass.
+
+Verify fresh-byte gates with equal-size/timestamp-forged changes, native companion
+tampering, unreviewed bytecode, hard links, reparse replacement and scan-to-load writes.
+Assert that denied writes/replacements stay denied while retained leases are alive.
+Metadata-only equality and package version strings are insufficient. Installation cache
+generation must use CPython 3.13.9 and precede hashing/publication, never mutate an
+already selected immutable runtime.
+
+Use synthetic drawings and fresh request IDs for active/queued EOF, reconnect and
+startup failures. Close the real transport while the operation is active, without
+pre-cancelling the operation. Retain original process handles before the trigger and
+prove exact private child exits before fixture cleanup; never substitute a PID lookup.
+Queued writes must not dispatch, interrupted intent remains unknown, and reconnect
+must preserve it. Retry ledger acquisition only, never the protected operation body.
+
+Preserve original failures and use new case names after a concrete correction. Keep
+private histories, journals, source hashes and native fences. A prepared candidate or
+binding proposal is not host activation. If this chat cannot write shared settings,
+provide the exact reviewed proposal to an authorized publisher and re-read actual
+settings after publication; never restore a stale global backup.

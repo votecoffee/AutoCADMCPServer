@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "26.1024.92515",
-  "display_version": "26.1024.092515",
+  "version": "26.1026.90437",
+  "display_version": "26.1026.090437",
   "version_timezone": "America/New_York",
   "files": {
     ".gitattributes": {
@@ -25,12 +25,12 @@
       "bytes": 1067
     },
     "README.md": {
-      "sha256": "1c6af964036f16a420ed0c30bffdaa6afe7b5e4b9b2d54282f6f9ad07cf39c29",
-      "bytes": 26242
+      "sha256": "a39cde072d7f7c7f6a141f607596404bb45283f0f08255c4e9549d13661c5fd3",
+      "bytes": 26680
     },
     "VERIFICATION.md": {
-      "sha256": "14ba16cbb55ab2fd4e258e3befdf4597dc8ccdcd706c29140bff6b07400f6b17",
-      "bytes": 17832
+      "sha256": "0fc5b43ee85bf412f9391378f278c119c524dea9fbeff11d9e90f2a22f8b30a9",
+      "bytes": 18526
     },
     "assets/README.md": {
       "sha256": "8ea890834e8eaebd9855310d405310d4d4ef2437f1decd31513d4e844dd8b913",
@@ -49,12 +49,12 @@
       "bytes": 4386
     },
     "docs/concurrency.md": {
-      "sha256": "a3dd718dfd2df23fec6bcb5eed6fcbbbce79351176dd0210bf63bb0b135b25e8",
-      "bytes": 7420
+      "sha256": "730c53d7f38a569159b71af3d8c13aa56f1f49d40bc22103e601e203344fee59",
+      "bytes": 9565
     },
     "docs/development.md": {
-      "sha256": "7e40672547c9e63759f12f466cd9d41d03514d8b853c04bdf991ce71a27adc59",
-      "bytes": 4767
+      "sha256": "52158c0fd8b9e58aa882aba59e82460f9e05d130672506f36c6651b2714e08e3",
+      "bytes": 7237
     },
     "docs/electrical-data.md": {
       "sha256": "99dec2f22e53913b21e0bcbdbdd60bcdfd9bea91fb54566c77f8e0fd5eb2b8e6",
@@ -89,8 +89,8 @@
       "bytes": 17792
     },
     "docs/stable-launcher.md": {
-      "sha256": "e147562b88d7ded46b03208e3833d70cf00ab8de72480738d29712ae697144ec",
-      "bytes": 5134
+      "sha256": "89f682fe4a56d49b8bd9e7b96de857de7a16f4da0ddaa263353f959a249bf294",
+      "bytes": 7480
     },
     "docs/versioning.md": {
       "sha256": "ae391129062ae1e4b9531069572bd04c75f3f76d7890b1570a6b639ba0c2e5b5",
@@ -101,15 +101,15 @@
       "bytes": 4989
     },
     "examples/config.example.json": {
-      "sha256": "56fbca19c59cb9de30ac97c823b1d0f8024c798d389f14e0fc6cbb342ef3d114",
-      "bytes": 341
+      "sha256": "52e7f50fcb489db9d66b5314925504e451438af04df5c1b2dfc48071cf4f5326",
+      "bytes": 373
     },
     "examples/oda-read.config.example.json": {
       "sha256": "e4f4122d2169ae138bc30dc0c6fc53dda3acbd0e000ad37d14eaaf12a73ea6ac",
       "bytes": 378
     },
     "plugins/autocad/.codex-plugin/plugin.json": {
-      "sha256": "2035d800e5ceb0c43a050b4195d08520a86407c1ea411e242579267c6a5f699d",
+      "sha256": "95c831ae08b8075d39a687b3f8bfe5dd7eb24e0b22c68ec8e7603c7ae5f95217",
       "bytes": 994
     },
     "plugins/autocad/.mcp.json": {
@@ -125,7 +125,7 @@
       "bytes": 177
     },
     "plugins/autocad/plugin.json": {
-      "sha256": "ddd4254c9d0c6a1a502a2f9c0633faf1ecdca7968b80b51cc1dfa331f769ef6c",
+      "sha256": "96bed5c4b75f45155571266776278b0668682323ce402bea1c8919702c203d4e",
       "bytes": 1129
     },
     "plugins/autocad/skills/drawing-analysis/SKILL.md": {
@@ -133,7 +133,7 @@
       "bytes": 1460
     },
     "pyproject.toml": {
-      "sha256": "409196c0950cfe04c468b59bd42c615d6c5880d6882c18ac3faf862ed0464770",
+      "sha256": "400761d98569a1939ff9106eab8af392a3e4a83292bc915fc0bbaec6dd2af39d",
       "bytes": 991
     },
     "requirements-dev-lock.txt": {
@@ -189,16 +189,16 @@
       "bytes": 2787
     },
     "scripts/stable_binding.py": {
-      "sha256": "de5513e280f353bf56a27377bcd1ecf46384b73a8067c3832b062efb60695e22",
-      "bytes": 3267
+      "sha256": "1537290618f8fc1a32c514a1178db69f5da38650a439de2fce54aabd80c496d2",
+      "bytes": 3470
     },
     "scripts/stable_entry.py": {
-      "sha256": "1193a2d316c6a16f70a5a5741b9aeff1b3babb57737d19b1f8211accfe426c0c",
-      "bytes": 14183
+      "sha256": "a969f4e6e8a8f46e2af37320de0a9474b78140fa3561843888bf49f70b344431",
+      "bytes": 32594
     },
     "scripts/stable_install.py": {
-      "sha256": "22c38cb5eb8a7746455df442d83f28f395015a65d0be01d71a557e08a4cbaa12",
-      "bytes": 19914
+      "sha256": "cb15e9cb8befcdbfa656054a63155e1064cdc425cff6f5c0ae5ec41b1e32aa78",
+      "bytes": 20842
     },
     "scripts/validate_corpus.py": {
       "sha256": "f7bf3d0eb17954e1828bf65c71972dcdfcd2a10deba051ddd1a93adeb0b3013f",
@@ -209,8 +209,8 @@
       "bytes": 324
     },
     "src/autocad_mcp/__main__.py": {
-      "sha256": "a368e746b265c3d88c73c145796f4408c0a7764a96b25f9b316b0e2ce3d4823b",
-      "bytes": 9100
+      "sha256": "791adceb6146dcf31dd9cb5141c649303a21568217feaed33ca7396896d99dd2",
+      "bytes": 9864
     },
     "src/autocad_mcp/artifacts.py": {
       "sha256": "877a8b658cda35ad1f1d43055dbd5be51f9d22114d0d531b60c8ed4817a71721",
@@ -221,40 +221,40 @@
       "bytes": 10096
     },
     "src/autocad_mcp/batch_jobs.py": {
-      "sha256": "fdf2601cdf22cb92368c26ca937d85d08a39bcd04f6213433c398da0c6594c36",
-      "bytes": 9671
+      "sha256": "fc445c94d5990bee2c07fd807868ef2a40b9316235dfdec5e6e2370fa1a66373",
+      "bytes": 10796
     },
     "src/autocad_mcp/capabilities.py": {
-      "sha256": "546e45a9b1908b7c8f61535ef32e31da7c3054ceb9c2ab4b8b15a35045683a43",
-      "bytes": 5971
+      "sha256": "706b4eaac0e746a58f76bc7d53fa527af433baebadaf20a82460baedde60b82a",
+      "bytes": 6056
     },
     "src/autocad_mcp/config.py": {
-      "sha256": "fc79225035535be13e9f140faecdab441b6455c82f20b877498049ac0284b9b7",
-      "bytes": 5474
+      "sha256": "0d2c80319e7e9fa5de9d407e3308c3f606f7c01632a92e06191c7c24edc34db1",
+      "bytes": 5561
     },
     "src/autocad_mcp/coordination.py": {
-      "sha256": "f82ef4a0aff44fdb220528dc880dd7bb74136f07f6a28ae4a1b3f862df9e84cd",
-      "bytes": 5574
+      "sha256": "39a7d4d75f899f45031a4da74ff9a1f0b070f285a72d049a95d54ac2f02e07c1",
+      "bytes": 8085
     },
     "src/autocad_mcp/deployment_status.py": {
-      "sha256": "9266a043614776326debe36164843267e7a5862fb204f648182320e994d927a6",
-      "bytes": 3536
+      "sha256": "6ebc8d569715f26486a5a73274e4aab3ac7a1e61395154fd9e63b93014c06fff",
+      "bytes": 3603
     },
     "src/autocad_mcp/electrical.py": {
       "sha256": "5666773df38a1aa415e6a5e71a6826b98cdd547faca6e18848aee9854c70b436",
       "bytes": 33498
     },
     "src/autocad_mcp/electrical_graph.py": {
-      "sha256": "385e3c8c4914c87b7309c832b5e4f0f141375fe59afae7db3ba878e68e0cfd49",
-      "bytes": 26295
+      "sha256": "565dfc581eadd4c2102b231d998a1044c06f8d48d47652b3762829bc25297acf",
+      "bytes": 26299
     },
     "src/autocad_mcp/electrical_import.py": {
       "sha256": "982a431fbad24f0fa24512548adbdd756aea9d60aa444f798c83f4615e125bb1",
       "bytes": 13558
     },
     "src/autocad_mcp/electrical_model.py": {
-      "sha256": "5df9533c365d8461e2bfdd445ffb8ddf879c40a9338c24b88d6ac2df36b8a073",
-      "bytes": 20297
+      "sha256": "15036ade69fae5269b60120cc0dbefb3f5965148106b81f367f7b118833db76b",
+      "bytes": 20301
     },
     "src/autocad_mcp/electrical_reports.py": {
       "sha256": "15f5ea3a3f2c75b6e87111becd4ed819a36727c4be52f390b9801b8aadc6d5c5",
@@ -276,6 +276,10 @@
       "sha256": "3d3e255df5d663c7bbbb4c9e787132185df3c3726ff92b1c2b9086f4ba0561a3",
       "bytes": 15490
     },
+    "src/autocad_mcp/frontdoor_limits.py": {
+      "sha256": "d0628f104ea05526422a9e6c314f80fd145765278b5a11465486b073b84ec87b",
+      "bytes": 2102
+    },
     "src/autocad_mcp/guidance.py": {
       "sha256": "4632a4a987e462e1b7f6df08f3791ec4b80e9a1cc05ff7edf3fabb58fec761f7",
       "bytes": 5659
@@ -285,12 +289,12 @@
       "bytes": 3309
     },
     "src/autocad_mcp/lifetime.py": {
-      "sha256": "d3b84f18dc2ae5cc8d15b64f5e012d18d56a6a2a98efa3fc9191613deaa061db",
-      "bytes": 4309
+      "sha256": "3fdf5b4f392099d69d6c80b4240118078dd0ce3d8340f23d53cfe27c5a0ed1ad",
+      "bytes": 5124
     },
     "src/autocad_mcp/management.py": {
-      "sha256": "bad9e0a78ba3693ba746d122f7dd17202180cded563ad0ed566e2dd60bef0e89",
-      "bytes": 9247
+      "sha256": "38755d06f38ee23e46ed57f187e13e0a61fb30cb6bbbae86aed13ecd334783fb",
+      "bytes": 9233
     },
     "src/autocad_mcp/oda.py": {
       "sha256": "8e62bf8259eccc9e5de32599085d89fcb2ee87de143dc353e7a56e4886904445",
@@ -301,8 +305,8 @@
       "bytes": 14713
     },
     "src/autocad_mcp/owned_resources.py": {
-      "sha256": "df655d0b7060b4e6a8711c2f664dfe3308e1a2a722c0f31fcad121dd80df5527",
-      "bytes": 8338
+      "sha256": "66bdfa878645b6ac8a6cd9993fb49bdde0ebe0b4d63bd3fe739985a91c2b619f",
+      "bytes": 8328
     },
     "src/autocad_mcp/process_identity.py": {
       "sha256": "71f4339fe4ccb19929b3b1c9a2a3fdfed1c9c5063019c84e2ab5b4c2d94583e3",
@@ -320,13 +324,17 @@
       "sha256": "b2820ef2df4b40449950574394b3843c15a1ea841d6a502aef309e413fdf687d",
       "bytes": 2196
     },
+    "src/autocad_mcp/resource_ledger.py": {
+      "sha256": "6ada15798229d728e962d94ff982bdef054181d9bad857772607d606a0127ea3",
+      "bytes": 2445
+    },
     "src/autocad_mcp/server.py": {
-      "sha256": "d09bb984ff844065c1aeb662c609794ff765cd89a5289016150eb9e032187515",
-      "bytes": 16725
+      "sha256": "6f2634469b5c673d9a36b329e2adfeadee8f0d0628fea7cd65f8496cbea526b1",
+      "bytes": 16976
     },
     "src/autocad_mcp/service.py": {
-      "sha256": "27ebe61a665d029d7f536ace7367ffb81506cc4b86c6effe70f5801746f30c3d",
-      "bytes": 25789
+      "sha256": "4d09967f8ecb29e707fcfc20c6ac1192c584de54afc4104f649e1edd6e0f4a88",
+      "bytes": 26407
     },
     "src/autocad_mcp/tool_types.py": {
       "sha256": "f8e3da0d0717cefcea3ea1932ab69353700e7dbfea1039ea4678d29c0a8f1a62",
@@ -337,7 +345,7 @@
       "bytes": 6547
     },
     "src/autocad_mcp/version.py": {
-      "sha256": "bcf9d8f7a55083927ba80eaca3ee501f7b6b8b5dd26e00921a60a69d9721e2fd",
+      "sha256": "13c8efd8e864848df2e2c944316ec85ae3eab2e97da2ffdc212dd442e8e6dae1",
       "bytes": 1035
     },
     "src/autocad_mcp/worker_capture.py": {
@@ -400,6 +408,10 @@
       "sha256": "f4b1ceaa2dfa3a0ab238fc9d63018be12cdc3a4d15b736dd658d904ec1635ee7",
       "bytes": 3756
     },
+    "tests/test_frontdoor_admission.py": {
+      "sha256": "02e241427dd570fa06d523c4642c48475b10cba4520eed2f4e6bd777856f51ae",
+      "bytes": 4608
+    },
     "tests/test_integration_policy.py": {
       "sha256": "d686fdde01b228fcdb2e6a9e7d2cb5741e4403889a43a8b56b8ebf3ef24b72b4",
       "bytes": 3966
@@ -445,24 +457,28 @@
       "bytes": 4213
     },
     "tests/test_process_identity.py": {
-      "sha256": "ee895598ddfa81203f16d458c44c3b942cc4eac5de21dfe96c9b6726c79af040",
-      "bytes": 1470
+      "sha256": "7b54e522adfb41d7bcb1bb1c292daea29f707a0f22fdf403d5e9f177f0c18f42",
+      "bytes": 1482
     },
     "tests/test_protocol.py": {
       "sha256": "807a54c5bf33a1ca783f3573a25307f3937f1e30772b55deb14e82654637b501",
       "bytes": 6011
+    },
+    "tests/test_runtime_byte_leases.py": {
+      "sha256": "7b61e9cf425a1644992b32a1af357b105dacaabd1b43fc42775bce02fafabab2",
+      "bytes": 7768
     },
     "tests/test_stable_policy.py": {
       "sha256": "3501ff0c605c778d88a1139e4db05e7017d4b76ee77a682c253e440a084d5606",
       "bytes": 4906
     },
     "tests/test_stable_registration.py": {
-      "sha256": "27e4f90eee7c18ad7943984977ab38ba1ccb6f67b16d451bb27347f3b1ba4b85",
-      "bytes": 2215
+      "sha256": "ff4339d17f0444710f99c545ef9607ddb2c31f68f166e7c31e545588c11f7d6c",
+      "bytes": 2469
     },
     "tests/test_stdio_lifetime.py": {
-      "sha256": "18969615f0bc50b67d669e41ddc7eaf5bffa7cbc8216f5620710fe291e230e66",
-      "bytes": 10698
+      "sha256": "d69e0fb0b697a059362b57ee159cb4e7bc4a095ebabe90a8c4f863f61895189c",
+      "bytes": 11172
     },
     "tests/test_tool_contract.py": {
       "sha256": "88f4016a99768d09641db781fa5f95fff16ffcc72668bafa0ac331bf15a63fa0",

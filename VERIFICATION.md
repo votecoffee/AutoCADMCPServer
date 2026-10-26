@@ -102,3 +102,12 @@ failures and unknown identities stay explicit. Observe MSIX image aliases read-o
 No source/package or direct SDK result establishes current-chat discovery or native ODA
 acceptance. Host settings publication is separate and must preserve exact TOML bytes
 outside owned changes. See [stable launcher](docs/stable-launcher.md).
+
+For connection/startup changes, run `tests/test_runtime_byte_leases.py` and
+`tests/test_frontdoor_admission.py` with the stable policy/protocol/lifetime suites.
+Retain actual simultaneous cold initialization timings against the saved host deadline,
+guide/reference hashes, shared-work busy refusals with metadata still available,
+idle/active/queued EOF, startup refusal and reconnect. Budget Windows console helpers
+explicitly; do not change scarce worker limits. Reviewed bytecode must have an authenticated
+manifest hash plus matching interpreter/header/source, and injected caches must not execute.
+Keep exact original process handles and active/unknown write receipts through fault cases.

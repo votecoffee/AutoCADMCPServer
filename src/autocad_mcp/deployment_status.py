@@ -26,7 +26,9 @@ def bind_deployment_status(value):
                 "app_wheel_sha256",
                 "library_id",
                 "bootstrap_id",
+                "verification_policy",
             )
+            if key in value
         }
         _selected = {
             "generation": value["generation"],
