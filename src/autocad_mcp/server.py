@@ -48,12 +48,14 @@ def create_server(
     service: DrawingService, port: int = 8796, *, workflow: bool = False, scheduler=None, guidance=None
 ) -> MCPServer:
     scheduler = scheduler or RequestScheduler(
-        service.config.max_concurrent_requests, service.config.max_queued_requests
+        service.config.max_concurrent_requests,
+        service.config.max_queued_requests,
+        coordinator=service.coordinator if service.config.execution_profile == "offline" else None,
     )
     transactions = Transactions(service.config.state, service.coordinator)
     guidance = guidance or Guidance()
     artifacts = Artifacts(service)
-    jobs = BatchJobs(service)
+    jobs = BatchJobs(service, closing=scheduler.closing)
     service.batch_jobs = jobs
     mcp = DrawingServer(
         "AutoCAD MCP Server",
@@ -64,7 +66,7 @@ def create_server(
     )
     mcp.discovery_round_trips = {"tools": 0, "resources": 0}
 
-    def tool(*, read=True, control=False):
+    def tool(*, read=True, control=False, shared_work=True):
         def decorate(fn):
             fn.__annotations__ = {**get_type_hints(fn, include_extras=True), "return": dict[str, Any]}
             original_signature = inspect.signature(fn)
@@ -80,7 +82,7 @@ def create_server(
 
                 try:
                     if read:
-                        result = await scheduler.run(execute, control=control)
+                        result = await scheduler.run(execute, control=control, shared_work=shared_work)
                     else:
                         result = await scheduler.run(
                             transactions.execute,
@@ -89,6 +91,7 @@ def create_server(
                             {key: value for key, value in bound.arguments.items() if key != "ctx"},
                             execute,
                             control=control,
+                            shared_work=shared_work,
                         )
                 except FileNotFoundError:
                     raise ToolError(
@@ -161,7 +164,7 @@ def create_server(
 
         return {**report(workflow, service.config), "discovery_round_trips": dict(mcp.discovery_round_trips)}
 
-    @tool(read=False)
+    @tool(read=False, shared_work=False)
     def cad_start_index_job(root_id: str, offset: Offset = 0, limit: IndexLimit = 5) -> dict:
         """Start one durable-intent index batch on a long-lived direct owner. Keep its capability private."""
         if workflow:

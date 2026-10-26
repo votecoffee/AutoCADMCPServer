@@ -7,23 +7,49 @@ Blocking MCP operations run in a bounded thread pool. HTTP sessions and stdio ca
 | Resource | Default | Scope |
 | --- | --- | --- |
 | Active normal requests | 4 | Each MCP process |
-| Direct/app-host owners | 2 | Shared by configured state; excess startup fails immediately |
+| Offline stdio/HTTP frontdoors | 4 | Shared offline connection pool by state; excess startup fails immediately |
+| Legacy/native owners | 2 | Separate owner pool by state; no migration terminates an existing peer |
 | App-host backends | 2 | Separate bounded pool by configured state |
 | Waiting normal requests | 32 | Each MCP process; excess requests receive a busy error |
 | Control calls | 2 active, 8 admitted | Separate per-process capacity for status and transaction lookup |
-| Child workers | 4 | Shared by all processes using one state directory |
+| Drawing execution slots | 4 | Shared by all processes using one state directory; includes analysis and child work |
 | ODA conversions | 1 | Shared by state directory; other worker slots remain available |
 | Index-job intents | 8 | Active, queued and unknown jobs share a per-state budget; unknown outcomes retain admission |
 | AutoCAD UI operations | 1 | Serialized across processes using the state directory |
 | Resource wait | 180 seconds | Configurable, distinct from a worker's execution timeout |
 
-Configure `max_concurrent_requests`, `max_queued_requests`, `max_worker_processes`, `max_oda_processes`, `max_server_instances`, `max_index_jobs` and `lock_timeout_seconds` in private configuration. Keep settings consistent across processes sharing a state directory, and restart them when changing limits. Only this server/state participates; external AutoCAD automation is outside these locks. See [resource lifetimes](resource-ownership.md) for durable shared ownership, permitted fixture evidence and pending MCP/native acceptance.
+Configure `max_concurrent_requests`, `max_queued_requests`, `max_worker_processes`, `max_oda_processes`, `max_server_instances`, `max_frontdoor_instances`, `max_index_jobs` and `lock_timeout_seconds` in private configuration. Offline frontdoors are bounded to at most four. Keep settings consistent across processes sharing a state directory. Only this server/state participates; external AutoCAD automation is outside these locks. See [resource lifetimes](resource-ownership.md) for durable shared ownership and native acceptance boundaries.
+
+An idle offline chat holds only its connection slot. Guidance, capabilities, status and
+receipt lookup do not acquire drawing execution capacity or import CAD/numerical engines.
+Normal operations acquire the existing shared worker pool immediately before execution;
+nested extraction on the same thread/state reuses that lease. Saturation returns a bounded
+busy error before a new write receipt or effect begins. Background jobs acquire their own
+execution lease and can cancel while waiting. Older clients use the same drawing pool,
+so separate connection admission does not increase scarce drawing capacity.
+
+Each offline frontdoor contains only itself and its private descendants in a Windows job
+bounded to eight actors and 768 MiB private commit. Four such trees have an upper bound
+of 32 actors/3 GiB; host clients, preserved legacy generations and separate observers must
+be budgeted independently. Count SDK/Windows console helpers in actual measurements.
+These containment ceilings do not establish performance at every configured workload.
+
+The app's framework-0.20 ledger adapter waits up to two seconds for the same byte-zero
+lock, interoperating with existing owners. It retries acquisition only; the protected body
+executes once and its original failure remains a failure. No reservation or lock file is
+deleted to make capacity appear available.
 
 `cad_concurrency_status` reports active/queued counts for the answering MCP process and shared worker limits. It does not claim to count all requests in other chats. `cad_status` reports configured concurrency settings. Control calls use separate admission capacity so extraction saturation does not put them behind the normal work queue.
 
 Same-content cold extraction is coordinated by a content-key lock: one process publishes the cache, and other callers reuse it. Cache and snapshot publication uses atomic replacement. The index uses SQLite WAL, explicit per-file write transactions, and a consistent read transaction for search metadata and records. Failed index replacement rolls back its rows and source metadata. Connections are closed after each transaction. Existing project snapshots cannot be overwritten with different content under the same ID.
 
 OS locks release when an owner process exits. Lock files remain in app state; their existence alone does not mean a resource is locked. There is no time-based lock stealing or unsafe deletion of a live owner's lock.
+
+Original transport EOF or parent loss closes local admission. Queued requests cannot
+begin execution after that fence. Normal idle shutdown can finish with exit zero; an
+offline owner that remains active exits itself after a one-second drain fence, closing its
+private job before the SDK's two-second escalation grace. Interrupted write intent remains
+unknown and is never automatically retried. Native profiles retain their separate fence.
 
 New lock files stay empty. The Windows lock covers byte zero beyond EOF, avoiding an
 initialization write that could race with another handle's exclusive byte lock. The

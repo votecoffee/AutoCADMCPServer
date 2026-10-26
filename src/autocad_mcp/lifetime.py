@@ -11,7 +11,7 @@ from .coordination import Coordinator
 
 
 @contextlib.contextmanager
-def parent_lifetime(*, stdio=False):
+def parent_lifetime(*, stdio=False, on_loss=None, grace=3):
     """Exit this server if its captured parent or stdio writer disappears.
 
     Normal transport shutdown gets three seconds. This is a termination fence,
@@ -65,7 +65,9 @@ def parent_lifetime(*, stdio=False):
             raise
 
     def lost_owner():
-        if not stop.wait(3):
+        if on_loss is not None:
+            on_loss()
+        if not stop.wait(grace):
             # Only this server exits; kernel jobs close and interrupted intent
             # stays uncertain. A native/user-owned process is never targeted.
             os._exit(70)
@@ -112,7 +114,26 @@ def parent_lifetime(*, stdio=False):
 @contextlib.contextmanager
 def server_lifetime(config, *, backend=False, stdio=False):
     coordinator = Coordinator(config.state)
-    role = "backend" if backend else "owner"
-    with coordinator.pool("servers:" + role, config.max_server_instances, timeout=0):
-        with parent_lifetime(stdio=stdio):
-            yield
+    offline = config.execution_profile == "offline" and not backend
+    role = "frontdoors:offline-v1" if offline else ("servers:backend" if backend else "servers:owner")
+    maximum = config.max_frontdoor_instances if offline else config.max_server_instances
+    closing = threading.Event()
+    try:
+        lease = coordinator.pool(role, maximum, timeout=0)
+        lease.__enter__()
+    except ValueError:
+        from .coordination import ResourceBusy
+
+        raise ResourceBusy(
+            f"{role} capacity is full ({maximum}); no connection was admitted. Live peers were preserved"
+        ) from None
+    try:
+        if offline:
+            from .frontdoor_limits import contain_frontdoor
+
+            contain_frontdoor()
+        with parent_lifetime(stdio=stdio, on_loss=closing.set, grace=1 if offline else 3):
+            yield closing
+    finally:
+        closing.set()
+        lease.__exit__(None, None, None)

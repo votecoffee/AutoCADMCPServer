@@ -27,7 +27,9 @@ def report(backend=False, config=None):
         },
         "framework": "0.20.0",
         "sdk": "2.3.0",
-        "selected_surface": "drawing-engine backend" if backend else "direct native server",
+        "selected_surface": "drawing-engine backend"
+        if backend
+        else ("standalone offline frontdoor" if profile == PROFILE else "standalone oda-read candidate"),
         "features": {
             "process_lifetimes": {
                 "state": "implemented",

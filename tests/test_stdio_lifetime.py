@@ -22,9 +22,12 @@ BOOT = """
 import os,sys,site,json,time,threading
 from pathlib import Path
 site.addsitedir(os.environ['AUTOCAD_TEST_SITE'])
+print('stdio fixture: site ready',time.monotonic(),file=sys.stderr,flush=True)
 from autocad_mcp.owned_process import StreamProcessDriver
 from autocad_mcp.lifetime import parent_lifetime
+print('stdio fixture: app imports ready',time.monotonic(),file=sys.stderr,flush=True)
 from mcp.server.stdio import _claim_fd,_open_stdin_diversion
+print('stdio fixture: SDK imports ready',time.monotonic(),file=sys.stderr,flush=True)
 driver=StreamProcessDriver()
 def save(path,value):
     path=Path(path);temporary=path.with_suffix('.pending');temporary.write_text(json.dumps(value))
@@ -98,7 +101,10 @@ def launch_fixture(tmp_path, script, *args):
         raise
 
 
-def wait_marker(path, timeout=5):
+def wait_marker(path, timeout=20):
+    # SDK imports are setup for this harmless process fixture, not a host MCP
+    # initialization measurement. Keep the post-trigger lifetime bounds below
+    # unchanged and retain import phases when setup itself fails.
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if path.exists():

@@ -28,9 +28,8 @@ class OwnedResources:
     def _owner(self):
         # No process lookup, ledger I/O, or software launch occurs on import/status.
         if self.owner is None:
-            from universal_tools.resources import ResourceLedger
-
             from .owned_process import StreamProcessDriver
+            from .resource_ledger import ResourceLedger
 
             self.ledger = self.ledger or ResourceLedger(
                 self.registry or os.environ.get("AUTOCAD_MCP_MANAGEMENT_REGISTRY"),

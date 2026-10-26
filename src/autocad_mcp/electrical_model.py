@@ -9,8 +9,6 @@ import json
 import math
 import re
 
-from ezdxf.math import Matrix44
-
 SCHEMA_VERSION = 1
 ALIASES = {
     "tag": [
@@ -145,6 +143,8 @@ def provenance(drawing: dict, row: dict, path: list[str], *, kind="block_attribu
 
 def physical_entities(doc: dict, diagnostics: list, max_instances=100_000):
     """Expand placed INSERTs; attached attributes are already in their parent layout's coordinates."""
+    from ezdxf.math import Matrix44
+
     definitions = collections.defaultdict(list)
     bases = {b["name"]: b.get("base_point") or [0, 0, 0] for b in doc["blocks"]}
     for row in doc["entities"]:

@@ -22,7 +22,7 @@ from .owned_resources import owned_resources
 
 PLUGIN_ID = "autocad@autocad-local"
 RESTART_REASON = (
-    "No surviving app supervisor or cross-chat quiescence fence; "
+    "No cross-chat restart/quiescence coordinator; "
     "leases, queued work and unresolved drawing effects require operator reconciliation"
 )
 

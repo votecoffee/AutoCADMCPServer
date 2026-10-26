@@ -130,8 +130,8 @@ def main():
     if args.command == "serve":
         from .lifetime import server_lifetime
 
-        with server_lifetime(config, backend=args.workflow, stdio=args.transport == "stdio"):
-            _serve(config, args)
+        with server_lifetime(config, backend=args.workflow, stdio=args.transport == "stdio") as closing:
+            _serve(config, args, closing=closing)
         return
     from .owned_resources import owned_resources
     from .service import DrawingService
@@ -144,17 +144,38 @@ def main():
         owned_resources.close()
 
 
-def _serve(config, args):
+def _serve(config, args, *, closing=None):
+    import time
+
+    def trace(stage):
+        if os.environ.get("AUTOCAD_MCP_DIAGNOSTIC_STARTUP") == "1":
+            print(f"AutoCAD startup {time.monotonic():.6f}: {stage}", file=sys.stderr, flush=True)
+
+    trace("serve_enter")
     from .coordination import RequestScheduler
     from .owned_resources import owned_resources
     from .server import create_server
     from .service import DrawingService
 
+    trace("server_modules_imported")
+
     owned_resources.configure(args.management_registry)
     owned_resources.initialize()
+    trace("resource_owner_ready")
     service = DrawingService(config)
-    scheduler = RequestScheduler(service.config.max_concurrent_requests, service.config.max_queued_requests)
+    trace("drawing_facade_ready")
+    scheduler = RequestScheduler(
+        service.config.max_concurrent_requests,
+        service.config.max_queued_requests,
+        coordinator=service.coordinator if config.execution_profile == "offline" else None,
+        closing=closing,
+    )
     server = create_server(service, args.port, workflow=args.workflow, scheduler=scheduler)
+    trace("catalog_ready")
+    if os.environ.get("AUTOCAD_MCP_DIAGNOSTIC_STARTUP") == "1":
+        import faulthandler
+
+        faulthandler.cancel_dump_traceback_later()
     reporting = nullcontext()
     if not args.workflow:
         from .management import Reporting
@@ -166,12 +187,14 @@ def _serve(config, args):
 
         reporting = Reporting(activity, registry=args.management_registry)
     with reporting:
+        trace("management_ready")
         try:
             if args.transport == "stdio":
                 server.run(transport="stdio")
             else:
                 server.run(transport="streamable-http", host="127.0.0.1", port=args.port)
         finally:
+            scheduler.closing.set()
             try:
                 service.batch_jobs.close(timeout=0)
             finally:

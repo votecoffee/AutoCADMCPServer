@@ -18,11 +18,15 @@ class ResourceBusy(ValueError):
     pass
 
 
+_worker_leases = threading.local()
+
+
 class Coordinator:
     def __init__(self, state: Path, timeout: float = 180, workers: int = 4, oda_workers: int = 1):
         self.folder = state / "locks"
         self.folder.mkdir(parents=True, exist_ok=True)
         self.timeout, self.workers, self.oda_workers = timeout, workers, oda_workers
+        self.scope = os.path.normcase(str(state.resolve()))
 
     def _try(self, resource):
         path = self.folder / (hashlib.sha256(resource.encode()).hexdigest() + ".lock")
@@ -74,17 +78,19 @@ class Coordinator:
             self._release(stream)
 
     @contextlib.contextmanager
-    def pool(self, name: str, count: int, timeout: float | None = None):
+    def pool(self, name: str, count: int, timeout: float | None = None, *, cancelled=None):
         deadline = time.monotonic() + (self.timeout if timeout is None else timeout)
         stream = None
         while stream is None:
+            if cancelled and cancelled():
+                raise ResourceBusy("Owner is closing; no new operation was admitted")
             for index in range(count):
                 stream = self._try(f"pool:{name}:{index}")
                 if stream is not None:
                     break
             if stream is None:
                 if time.monotonic() >= deadline:
-                    raise ResourceBusy("Worker capacity is busy; wait budget expired")
+                    raise ResourceBusy(f"{name} capacity is busy ({count} slots); wait budget expired")
                 time.sleep(0.025)
         try:
             yield
@@ -92,19 +98,35 @@ class Coordinator:
             self._release(stream)
 
     @contextlib.contextmanager
-    def worker(self, native=False):
+    def worker(self, native=False, *, timeout=None, cancelled=None):
+        held = getattr(_worker_leases, "held", {})
+        if self.scope in held:
+            if native and not held[self.scope]:
+                raise ResourceBusy("Cannot promote an offline execution lease to native work")
+            yield
+            return
         # Always acquire the backend before a general slot, so queued native work does not occupy all slots.
-        with self.pool("oda", self.oda_workers) if native else contextlib.nullcontext():
-            with self.pool("workers", self.workers):
-                yield
+        with (
+            self.pool("oda", self.oda_workers, timeout, cancelled=cancelled)
+            if native
+            else contextlib.nullcontext()
+        ):
+            with self.pool("workers", self.workers, timeout, cancelled=cancelled):
+                _worker_leases.held = {**held, self.scope: native}
+                try:
+                    yield
+                finally:
+                    _worker_leases.held = held
 
 
 class RequestScheduler:
-    def __init__(self, workers=4, queued=32):
+    def __init__(self, workers=4, queued=32, *, coordinator=None, closing=None):
         self.workers, self.queued = workers, queued
         self.limiter = anyio.CapacityLimiter(workers)
         self.controls = anyio.CapacityLimiter(2)
         self.guard = threading.Lock()
+        self.coordinator = coordinator
+        self.closing = closing if closing is not None else threading.Event()
         self.pending = self.active = self.pending_controls = self.completed = self.rejected = 0
 
     def status(self):
@@ -117,11 +139,15 @@ class RequestScheduler:
                 "control_requests": self.pending_controls,
                 "completed": self.completed,
                 "rejected": self.rejected,
+                "accepting": not self.closing.is_set(),
+                "shared_drawing_slots": self.coordinator.workers if self.coordinator else None,
                 "scope": "Per server process; extraction worker slots and resource locks are shared by state directory",
             }
 
-    async def run(self, fn, *args, control=False, **kwargs):
+    async def run(self, fn, *args, control=False, shared_work=True, **kwargs):
         with self.guard:
+            if self.closing.is_set():
+                raise ResourceBusy("Owner is closing; no new operation was admitted")
             count = self.pending_controls if control else self.pending
             if count >= (8 if control else self.workers + self.queued):
                 self.rejected += 1
@@ -132,11 +158,30 @@ class RequestScheduler:
                 self.pending += 1
 
         def invoke():
+            if self.closing.is_set():
+                raise ResourceBusy("Owner is closing; queued operation was not admitted")
             if not control:
                 with self.guard:
                     self.active += 1
             try:
-                return fn(*args, **kwargs)
+                if self.coordinator is None or control or not shared_work:
+                    return fn(*args, **kwargs)
+                # This runs before Transactions.execute: a capacity refusal never
+                # begins/replays a write intent. Nested extraction reuses this lease.
+                with contextlib.ExitStack() as stack:
+                    try:
+                        stack.enter_context(self.coordinator.worker(timeout=0, cancelled=self.closing.is_set))
+                    except ResourceBusy as error:
+                        with self.guard:
+                            self.rejected += 1
+                        raise ResourceBusy(
+                            f"Drawing capacity is busy ({self.coordinator.workers} shared slots); "
+                            "status and guidance remain available. Inspect any existing request receipt before retrying. "
+                            + str(error)
+                        ) from None
+                    if self.closing.is_set():
+                        raise ResourceBusy("Owner is closing; queued operation was not admitted")
+                    return fn(*args, **kwargs)
             finally:
                 if not control:
                     with self.guard:

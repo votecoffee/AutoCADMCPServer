@@ -13,12 +13,12 @@ from .coordination import ResourceBusy
 
 
 class BatchJobs:
-    def __init__(self, service):
+    def __init__(self, service, *, closing=None):
         self.service = service
         self.path = service.config.state / "batch-jobs.sqlite3"
         self.guard = threading.Lock()
         self.active = 0
-        self.closing = threading.Event()
+        self.closing = closing if closing is not None else threading.Event()
         self.threads = {}
         self.slots = threading.BoundedSemaphore(service.config.max_concurrent_requests)
         self.scope = hashlib.sha256(
@@ -73,17 +73,18 @@ class BatchJobs:
             raise ValueError("Select a configured root, nonnegative offset and 1..5 files")
         from .service import sha256
 
-        selection = self.service.inventory(root_id, True, offset, limit)
-        selection = {
-            "total": selection["total"],
-            "items": [
-                {
-                    "relative_path": item["relative_path"],
-                    "sha256": sha256(self.service.config.resolve(root_id, item["relative_path"])),
-                }
-                for item in selection["items"]
-            ],
-        }
+        with self.service.coordinator.worker(timeout=0, cancelled=self.closing.is_set):
+            selection = self.service.inventory(root_id, True, offset, limit)
+            selection = {
+                "total": selection["total"],
+                "items": [
+                    {
+                        "relative_path": item["relative_path"],
+                        "sha256": sha256(self.service.config.resolve(root_id, item["relative_path"])),
+                    }
+                    for item in selection["items"]
+                ],
+            }
         job, token = uuid.uuid4().hex, secrets.token_hex(32)
         lease = self.service.coordinator.lock("batch-job:" + job)
         lease.__enter__()
@@ -191,9 +192,23 @@ class BatchJobs:
         with self.connect() as db:
             return bool(db.execute("SELECT cancel FROM jobs WHERE id=?", (job,)).fetchone()[0])
 
-    def _run(self, job, lease):
+    @contextmanager
+    def _slot(self, job):
+        while not self.slots.acquire(timeout=0.025):
+            if self._cancelled(job):
+                raise ResourceBusy("Index job cancelled before local admission")
         try:
-            with self.slots:
+            if self._cancelled(job):
+                raise ResourceBusy("Index job cancelled before local admission")
+            yield
+        finally:
+            self.slots.release()
+
+    def _run(self, job, lease):
+        admitted = False
+        try:
+            with self._slot(job), self.service.coordinator.worker(cancelled=lambda: self._cancelled(job)):
+                admitted = True
                 with self.connect() as db:
                     db.execute("BEGIN IMMEDIATE")
                     row = dict(db.execute("SELECT * FROM jobs WHERE id=?", (job,)).fetchone())
@@ -232,7 +247,16 @@ class BatchJobs:
                     )
         except BaseException:
             with self.connect() as db:
-                db.execute("UPDATE jobs SET state='unknown',stage='inspection_required' WHERE id=?", (job,))
+                state, stage = (
+                    ("unknown", "inspection_required")
+                    if admitted
+                    else (
+                        ("cancelled", "cancelled_before_worker_admission")
+                        if self.closing.is_set() or self._cancelled(job)
+                        else ("failed", "worker_admission_expired")
+                    )
+                )
+                db.execute("UPDATE jobs SET state=?,stage=? WHERE id=?", (state, stage, job))
         finally:
             lease.__exit__(None, None, None)
             with self.guard:

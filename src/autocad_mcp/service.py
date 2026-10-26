@@ -3,6 +3,7 @@ from __future__ import annotations
 import collections
 import contextlib
 import hashlib
+import importlib.metadata
 import json
 import os
 import shutil
@@ -12,9 +13,6 @@ import tempfile
 import time
 import uuid
 from pathlib import Path
-
-import ezdxf
-import pymupdf
 
 from . import EXTRACTION_VERSION, __display_version__, __version__
 from .config import Config
@@ -87,6 +85,12 @@ class DrawingService:
             with pinned_converter(config.oda_executable, config.oda_sha256):
                 pass
         self.config = config
+        # Metadata/guidance frontdoors do not import numerical/CAD engines. Actual
+        # parsing/rendering already happens in contained, on-demand workers.
+        self.engines = {
+            "ezdxf": importlib.metadata.version("ezdxf"),
+            "PyMuPDF": importlib.metadata.version("pymupdf"),
+        }
         self.coordinator = Coordinator(
             config.state, config.lock_timeout_seconds, config.max_worker_processes, config.max_oda_processes
         )
@@ -96,8 +100,8 @@ class DrawingService:
             json.dumps(
                 {
                     "schema": EXTRACTION_VERSION,
-                    "ezdxf": ezdxf.__version__,
-                    "pymupdf": pymupdf.VersionBind,
+                    "ezdxf": self.engines["ezdxf"],
+                    "pymupdf": self.engines["PyMuPDF"],
                     "profile": config.execution_profile,
                     "oda": config.oda_sha256,
                     "converter": sha256(Path(__file__).with_name("oda.py")),
@@ -147,7 +151,7 @@ class DrawingService:
             "oda_available": bool(self.config.oda_executable),
             "oda_executable": str(self.config.oda_executable) if self.config.oda_executable else None,
             "oda_sha256": self.config.oda_sha256,
-            "engines": {"ezdxf": ezdxf.__version__, "PyMuPDF": pymupdf.VersionBind},
+            "engines": dict(self.engines),
             "extraction_signature": self.signature,
             "resource_ownership": owned_resources.snapshot(),
             "concurrency": {
@@ -156,6 +160,9 @@ class DrawingService:
                 "max_worker_processes_per_state": self.config.max_worker_processes,
                 "max_oda_processes_per_state": self.config.max_oda_processes,
                 "max_server_instances_per_role": self.config.max_server_instances,
+                "max_offline_frontdoors_per_state": self.config.max_frontdoor_instances,
+                "offline_drawing_admission": "Per operation, sharing the unchanged worker pool with legacy clients; metadata needs no worker lease",
+                "frontdoor_tree_limits": {"processes": 8, "private_commit_bytes": 768 * 1024 * 1024},
                 "max_index_jobs_per_state": self.config.max_index_jobs,
                 "lock_timeout_seconds": self.config.lock_timeout_seconds,
                 "coordination": "Cross-process cache/index/AutoCAD locks; WAL index transactions; atomic snapshots/exports",

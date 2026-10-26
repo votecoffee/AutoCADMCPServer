@@ -7,8 +7,6 @@ import fnmatch
 import math
 import re
 
-from ezdxf.math import Matrix44
-
 from .electrical_model import attribute_values, issue, provenance, stable_id
 
 
@@ -227,6 +225,8 @@ def add_drawing_geometry(
     explicit_layers: list[str],
     tolerance: float,
 ):
+    from ezdxf.math import Matrix44
+
     layers, layer_basis, unsupported_patterns = select_wire_layers(doc, physical, explicit_layers)
     if unsupported_patterns:
         diagnostics.append(
