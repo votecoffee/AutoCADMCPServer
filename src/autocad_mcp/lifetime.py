@@ -7,7 +7,7 @@ import sys
 import threading
 from ctypes import wintypes as w
 
-from .coordination import Coordinator
+from .coordination import Coordinator, ResourceBusy
 
 
 @contextlib.contextmanager
@@ -129,9 +129,7 @@ def server_lifetime(config, *, backend=False, stdio=False):
         else:
             lease = coordinator.pool(role, maximum, timeout=0)
             lease.__enter__()
-    except ValueError:
-        from .coordination import ResourceBusy
-
+    except ResourceBusy:
         raise ResourceBusy(
             f"{role} capacity is full ({maximum}); no connection was admitted. Live peers were preserved"
         ) from None

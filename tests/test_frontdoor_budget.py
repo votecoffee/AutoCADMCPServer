@@ -257,3 +257,21 @@ def test_null_or_replaced_job_is_never_queried_as_current_process_job(monkeypatc
     monkeypatch.setattr(frontdoor_limits, "_job_handle", 202)
     with pytest.raises(ValueError, match="Original nonzero"):
         job.handle()
+
+
+def test_namespace_identity_fault_is_not_relabelled_as_capacity(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from autocad_mcp import lifetime, lifetime_leases
+
+    def unavailable(*args, **kwargs):
+        raise ValueError("Admission directory identity is unavailable")
+
+    monkeypatch.setattr(lifetime_leases, "LifetimePool", unavailable)
+    config = SimpleNamespace(
+        state=tmp_path, execution_profile="offline", max_frontdoor_instances=20, max_server_instances=2
+    )
+    with pytest.raises(ValueError, match="identity is unavailable") as error:
+        with lifetime.server_lifetime(config):
+            pytest.fail("Unknown namespace admitted a frontend")
+    assert not isinstance(error.value, ResourceBusy)

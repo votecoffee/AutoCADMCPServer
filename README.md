@@ -21,7 +21,7 @@ The stable runtime freshly verifies and retains sharing leases on loaded code/as
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1026.145810**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.145810`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. The twenty-connection policy is source preparation; source/package verification does not establish installed, simultaneous-client or native acceptance.
+Current source release: **26.1026.153547**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.153547`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. The twenty-connection policy is source preparation; source/package verification does not establish installed, simultaneous-client or native acceptance.
 
 ## Table of Contents
 
