@@ -25,7 +25,7 @@ def main():
         "--install-only", action="store_true", help="Install/select and verify without starting MCP"
     )
     parser.add_argument("--stdio", action="store_true", help="Use MCP stdio instead of loopback HTTP")
-    parser.add_argument("--framework-wheel", help="Verified local shared framework 0.20.0 wheel")
+    parser.add_argument("--framework-wheel", help="Verified local shared framework 26.1103.174507 wheel")
     parser.add_argument(
         "--install-plugin", action="store_true", help="Explicit standalone plugin registration"
     )

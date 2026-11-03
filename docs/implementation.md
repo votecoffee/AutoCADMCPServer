@@ -74,7 +74,7 @@ degradation, distinct from native-operation success. Restart remains blocked unt
 surviving supervisor and cross-chat quiescence contract exist. See
 [service management](service-management.md).
 
-Framework 0.20.0 and MCP SDK/types 2.3.0 are pinned independently. Reviewed wheel bytes,
+Framework 26.1103.174507 and MCP SDK/types 2.3.0 are pinned independently. Reviewed wheel bytes,
 source/package fixtures, installed-cache verification, actual MCP use, native ODA and
 native AutoCAD acceptance are separate evidence layers. Keep personal deployment
 reports and preserved failures under ignored `.local/private-docs/`; do not turn

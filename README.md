@@ -21,7 +21,7 @@ The stable runtime freshly verifies and retains sharing leases on loaded code/as
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1026.153547**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1026.153547`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `0.20.0` and MCP SDK `2.3.0` remain independently pinned. The twenty-connection policy is source preparation; source/package verification does not establish installed, simultaneous-client or native acceptance.
+Current source release: **26.1103.180344**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1103.180344`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.174507` and MCP SDK `2.3.0` remain independently pinned. The repair releases completed work references and keeps slow process cleanup outside the resource ledger lock. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
 
 ## Table of Contents
 
@@ -53,7 +53,7 @@ Retained DWG conversion code is disabled in the standalone offline profile. DXF 
 From the project root, `InstallAndRun.cmd --help` lists options without installing dependencies or changing configuration. The same CMD installs and runs the application; `--install-only` stops after setup, and `--stdio` selects MCP stdio. Quote paths with spaces:
 
 ```powershell
-.\InstallAndRun.cmd --framework-wheel "C:\Package files\universal_codex_tools-0.20.0-py3-none-any.whl" --root "drawings=C:\Engineering Drawings" --install-only
+.\InstallAndRun.cmd --framework-wheel "C:\Package files\universal_codex_tools-26.1103.174507-py3-none-any.whl" --root "drawings=C:\Engineering Drawings" --install-only
 ```
 
 The default setup may register or refresh AutoCAD's standalone plugin. Use `--codex-integration none` to install the application without Codex registration. Existing roots are preserved. Setup remains an explicit installation operation; documentation and fixture checks do not require rerunning it on an existing installation.
@@ -68,7 +68,7 @@ and `--prepare-plugin --codex-integration none` when a separate publisher owns h
 ### Dependencies
 
 - [Python](https://www.python.org/downloads/) 3.11 or later. The PowerShell examples use Python 3.13.
-- The verified local `universal-codex-tools==0.20.0` framework wheel built from the [pushed framework baseline](https://github.com/votecoffee/CodexMCPBroker/commit/5b2cac50ca24d21a15b732e0424bb02fd794e1fb). It is a normal pinned Python dependency; no public package feed is shipped yet. MCP is pinned at **2.3.0**; setup rejects an older framework SDK pin instead of downgrading the app. See [framework dependency and verification](docs/shared-app-framework.md#dependency-and-packaging).
+- The verified local `universal-codex-tools==26.1103.174507` framework wheel built from the [reviewed framework repair](https://github.com/votecoffee/CodexMCPBroker/commit/0efbb9473d61b42c774e3cf30af558116d747844). It is a normal pinned Python dependency; no public package feed is shipped yet. MCP is pinned at **2.3.0**; setup rejects an older framework SDK pin instead of downgrading the app. See [framework dependency and verification](docs/shared-app-framework.md#dependency-and-packaging).
 - PDF/DXF extraction uses the locked Python libraries; no external converter or CAD application is needed. The default offline profile refuses ODA conversion even when ODA is installed. The separate [oda-read candidate](docs/oda-read.md) requires explicit configuration and a reviewed executable hash.
 
 AutoCAD highlighting remains unavailable in both profiles. Retained native code and COM stubs do not activate it. No configuration, environment or tool option enables AutoCAD COM attachment.
@@ -87,7 +87,7 @@ configuration and starts loopback MCP HTTP at `http://127.0.0.1:8796/mcp` by def
 conversion remains disabled. Source development environments remain local to the checkout.
 
 ```powershell
-.\InstallAndRun.cmd --framework-wheel 'C:\Packages\universal_codex_tools-0.20.0-py3-none-any.whl' --install-only
+.\InstallAndRun.cmd --framework-wheel 'C:\Packages\universal_codex_tools-26.1103.174507-py3-none-any.whl' --install-only
 .\InstallAndRun.cmd
 .\InstallAndRun.cmd --install-only
 .\InstallAndRun.cmd --port 8797
@@ -167,7 +167,7 @@ Python clients use `ElectricalService(service).build("drawings", ...)` from `aut
 
 ### Shared app framework
 
-The direct standalone server uses framework 0.20.0 for shared resource ownership and management. It exposes all 31 original operations plus guide/reference readers, a capability report, direct-owner index jobs and bounded artifact reads: 38 definitions. Source checks, app authorization and durable receipts remain authoritative.
+The direct standalone server uses framework 26.1103.174507 for shared resource ownership and management. It exposes all 31 original operations plus guide/reference readers, a capability report, direct-owner index jobs and bounded artifact reads: 38 definitions. Source checks, app authorization and durable receipts remain authoritative.
 
 The separate `ApplicationHost` prototype has fourteen fixed frontend tools and versioned drawing backends. `framework-prepare` creates isolated publications, but **host/proxy CLI startup is blocked** until SDK stdio processes have app-owned tracking and containment. Preparation does not activate that route. Earlier protocol fixtures and published snapshots remain source-assessment evidence.
 

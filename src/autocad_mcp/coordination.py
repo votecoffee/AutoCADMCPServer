@@ -8,7 +8,6 @@ import hashlib
 import os
 import threading
 import time
-from functools import partial
 from pathlib import Path
 
 import anyio
@@ -165,12 +164,15 @@ class RequestScheduler:
                 self.pending += 1
 
         def invoke():
-            if self.closing.is_set():
-                raise ResourceBusy("Owner is closing; queued operation was not admitted")
-            if not control:
-                with self.guard:
-                    self.active += 1
+            nonlocal fn, args, kwargs
+            admitted = False
             try:
+                if self.closing.is_set():
+                    raise ResourceBusy("Owner is closing; queued operation was not admitted")
+                if not control:
+                    with self.guard:
+                        self.active += 1
+                    admitted = True
                 if self.coordinator is None or control or not shared_work:
                     return fn(*args, **kwargs)
                 # This runs before Transactions.execute: a capacity refusal never
@@ -190,16 +192,22 @@ class RequestScheduler:
                         raise ResourceBusy("Owner is closing; queued operation was not admitted")
                     return fn(*args, **kwargs)
             finally:
-                if not control:
+                # The idle thread or a retained exception may keep this callable
+                # alive. Release its request captures when the operation ends.
+                fn = args = kwargs = None
+                if admitted:
                     with self.guard:
                         self.active -= 1
 
         try:
             # A disconnected caller does not abandon a running state mutation. Its durable receipt remains queryable.
             return await anyio.to_thread.run_sync(
-                partial(invoke), abandon_on_cancel=False, limiter=self.controls if control else self.limiter
+                invoke, abandon_on_cancel=False, limiter=self.controls if control else self.limiter
             )
         finally:
+            # Also covers cancellation before a queued callable starts. Running
+            # writes are shielded above until their durable operation completes.
+            fn = args = kwargs = None
             with self.guard:
                 if control:
                     self.pending_controls -= 1

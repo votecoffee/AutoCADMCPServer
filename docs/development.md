@@ -23,7 +23,7 @@ py -3.13 -m venv .local\dev-runtime
 ```
 
 Full protocol/lifecycle checks start processes and need their documented isolated
-configuration/registry. Keep framework 0.20.0 and MCP SDK/types 2.3.0 at reviewed
+configuration/registry. Keep framework 26.1103.174507 and MCP SDK/types 2.3.0 at reviewed
 hashes; a source checkout or a matching version number alone does not identify
 accepted package bytes. See [framework integration](shared-app-framework.md).
 

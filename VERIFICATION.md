@@ -63,7 +63,7 @@ The framework wheel is a required exact normal dependency built from the pushed 
 
 Run `python -m pytest tests/test_framework.py tests/test_framework_dependency.py tests/test_plugin.py -q -o junit_family=xunit1 --junitxml=PRIVATE_REPORT.xml` for focused framework checks, then the complete suite. Framework tests use actual drawing handlers, disposable sources, a private authenticated host and separate native clients/frontends. They verify fixed front-door schemas across backend/guide/parser updates, nested worker binding, result/schema parity, receipts, source preservation and deployment/config tampering. Latency samples are recorded as JUnit properties; keep reports private and state the selected transient lifecycle. See [framework acceptance limits](docs/shared-app-framework.md#validation-and-remaining-gaps). Native/Codex UI activation is not established by protocol fixtures.
 
-For framework 0.20 alignment, verify the exact wheel metadata, license, RECORD and source bytes against its pinned commit, including durable resource ownership and Windows process modules. Keep MCP at 2.3.0. Host publication settings remain source-assessment material: host/proxy/backend CLI startup is blocked pending SDK stdio ownership integration, and the installer refuses that frontend outside `--prepare-only`. Historical framework protocol fixtures do not clear this implementation gap. Default deployment is AutoCAD's independent native plugin; no universal plugin is selected. Optional Tasks, relay sources, remote OAuth, Redis and UI extensions remain uncomposed. Keep installed/native migration separate from source/package evidence.
+For framework 26.1103.174507 alignment, verify the exact wheel metadata, license, RECORD and source bytes against its pinned commit, including durable resource ownership and Windows process modules. Keep MCP at 2.3.0. Host publication settings remain source-assessment material: host/proxy/backend CLI startup is blocked pending SDK stdio ownership integration, and the installer refuses that frontend outside `--prepare-only`. Historical framework protocol fixtures do not clear this implementation gap. Default deployment is AutoCAD's independent native plugin; no universal plugin is selected. Optional Tasks, relay sources, remote OAuth, Redis and UI extensions remain uncomposed. Keep installed/native migration separate from source/package evidence.
 
 Current guidance, batch and artifact checks are in `tests/test_workflow_guidance.py` and `tests/test_batch_artifacts.py`. Run `python scripts/generate_skill.py --check` and validate the packaged skill's frontmatter separately. Real SDK protocol tests compare ordinary guide/reference results with `skills/list`, `skills/get` and resource hashes; exercise atomic update/removal/re-addition and failed publication; count cached discovery round trips; and verify independent clients plus reconnect. Test queued/running cancellation, duplicate start receipts, frozen paths/hashes, changed-source rejection, owner process loss and no redispatch. Check artifact bounds, current root authorization, completed receipt, tampering and tool/resource byte parity. The framework suite compares transient/retained results and records warm timings. Fixed stdio proxies do not forward native Skills/resources; verify ordinary readers there and native methods on the direct/app-owned HTTP profiles. Protocol success does not establish Codex skill activation or UI resource rendering.
 
@@ -78,12 +78,23 @@ Pure/stub ownership checks are in `tests/test_owned_resources.py`, `tests/test_o
 When an operator explicitly permits harmless non-MCP fixtures, select these lifetime nodes: `test_worker_capture_is_bounded_and_failures_stay_failures`, `test_timeout_terminates_owned_grandchild`, `test_abrupt_owner_exit_closes_worker_job`, `test_stdio_eof_fence_terminates_inflight_owned_child`, `test_nested_helper_retains_the_actual_supervisor_as_sole_owner`, and `test_protected_attachment_survives_owner_close_and_uncertain_detach`. They launch only disposable Python stand-ins in private registries. Exact captured process identities and retained handles control fixture cleanup; orphan recovery is reviewed and original receipts remain. They do not start MCP, AutoCAD, another engineering application, a plugin or a manager. The separate `test_stdio_eof_stops_cli_owner_without_handshake` **does start MCP** and must wait for that explicit authorization. Harmless-process evidence is not real MCP/Codex/native acceptance.
 ## Stable launcher repair checks
 
+For the shared cleanup repair, run `tests/test_scheduler_retention.py`,
+`tests/test_owned_resources.py`, `tests/test_dead_claim_recovery.py` and
+`tests/test_framework_dependency.py` against the exact pinned wheel. Verify idle
+argument/result release with a usable next request, cancellation preserving durable
+writes, independent ledger admission while an OS cleanup action waits, and refusal
+to reconcile while any private member remains alive. Keep the existing JSON store.
+Build a separate immutable installation for changed dependency bytes. Exercise one
+traceable drawing read and compare owned-process memory before/after worker drain,
+then verify normal EOF and exact owned exits. Preserve failed observations and live
+owners; source tests alone do not establish native or current-chat acceptance.
+
 Use disposable installation/configuration/state/registry roots and harmless DXF fixtures.
 Keep normal clients, drawings, journals and cached plugin files untouched. Run
 `tests/test_stable_policy.py`, `tests/test_process_identity.py`,
 `tests/test_dead_claim_recovery.py`, `tests/test_tool_contract.py`,
 `tests/test_launcher.py` and the existing ownership/lifetime/management suites against
-the reviewed framework 0.20.0 and SDK 2.3.0 environment. These cover policy and schema
+the reviewed framework 26.1103.174507 and SDK 2.3.0 environment. These cover policy and schema
 regressions; they do not replace installed protocol acceptance.
 
 Exercise the actual root CMD from another cwd and a path containing spaces/non-ASCII,

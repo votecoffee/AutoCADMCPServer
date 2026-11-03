@@ -2,6 +2,7 @@
 
 import os
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -54,6 +55,10 @@ class Driver:
 
             def __init__(self):
                 self.pid, self.identity = pid, identity
+
+            @property
+            def returncode(self):
+                return None if driver.state(identity) == "alive" else 0
 
             def resume(self):
                 driver.effects.append((pid, "resume"))
@@ -130,3 +135,54 @@ def test_uncertain_cleanup_keeps_original_receipt_without_replay(tmp_path):
     resources.close()
     assert resources.ledger.get(record.resource_id).receipt.model_dump() == original
     assert sum(effect == "stop" for _, effect in driver.effects) == 1
+
+
+def test_app_ledger_allows_admission_while_cleanup_os_action_waits(tmp_path):
+    from autocad_mcp.resource_ledger import ResourceLedger as AppLedger
+
+    driver = Driver()
+    ledger = AppLedger(tmp_path, driver=driver)
+    resources = OwnedResources(ledger=ledger)
+    launch = resources.launch_worker(["synthetic"], (), "unit")
+    entered, release = threading.Event(), threading.Event()
+    stop = launch.group.stop
+
+    def waiting_stop():
+        entered.set()
+        assert release.wait(10)
+        stop()
+
+    launch.group.stop = waiting_stop
+    with ThreadPoolExecutor(2) as pool:
+        cleanup = pool.submit(launch.close)
+        try:
+            assert entered.wait(5)
+            peer = AppLedger(tmp_path, driver=driver).owner("autocad")
+            admitted = pool.submit(peer.begin_launch, "independent admission", cleanup_mode="report")
+            record = admitted.result(timeout=1)
+            assert record.state == "launching"
+        finally:
+            release.set()
+        cleanup.result(timeout=5)
+    assert sum(effect == "stop" for _, effect in driver.effects) == 1
+
+
+def test_app_ledger_reconciliation_requires_all_private_members_departed(tmp_path):
+    from autocad_mcp.resource_ledger import ResourceLedger as AppLedger
+
+    driver = Driver()
+    ledger = AppLedger(tmp_path, driver=driver)
+    owner = ledger.owner("autocad")
+    launch = owner.launch(["synthetic"], "private test", allow_termination=True)
+    child = driver.identity(8100000, 2500)
+    driver.processes[child["pid"]] = child
+    with ledger._locked():
+        record = ledger.get(launch.resource_id)
+        record = ledger._replace(record, members=[child])
+    driver.processes.pop(launch.pid)
+    with pytest.raises(ValueError, match="every recorded private process"):
+        owner.reconcile(record.resource_id, record.revision, "root exited; child still alive")
+    assert ledger.get(record.resource_id).revision == record.revision
+    driver.processes.pop(child["pid"])
+    retired = owner.reconcile(record.resource_id, record.revision, "all private members observed departed")
+    assert retired.state == "released"

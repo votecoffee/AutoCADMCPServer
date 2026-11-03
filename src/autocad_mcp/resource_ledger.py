@@ -1,4 +1,4 @@
-"""Bounded acquisition of the existing 0.20 ledger byte lock; no effect retries."""
+"""Bounded acquisition of the compatible JSON ledger byte lock; no effect retries."""
 
 import errno
 import os

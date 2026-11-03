@@ -14,14 +14,16 @@ def fixture_wheel(tmp_path, monkeypatch):
     from scripts import framework_dependency
 
     wheel = tmp_path / "supplied.whl"
+    metadata = f"universal_codex_tools-{framework_dependency.VERSION}.dist-info"
     files = {
         "universal_tools/framework.py": b"# disposable framework fixture\n",
-        "universal_codex_tools-0.20.0.dist-info/licenses/LICENSE": b"MIT\n",
-        "universal_codex_tools-0.20.0.dist-info/METADATA": (
-            b"Metadata-Version: 2.4\nName: universal-codex-tools\nVersion: 0.20.0\nRequires-Dist: mcp==2.3.0\n"
-        ),
+        metadata + "/licenses/LICENSE": b"MIT\n",
+        metadata + "/METADATA": (
+            "Metadata-Version: 2.4\nName: universal-codex-tools\n"
+            f"Version: {framework_dependency.VERSION}\nRequires-Dist: mcp==2.3.0\n"
+        ).encode(),
     }
-    record = "universal_codex_tools-0.20.0.dist-info/RECORD"
+    record = metadata + "/RECORD"
     rows = [
         f"{name},sha256={base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip('=')},{len(data)}"
         for name, data in files.items()
