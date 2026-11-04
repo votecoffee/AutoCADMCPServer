@@ -185,6 +185,7 @@ class TrackedLaunch:
 
     def close(self):
         with self.resources.launch_guard:
+            attempts = getattr(self.group, "close_attempts", None)
             try:
                 result = self.launch.close()
                 if result["outcome"] == "uncertain":
@@ -194,9 +195,13 @@ class TrackedLaunch:
                 # Safe private workers have no dirty native documents. Even a
                 # journal/cleanup error cannot detach their kernel containment.
                 try:
-                    self.group.close()
+                    if not getattr(self.group, "handles_closed", False) and (
+                        attempts is None or self.group.close_attempts == attempts
+                    ):
+                        self.group.close()
                 finally:
-                    self.resources.launches.pop(self.launch.resource_id, None)
+                    if getattr(self.group, "handles_closed", True):
+                        self.resources.launches.pop(self.launch.resource_id, None)
                     self.resources._observe(self.launch.owner.ledger.get(self.launch.resource_id))
 
 

@@ -10,6 +10,7 @@ import os
 import re
 import signal
 import subprocess
+import threading
 import time
 from contextlib import ExitStack
 from ctypes import wintypes as w
@@ -36,34 +37,63 @@ class StreamContainedProcess(ContainedProcess):
 
     def __init__(self, *args):
         super().__init__(*args)
-        self._close_attempted, self._close_error = False, None
+        self._close_lock = threading.RLock()
+        self._close_attempts, self._close_error = 0, None
+        self._job_handle = None
+
+    @property
+    def handles_closed(self):
+        with self._close_lock:
+            return (
+                self.job is None
+                and self._job_handle is None
+                and not self.info.thread
+                and not self.info.process
+            )
+
+    @property
+    def close_attempts(self):
+        with self._close_lock:
+            return self._close_attempts
 
     def _close_job(self):
-        job, self.job = self.job, None
+        job = self.job
         if job is not None:
-            job.Close()
+            if isinstance(job, int) or hasattr(job, "Detach"):
+                # PyHANDLE.Close consumes its wrapper even when Windows rejects
+                # the close. Retain ownership of the original value ourselves.
+                if self._job_handle is None:
+                    self._job_handle = int(job)
+                if hasattr(job, "Detach") and int(job):
+                    job.Detach()
+                self.job = self._job_handle
+                checked(self.driver.kernel.CloseHandle(self._job_handle))
+                self._job_handle = None
+            else:
+                job.Close()
+            self.job = None
 
     def _close_handle(self, name):
         handle = getattr(self.info, name)
-        setattr(self.info, name, None)
         if handle:
             checked(self.driver.kernel.CloseHandle(handle))
+            setattr(self.info, name, None)
 
     def close(self):
-        if self._close_attempted:
-            if self._close_error is not None:
-                raise self._close_error
-            return
-        self._close_attempted = True
-        try:
-            with ExitStack() as cleanup:
-                cleanup.callback(self._close_handle, "process")
-                cleanup.callback(self._close_handle, "thread")
-                cleanup.callback(self._close_job)
-                _ = self.returncode
-        except BaseException as error:
-            self._close_error = error
-            raise
+        with self._close_lock:
+            if self.handles_closed:
+                return
+            self._close_attempts += 1
+            try:
+                with ExitStack() as cleanup:
+                    cleanup.callback(self._close_handle, "process")
+                    cleanup.callback(self._close_handle, "thread")
+                    cleanup.callback(self._close_job)
+                    _ = self.returncode
+            except BaseException as error:
+                if self._close_error is None:
+                    self._close_error = error
+                raise
 
 
 class StreamProcessDriver(ProcessDriver):

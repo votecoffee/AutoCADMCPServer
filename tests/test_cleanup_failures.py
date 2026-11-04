@@ -88,9 +88,15 @@ def test_private_group_close_fault_does_not_skip_other_original_handles(failure)
             "original process",
         }
     before = list(events)
-    with pytest.raises(OSError) as repeated:
+    if failure == "observation":
         group.close()
-    assert repeated.value is first.value and events == before
+        assert events == before
+    else:
+        with pytest.raises(OSError):
+            group.close()
+        pending = ["observation", "job", "thread", "process"] if failure == "all" else [failure]
+        assert events == before + pending
+    assert group._close_error is first.value
 
 
 @pytest.mark.skipif(os.name != "nt", reason="Exact retained Windows process/job handles")

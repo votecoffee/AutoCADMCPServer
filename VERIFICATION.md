@@ -181,3 +181,16 @@ The original error must remain observable while the exited thread stops counting
 as active. Completed work may admit a successor; an unknown job must retain its
 record and continue to block admission at the configured job bound. Check that
 the original effect executes once and the selected source bytes stay unchanged.
+
+For retained original handles, run `tests/test_owned_handle_completion.py` with
+`tests/test_cleanup_failures.py`, `tests/test_owned_resources.py` and
+`tests/test_owned_process_stubs.py` against the pinned framework. Inject failures
+before job/thread/process close, then verify a later explicit close finishes only
+the pending originals, concurrent callers serialize, and termination/receipt data
+are not replayed. Unknown outcomes must remain blocked. The Windows controls
+protect real private job/process handles from close, retain creation identities,
+verify process exit and empty containment before removing protection, and complete
+closure through the app owner. Job closure must retain the raw value before
+detaching PyHANDLE: its Close method can consume the wrapper on an OS failure.
+Keep the old failing guard and test a newer framework separately from adoption;
+compatibility alone does not change the installed dependency pin.

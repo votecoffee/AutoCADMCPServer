@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "26.1104.32758",
-  "display_version": "26.1104.032758",
+  "version": "26.1104.41349",
+  "display_version": "26.1104.041349",
   "version_timezone": "America/New_York",
   "files": {
     ".gitattributes": {
@@ -25,12 +25,12 @@
       "bytes": 1067
     },
     "README.md": {
-      "sha256": "cdb053f611065c8291880fdeb80e2d3ab32c5a5ef2180facf2c2656027930389",
-      "bytes": 27765
+      "sha256": "2cb2d6b6ec2850847333c80cb29c3a3c585798213d4c05edd314023755b6fccd",
+      "bytes": 27833
     },
     "VERIFICATION.md": {
-      "sha256": "77c9d5452a989f030178a666d1984b3acf53589e9b3b8422c81425693de67638",
-      "bytes": 23742
+      "sha256": "a94e6829403a9c25913334129e70c68069b23e5adcdf575bb2af2ada6b93652e",
+      "bytes": 24681
     },
     "assets/README.md": {
       "sha256": "8ea890834e8eaebd9855310d405310d4d4ef2437f1decd31513d4e844dd8b913",
@@ -109,7 +109,7 @@
       "bytes": 378
     },
     "plugins/autocad/.codex-plugin/plugin.json": {
-      "sha256": "91853ad34a927d62c427c6cb7d4b0be4b90ff091a137823dcde8c61c3b342368",
+      "sha256": "6109645bf449fc66a40794a56e73119d5c5b8cf7c93efe9cacf7feced095d6c9",
       "bytes": 994
     },
     "plugins/autocad/.mcp.json": {
@@ -125,7 +125,7 @@
       "bytes": 177
     },
     "plugins/autocad/plugin.json": {
-      "sha256": "a05a5387647a90b519da966e0bfcd2deb140091eff05c6518e2df3eee35b46c4",
+      "sha256": "26f1970f40c03a8283babb402542b85014b9bc19962df38a5a9bdd453c347afb",
       "bytes": 1129
     },
     "plugins/autocad/skills/drawing-analysis/SKILL.md": {
@@ -133,7 +133,7 @@
       "bytes": 1460
     },
     "pyproject.toml": {
-      "sha256": "1ed2d5cb5283347a2a54fa958bd1831b45dca6ed515eb276820fbc22a1e50b1a",
+      "sha256": "5c9854a36eabb802abec0aa8b5f90e65b65cadb247a186d22ed291b9cd078214",
       "bytes": 999
     },
     "requirements-dev-lock.txt": {
@@ -309,12 +309,12 @@
       "bytes": 6498
     },
     "src/autocad_mcp/owned_process.py": {
-      "sha256": "a10a46efec77613bb8602ba8b12e9872e7f45ff51f411748c3f84d80d61d9901",
-      "bytes": 15899
+      "sha256": "a6ff2153525e541bcfe5b65a655b5b41ac66161ad803ae94e3a99b25a58a8fc8",
+      "bytes": 17014
     },
     "src/autocad_mcp/owned_resources.py": {
-      "sha256": "a6a9222d40c5444fb766449305c513eb8877b92631a6ecae50308aaa85bae18e",
-      "bytes": 8386
+      "sha256": "5467b768d13b92ee476f04994ac57ef91b983903babbc35a3ac853019e63eae5",
+      "bytes": 8712
     },
     "src/autocad_mcp/process_identity.py": {
       "sha256": "71f4339fe4ccb19929b3b1c9a2a3fdfed1c9c5063019c84e2ab5b4c2d94583e3",
@@ -353,7 +353,7 @@
       "bytes": 6547
     },
     "src/autocad_mcp/version.py": {
-      "sha256": "850d0d30f3586cc982e6a6fe69464125360ab769f23d18cea75ee1e3ec01e3b0",
+      "sha256": "2a7755b81d5020afe9bfb1b99ba3c65e06c82a475bf0c4651acce53e9a22d0fc",
       "bytes": 1035
     },
     "src/autocad_mcp/worker_capture.py": {
@@ -385,8 +385,8 @@
       "bytes": 4296
     },
     "tests/test_cleanup_failures.py": {
-      "sha256": "78f566a4c04b3393151dd95d96418815cfd5ebfdfde3dc7ad1a6369b0d4cd4e6",
-      "bytes": 7668
+      "sha256": "da97bff5ee343a604343fd74c50d9087e494fe893ca9116660a73bfb455e8674",
+      "bytes": 7883
     },
     "tests/test_codex_config.py": {
       "sha256": "cbeac989cbaa75b7f6aee6b970fd3e6c0e820903090ae7ed8f85df0d9b744bb6",
@@ -463,6 +463,10 @@
     "tests/test_offline_profile.py": {
       "sha256": "91592fdbfc4ce6d4087fbf0749073ace610976b6468f6fba6028eca864dd41cb",
       "bytes": 7075
+    },
+    "tests/test_owned_handle_completion.py": {
+      "sha256": "6ad1253c00cf7c8ca1e37d923f43a4a8b106fbdbd2556d18424e9458f3dd422d",
+      "bytes": 11159
     },
     "tests/test_owned_inventory.py": {
       "sha256": "a5b135b48f4b1fe7114f7cdd8cc9ccd457940d1c9e6c17c23e384c6fdede395f",
