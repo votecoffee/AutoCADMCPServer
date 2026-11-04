@@ -68,6 +68,13 @@ deleted to make capacity appear available.
 
 `cad_concurrency_status` reports active/queued counts for the answering MCP process and shared worker limits. It does not claim to count all requests in other chats. `cad_status` reports configured concurrency settings. Control calls use separate admission capacity so extraction saturation does not put them behind the normal work queue.
 
+Cancellation before local admission prevents dispatch. After admission, an independent
+operation task retains that local permit until the synchronous work and its worker
+lease finish. Repeated direct `asyncio.Task.cancel()` calls cannot make a request
+appear finished while its worker still owns capacity. The caller receives cancellation
+after drain; successful or failed durable write receipts retain the actual outcome.
+Original EOF/parent-loss fences still govern whole-process shutdown.
+
 Same-content cold extraction is coordinated by a content-key lock: one process publishes the cache, and other callers reuse it. Cache and snapshot publication uses atomic replacement. The index uses SQLite WAL, explicit per-file write transactions, and a consistent read transaction for search metadata and records. Failed index replacement rolls back its rows and source metadata. Connections are closed after each transaction. Existing project snapshots cannot be overwritten with different content under the same ID.
 
 OS locks release when an owner process exits. Lock files remain in app state; their existence alone does not mean a resource is locked. There is no time-based lock stealing or unsafe deletion of a live owner's lock.

@@ -84,6 +84,10 @@ For the shared cleanup repair, run `tests/test_scheduler_retention.py`,
 argument/result release with a usable next request, cancellation preserving durable
 writes, independent ledger admission while an OS cleanup action waits, and refusal
 to reconcile while any private member remains alive. Keep the existing JSON store.
+Exercise repeated direct `asyncio.Task.cancel()` while a real worker lease is held:
+the caller must stay pending until completion, counters must remain nonnegative,
+and the exact write receipt must keep its successful or failed outcome. Separately
+cancel a locally queued write and verify it never creates a transaction or effect.
 The app-owned cleanup path must reuse one full record scan; run
 `test_app_cleanup_reuses_one_full_record_scan` with the exact framework wheel.
 Build a separate immutable installation for changed dependency bytes. Exercise one

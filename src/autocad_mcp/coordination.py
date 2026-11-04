@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import errno
 import hashlib
@@ -201,9 +202,34 @@ class RequestScheduler:
 
         try:
             # A disconnected caller does not abandon a running state mutation. Its durable receipt remains queryable.
-            return await anyio.to_thread.run_sync(
-                invoke, abandon_on_cancel=False, limiter=self.controls if control else self.limiter
-            )
+            # Keep local admission in the caller so queued cancellation can still
+            # prevent dispatch. Once admitted, retain its permit through cleanup.
+            async with (self.controls if control else self.limiter):
+                operation = anyio.to_thread.run_sync(
+                    invoke, abandon_on_cancel=False, limiter=anyio.CapacityLimiter(1)
+                )
+                try:
+                    loop = asyncio.get_running_loop()
+                except RuntimeError:  # Other AnyIO backends have no Task.cancel().
+                    return await operation
+                work = loop.create_task(operation)
+                try:
+                    return await asyncio.shield(work)
+                except asyncio.CancelledError:
+                    # Raw Task.cancel() bypasses AnyIO shielding. Repeated caller
+                    # cancellation must not free admission or request captures
+                    # while the independent owned operation still uses them.
+                    with anyio.CancelScope(shield=True):
+                        while not work.done():
+                            try:
+                                await asyncio.shield(work)
+                            except asyncio.CancelledError:
+                                continue
+                            except BaseException:
+                                break
+                    if not work.cancelled():
+                        work.exception()  # Retrieve failure; durable receipts keep its outcome.
+                    raise
         finally:
             # Also covers cancellation before a queued callable starts. Running
             # writes are shielded above until their durable operation completes.
