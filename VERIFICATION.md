@@ -88,6 +88,9 @@ Exercise repeated direct `asyncio.Task.cancel()` while a real worker lease is he
 the caller must stay pending until completion, counters must remain nonnegative,
 and the exact write receipt must keep its successful or failed outcome. Separately
 cancel a locally queued write and verify it never creates a transaction or effect.
+Retain a completed cancelled reader task and its cancellation traceback. Its discarded
+result must become unreachable while the traceback and cancellation remain intact;
+verify both ordinary and control lanes, balanced permits, and a usable next read.
 The app-owned cleanup path must reuse one full record scan; run
 `test_app_cleanup_reuses_one_full_record_scan` with the exact framework wheel.
 Build a separate immutable installation for changed dependency bytes. Exercise one

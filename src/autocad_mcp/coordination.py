@@ -233,7 +233,9 @@ class RequestScheduler:
         finally:
             # Also covers cancellation before a queued callable starts. Running
             # writes are shielded above until their durable operation completes.
-            fn = args = kwargs = None
+            # A retained cancellation traceback must not keep a completed task's
+            # discarded result, exception or request context alive after drain.
+            fn = args = kwargs = operation = work = None
             with self.guard:
                 if control:
                     self.pending_controls -= 1

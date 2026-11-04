@@ -73,6 +73,8 @@ operation task retains that local permit until the synchronous work and its work
 lease finish. Repeated direct `asyncio.Task.cancel()` calls cannot make a request
 appear finished while its worker still owns capacity. The caller receives cancellation
 after drain; successful or failed durable write receipts retain the actual outcome.
+Completed operation-task references are cleared after drain so retaining a cancelled
+reader's traceback does not also retain its discarded result or request context.
 Original EOF/parent-loss fences still govern whole-process shutdown.
 
 Same-content cold extraction is coordinated by a content-key lock: one process publishes the cache, and other callers reuse it. Cache and snapshot publication uses atomic replacement. The index uses SQLite WAL, explicit per-file write transactions, and a consistent read transaction for search metadata and records. Failed index replacement rolls back its rows and source metadata. Connections are closed after each transaction. Existing project snapshots cannot be overwritten with different content under the same ID.

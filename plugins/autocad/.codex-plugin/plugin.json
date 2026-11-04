@@ -1,6 +1,6 @@
 {
   "name": "autocad",
-  "version": "26.1103.195738",
+  "version": "26.1103.220509",
   "description": "Extract and trace local CAD and Electrical drawing evidence with AutoCAD MCP Server.",
   "author": {
     "name": "votecoffee"

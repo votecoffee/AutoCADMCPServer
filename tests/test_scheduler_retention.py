@@ -147,3 +147,36 @@ async def test_raw_task_cancel_while_locally_queued_never_dispatches_write(tmp_p
     assert not effects
     assert transactions.get("never-dispatched")["state"] == "not_found"
     assert scheduler.pending == scheduler.active == 0
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("control", [False, True])
+async def test_retained_cancelled_reader_traceback_does_not_pin_discarded_result(control):
+    scheduler = RequestScheduler(workers=1)
+    entered, release = threading.Event(), threading.Event()
+    references, retained_errors = [], []
+
+    def reader():
+        entered.set()
+        assert release.wait(3)
+        value = Payload()
+        references.append(weakref.ref(value))
+        return value
+
+    task = asyncio.create_task(scheduler.run(reader, control=control))
+    try:
+        assert await anyio.to_thread.run_sync(entered.wait, 3)
+        task.cancel()
+        await asyncio.sleep(0)
+    finally:
+        release.set()
+    try:
+        await task
+    except asyncio.CancelledError as error:
+        retained_errors.append(error)
+    await anyio.sleep(0.02)
+    gc.collect()
+    assert task.cancelled() and retained_errors
+    assert references[0]() is None, "Cancelled request traceback retained its discarded read result"
+    assert scheduler.pending == scheduler.pending_controls == scheduler.active == 0
+    assert await scheduler.run(lambda: "still usable", control=control) == "still usable"
