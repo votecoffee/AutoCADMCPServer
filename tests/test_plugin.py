@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -43,7 +44,9 @@ def test_plugin_binding_is_local_independent_and_relocatable(tmp_path):
     assert servers["autocad"]["env"]["AUTOCAD_MCP_EXECUTION_PROFILE"] == "offline"
     assert all(servers["autocad"]["env"][name] == "1" for name in NUMERICAL_ENVIRONMENT)
     assert servers["autocad"]["env"]["AUTOCAD_MCP_PLUGIN_DISPLAY_VERSION"] == __display_version__
-    assert servers["autocad"]["command"] == str(python)
+    assert servers["autocad"]["command"] == python.name
+    assert servers["autocad"]["env"]["PATH"].split(os.pathsep)[0] == str(python.parent)
+    assert servers["autocad"]["cwd"] == "${PLUGIN_DATA}"
     assert servers["autocad"]["args"] == ["-m", "autocad_mcp", "--config", str(config), "serve"]
     assert (
         json.loads((template / "mcp.json").read_text(encoding="utf-8"))["mcpServers"]["autocad"]["type"]
@@ -85,3 +88,48 @@ def test_plugin_binding_is_local_independent_and_relocatable(tmp_path):
     oda_binding = json.loads((oda_package / "mcp.json").read_bytes())["mcpServers"]["autocad"]
     assert oda_binding["env"]["AUTOCAD_MCP_EXECUTION_PROFILE"] == "oda-read"
     assert oda_binding["args"] == ["-m", "autocad_mcp", "--config", str(alternate), "serve"]
+
+
+def test_stable_plugin_bare_command_keeps_reviewed_runtime_and_direct_binding(tmp_path, monkeypatch):
+    import hashlib
+
+    from scripts.stable_install import binding
+
+    source = Path(__file__).resolve().parents[1]
+    repo = tmp_path / "publisher & source"
+    for name in FILES:
+        target = repo / "plugins/autocad" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / "plugins/autocad" / name, target)
+    home = tmp_path / "reviewed app & 線"
+    (home / "Python").mkdir(parents=True)
+    (home / "Python/python.exe").write_bytes(b"fixture; never executed")
+    (home / "StartMcp.py").write_bytes(b"# reviewed launcher fixture")
+    config = home / "config.json"
+    config.write_bytes(b'{"execution_profile":"offline"}')
+    manifest = json.dumps(
+        {"version": __version__, "config_sha256": hashlib.sha256(config.read_bytes()).hexdigest()}
+    ).encode()
+    generation = hashlib.sha256(manifest).hexdigest()
+    snapshot = home / "launcher/snapshots" / generation
+    snapshot.mkdir(parents=True)
+    (snapshot / "manifest.json").write_bytes(manifest)
+    pointer = home / "launcher/current.json"
+    pointer.write_text(json.dumps({"generation": generation}), encoding="utf-8")
+    original = {p: p.read_bytes() for p in home.rglob("*") if p.is_file()}
+    prior_path = str(tmp_path / "existing executable search")
+    monkeypatch.setenv("PATH", prior_path)
+    result = prepare(repo, config, stable_home=home)
+    package = Path(result["package"])
+    modern = json.loads((package / "mcp.json").read_bytes())["mcpServers"]["autocad"]
+    legacy = json.loads((package / ".mcp.json").read_bytes())["mcpServers"]["autocad"]
+    direct = binding(home)
+    assert modern == legacy
+    assert modern["command"] == "python.exe"
+    assert modern["env"]["PATH"] == str(home / "Python") + os.pathsep + prior_path
+    assert modern["args"] == direct["args"] and modern["cwd"] == "${PLUGIN_DATA}"
+    assert direct["cwd"] == str(home)
+    assert direct["command"] == str(home / "Python/python.exe")
+    assert result["publishable"] and result["deployment_scope"] == "app_owned_stable"
+    assert set(p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()) == set(FILES)
+    assert all(p.read_bytes() == data for p, data in original.items())

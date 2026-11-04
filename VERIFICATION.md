@@ -161,3 +161,14 @@ successor admission. Keep the failing control and fixture-only safety cleanup
 evidence. Existing uncertain receipts and protected owners must remain unchanged.
 One installed candidate DXF read through the ordinary MCP wire separately verifies
 worker drain and normal EOF; it does not establish current-chat or native acceptance.
+
+For plugin command packaging, run `tests/test_plugin.py` and
+`tests/test_stable_registration.py`. Confirm a bare command, the reviewed interpreter
+directory first in the child `PATH`, identical modern/legacy server definitions,
+unchanged absolute stable launcher arguments, a `${PLUGIN_DATA}` plugin cwd,
+an unchanged canonical direct binding, and no added executable or wrapper.
+Prepare with `scripts/install_plugin.py --prepare-only --stable-home ...` and check
+that exact immutable package through the installed Codex loader in a disposable
+`CODEX_HOME`. Keep normal settings and cached packages untouched during this check.
+Record `plugin/read`, loader diagnostics, resolved process image and natural EOF;
+loader acceptance alone does not establish normal plugin publication or activation.

@@ -25,12 +25,12 @@
       "bytes": 1067
     },
     "README.md": {
-      "sha256": "5de48c225544479b01180880a26fe10f9b1cb196367a086fc0aa89f823588f95",
-      "bytes": 27294
+      "sha256": "74014849cf3e8394e664fc60ee0a44fee21c8c748c733e35c4677c0ca136fbf1",
+      "bytes": 27721
     },
     "VERIFICATION.md": {
-      "sha256": "4b6aa41bb033d9e7061f3ca9e55b4f65751de2fdcd9d4e70e0aa985e525bde0e",
-      "bytes": 22319
+      "sha256": "5c52a3f1fc61d57af33f16862990437d2bcbcef5241116b1177b035bd59cfe7e",
+      "bytes": 23114
     },
     "assets/README.md": {
       "sha256": "8ea890834e8eaebd9855310d405310d4d4ef2437f1decd31513d4e844dd8b913",
@@ -169,8 +169,8 @@
       "bytes": 625
     },
     "scripts/install_plugin.py": {
-      "sha256": "a89b17262f410535fd74de849e92d5d02b678e209d9e2e55c3d6e2dd19253ad7",
-      "bytes": 11735
+      "sha256": "9779a76783e3eb6a42f4e85febc2ed5046315a3a7160afd558666fa7e09f90cf",
+      "bytes": 12406
     },
     "scripts/launcher.py": {
       "sha256": "6576dd122ef161b5d2dd9a9684d91580949d397834041efe1f16893c9cd076d7",
@@ -473,8 +473,8 @@
       "bytes": 10258
     },
     "tests/test_plugin.py": {
-      "sha256": "d317b9bde26a73683f90ee48a07f223d477ce319ac1859f95c8695d53cfc4967",
-      "bytes": 4213
+      "sha256": "66947a9661b7c4901c4302cfaf8b1ff1f20652f96b9b5b1a2fb02be75b29e38c",
+      "bytes": 6690
     },
     "tests/test_process_identity.py": {
       "sha256": "7b54e522adfb41d7bcb1bb1c292daea29f707a0f22fdf403d5e9f177f0c18f42",

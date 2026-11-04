@@ -154,6 +154,16 @@ def prepare(
         ]
     elif frontend != "legacy" or host_state is not None:
         raise ValueError("Select legacy or framework explicitly; host state applies only to framework")
+    # Agent Plugins accept bare executable names or contained ./ commands.
+    # Resolve the same reviewed interpreter through this child's PATH, without
+    # copying a runtime into disposable plugin caches or introducing a shell.
+    executable = Path(server["command"])
+    server["command"] = executable.name
+    inherited_path = os.environ.get("PATH", "")
+    server["env"]["PATH"] = str(executable.parent) + (os.pathsep + inherited_path if inherited_path else "")
+    # Codex creates this persistent directory outside its disposable plugin cache.
+    # Stable launcher/configuration arguments remain absolute and authenticated.
+    server["cwd"] = "${PLUGIN_DATA}"
     portable = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"autocad": server},
