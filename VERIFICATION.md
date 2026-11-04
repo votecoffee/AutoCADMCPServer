@@ -172,3 +172,12 @@ that exact immutable package through the installed Codex loader in a disposable
 `CODEX_HOME`. Keep normal settings and cached packages untouched during this check.
 Record `plugin/read`, loader diagnostics, resolved process image and natural EOF;
 loader acceptance alone does not establish normal plugin publication or activation.
+
+For batch finalization, run `tests/test_batch_cleanup.py` with
+`tests/test_batch_artifacts.py` and `tests/test_management.py` against the pinned
+framework. The cleanup regression uses real private threads, SQLite job records
+and OS byte locks, with a close error injected after the exact lease is released.
+The original error must remain observable while the exited thread stops counting
+as active. Completed work may admit a successor; an unknown job must retain its
+record and continue to block admission at the configured job bound. Check that
+the original effect executes once and the selected source bytes stay unchanged.

@@ -258,7 +258,9 @@ class BatchJobs:
                 )
                 db.execute("UPDATE jobs SET state=?,stage=? WHERE id=?", (state, stage, job))
         finally:
-            lease.__exit__(None, None, None)
-            with self.guard:
-                self.active -= 1
-                self.threads.pop(job, None)
+            try:
+                lease.__exit__(None, None, None)
+            finally:
+                with self.guard:
+                    self.active -= 1
+                    self.threads.pop(job, None)

@@ -21,7 +21,7 @@ The stable runtime freshly verifies and retains sharing leases on loaded code/as
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1104.10055**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1104.10055` (display `26.1104.010055`). [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. Private worker teardown now attempts independent tree, capture and original-handle cleanup even when an earlier close or exit observation raises. Errors and uncertain ownership remain visible; completed close operations are not replayed. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
+Current source release: **26.1104.32758**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1104.32758` (display `26.1104.032758`). [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. Background index workers clear their local activity and thread registration even when releasing the job lease raises; completed and unknown job records remain intact. Private worker teardown still attempts independent tree, capture and original-handle cleanup after earlier errors. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
 
 ## Table of Contents
 
