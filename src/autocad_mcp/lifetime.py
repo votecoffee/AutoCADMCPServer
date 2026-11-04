@@ -5,6 +5,7 @@ import ctypes
 import os
 import sys
 import threading
+from contextlib import ExitStack
 from ctypes import wintypes as w
 
 from .coordination import Coordinator, ResourceBusy
@@ -59,9 +60,11 @@ def parent_lifetime(*, stdio=False, on_loss=None, grace=3):
                     current = win32api.GetCurrentProcess()
                     pipe = win32api.DuplicateHandle(current, candidate, current, 0, False, 2)
         except BaseException:
-            if pipe is not None:
-                pipe.Close()
-            parent.Close()
+            try:
+                if pipe is not None:
+                    pipe.Close()
+            finally:
+                parent.Close()
             raise
 
     def lost_owner():
@@ -103,12 +106,13 @@ def parent_lifetime(*, stdio=False, on_loss=None, grace=3):
         yield
     finally:
         stop.set()
-        for thread in started:
-            thread.join(timeout=1)
-        if pipe is not None:
-            pipe.Close()
-        if parent is not None:
-            parent.Close()
+        with ExitStack() as cleanup:
+            if parent is not None:
+                cleanup.callback(parent.Close)
+            if pipe is not None:
+                cleanup.callback(pipe.Close)
+            for thread in reversed(started):
+                cleanup.callback(thread.join, timeout=1)
 
 
 @contextlib.contextmanager

@@ -240,7 +240,9 @@ class Function:
         return self.fn(*args)
 
 
-@pytest.mark.parametrize("failure", [None, "duplicate", "parent_thread", "pipe_thread", "body"])
+@pytest.mark.parametrize(
+    "failure", [None, "duplicate", "parent_thread", "pipe_thread", "body", "pipe_close", "join"]
+)
 def test_monitor_duplicate_is_noninherited_and_owned_once_even_on_partial_start(monkeypatch, failure):
     events = []
 
@@ -253,6 +255,8 @@ def test_monitor_duplicate_is_noninherited_and_owned_once_even_on_partial_start(
 
         def Close(self):
             events.append(("close", self.name))
+            if failure == "pipe_close" and self.name == "pipe":
+                raise OSError("Synthetic pipe close failure")
 
     parent, pipe = Handle("parent"), Handle("pipe")
 
@@ -277,6 +281,8 @@ def test_monitor_duplicate_is_noninherited_and_owned_once_even_on_partial_start(
         def join(self, timeout):
             events.append(("join", self.name))
             assert timeout == 1
+            if failure == "join" and self.name == "autocad-owner-watch":
+                raise OSError("Synthetic join failure")
 
     kernel = SimpleNamespace(
         WaitForSingleObject=Function(lambda *args: 258),

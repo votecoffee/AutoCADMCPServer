@@ -147,3 +147,17 @@ private captures and genuine owner receipts. These focused checks do not establi
 installed twenty-client availability. Independent exact source/package/pin review
 precedes changed actual MCP, domain or normal-promotion cases; do not repeat a
 settled installation or reinterpret earlier timing/observer failures as passed.
+
+For independent helper cleanup, run `tests/test_cleanup_failures.py`,
+`tests/test_worker_capture.py`, `tests/test_owned_process_stubs.py`,
+`tests/test_owned_resources.py`, `tests/test_lifetime.py` and
+`tests/test_stdio_lifetime.py` against the pinned framework, including child processes.
+Fault controls cover capture writer/reader and stdin close, reader-thread join,
+exit observation, private job/thread/process handle close, terminal observation
+and the parent-monitor handles. Check chained errors and repeated close without
+effect replay. The harmless one-slot case retains the original process and job
+handles: after a writer-close fault, tree exit and a terminal receipt must precede
+successor admission. Keep the failing control and fixture-only safety cleanup
+evidence. Existing uncertain receipts and protected owners must remain unchanged.
+One installed candidate DXF read through the ordinary MCP wire separately verifies
+worker drain and normal EOF; it does not establish current-chat or native acceptance.

@@ -193,9 +193,11 @@ class TrackedLaunch:
             finally:
                 # Safe private workers have no dirty native documents. Even a
                 # journal/cleanup error cannot detach their kernel containment.
-                self.group.close()
-                self.resources.launches.pop(self.launch.resource_id, None)
-                self.resources._observe(self.launch.owner.ledger.get(self.launch.resource_id))
+                try:
+                    self.group.close()
+                finally:
+                    self.resources.launches.pop(self.launch.resource_id, None)
+                    self.resources._observe(self.launch.owner.ledger.get(self.launch.resource_id))
 
 
 owned_resources = OwnedResources()

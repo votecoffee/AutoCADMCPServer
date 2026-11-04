@@ -6,7 +6,7 @@ import sys
 from types import SimpleNamespace
 
 import pytest
-from universal_tools.resources import ResourceLedger
+from universal_tools.resources import ResourceLedger, ResourceOwner
 
 from autocad_mcp import owned_process
 from autocad_mcp.owned_resources import OwnedResources
@@ -111,6 +111,12 @@ def test_durable_identity_precedes_resume_and_startup_failures_close_job(tmp_pat
     driver.host_id = "a" * 64
     ledger = ResourceLedger(tmp_path, driver=driver)
     resources = OwnedResources(ledger=ledger)
+    if failure == "binding":
+
+        def bind_error(*args, **kwargs):
+            raise OSError("Synthetic durable binding failure")
+
+        monkeypatch.setattr(ResourceOwner, "bind_process", bind_error)
 
     class Job:
         def __int__(self):
@@ -217,7 +223,9 @@ def test_durable_identity_precedes_resume_and_startup_failures_close_job(tmp_pat
                 "CreateProcessW": create,
                 "ResumeThread": resume,
                 "QueryInformationJobObject": members,
-                "CloseHandle": lambda handle: events.append(("handle_closed", handle)),
+                "CloseHandle": lambda handle: events.append(("handle_closed", handle)) or True,
+                "WaitForSingleObject": lambda *args: 258 if alive["worker"] else 0,
+                "GetExitCodeProcess": lambda handle, code: setattr(code._obj, "value", 0) or True,
             }.items()
         }
     )

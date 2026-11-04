@@ -11,6 +11,7 @@ import re
 import signal
 import subprocess
 import time
+from contextlib import ExitStack
 from ctypes import wintypes as w
 from pathlib import Path
 
@@ -28,6 +29,41 @@ from .worker_capture import Captures
 
 DIAGNOSTIC_BYTES = 65_536
 TREE_ENV = "AUTOCAD_MCP_OWNED_TREE"
+
+
+class StreamContainedProcess(ContainedProcess):
+    """Close each original private-worker handle even if exit observation fails."""
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self._close_attempted, self._close_error = False, None
+
+    def _close_job(self):
+        job, self.job = self.job, None
+        if job is not None:
+            job.Close()
+
+    def _close_handle(self, name):
+        handle = getattr(self.info, name)
+        setattr(self.info, name, None)
+        if handle:
+            checked(self.driver.kernel.CloseHandle(handle))
+
+    def close(self):
+        if self._close_attempted:
+            if self._close_error is not None:
+                raise self._close_error
+            return
+        self._close_attempted = True
+        try:
+            with ExitStack() as cleanup:
+                cleanup.callback(self._close_handle, "process")
+                cleanup.callback(self._close_handle, "thread")
+                cleanup.callback(self._close_job)
+                _ = self.returncode
+        except BaseException as error:
+            self._close_error = error
+            raise
 
 
 class StreamProcessDriver(ProcessDriver):
@@ -187,7 +223,7 @@ class StreamProcessDriver(ProcessDriver):
                     ctypes.byref(info),
                 )
             )
-            return ContainedProcess(self, job, info)
+            return StreamContainedProcess(self, job, info)
         except BaseException:
             job.Close()
             if info is not None:
@@ -283,9 +319,9 @@ def run_owned(
                     except BaseException:
                         group.close()
                         raise
-                capture.close_parent_writers()
-                deadline, refresh = time.monotonic() + timeout, 0.0
                 try:
+                    capture.close_parent_writers()
+                    deadline, refresh = time.monotonic() + timeout, 0.0
                     while True:
                         if on_poll:
                             on_poll()
@@ -320,8 +356,8 @@ def run_owned(
                     stderr=capture.streams[2],
                     start_new_session=True,
                 )
-                capture.close_parent_writers()
                 try:
+                    capture.close_parent_writers()
                     returncode = process.wait(timeout=timeout)
                 finally:
                     try:

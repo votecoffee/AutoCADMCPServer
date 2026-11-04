@@ -207,6 +207,25 @@ def test_app_cleanup_reuses_one_full_record_scan(tmp_path, monkeypatch):
     assert len(scans) == 1
 
 
+def test_group_close_error_still_publishes_terminal_observation_and_next_admission(tmp_path):
+    resources, driver = fixture(tmp_path, maximum=1)
+    launch = resources.launch_worker(["synthetic"], (), "unit")
+
+    def close_error():
+        raise OSError("original group handle close")
+
+    launch.group.close = close_error
+    with pytest.raises(OSError, match="original group handle close"):
+        launch.close()
+    record = resources.ledger.get(launch.launch.resource_id)
+    assert record.receipt.outcome == "terminated"
+    assert resources.snapshot()["active_count"] == 0
+    assert launch.launch.resource_id not in resources.launches
+    successor = resources.launch_worker(["synthetic"], (), "successor")
+    assert successor.close()["outcome"] == "terminated"
+    assert sum(effect == "stop" for _, effect in driver.effects) == 2
+
+
 def test_ledger_close_error_releases_mutex_for_next_owned_helper(tmp_path, monkeypatch):
     from autocad_mcp.resource_ledger import ResourceLedger as AppLedger
 
