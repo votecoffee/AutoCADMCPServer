@@ -93,6 +93,10 @@ result must become unreachable while the traceback and cancellation remain intac
 verify both ordinary and control lanes, balanced permits, and a usable next read.
 The app-owned cleanup path must reuse one full record scan; run
 `test_app_cleanup_reuses_one_full_record_scan` with the exact framework wheel.
+Run `test_ledger_close_error_releases_mutex_for_next_owned_helper`: inject a close
+error after the exact private OS stream closes, preserve the error, and verify a
+different thread can subsequently launch and close one synthetic owned helper.
+Unknown-job admission and original uncertain receipts must remain protected.
 Build a separate immutable installation for changed dependency bytes. Exercise one
 traceable drawing read and compare owned-process memory before/after worker drain,
 then verify normal EOF and exact owned exits. Preserve failed observations and live

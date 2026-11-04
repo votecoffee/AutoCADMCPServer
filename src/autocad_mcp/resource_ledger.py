@@ -56,6 +56,10 @@ class ResourceLedger(FrameworkResourceLedger):
                 stream.flush()
             yield  # The protected body runs once. Its failures are never retried.
         finally:
-            if stream is not None:
-                stream.close()
-            self._mutex.release()
+            try:
+                if stream is not None:
+                    stream.close()
+            finally:
+                # A stream-close error must not strand the process-local mutex.
+                # Keep the error and let the OS byte lock gate any later effect.
+                self._mutex.release()

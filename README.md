@@ -21,7 +21,7 @@ The stable runtime freshly verifies and retains sharing leases on loaded code/as
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1103.220509**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1103.220509`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. The repair releases completed work references, keeps slow process cleanup outside the resource ledger lock, and drains admitted operations through repeated caller cancellation, and releases discarded read results held by cancellation tracebacks. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
+Current source release: **26.1103.233230**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1103.233230`. [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. The repair releases completed work references, keeps slow process cleanup outside the resource ledger lock, and drains admitted operations through repeated caller cancellation, and releases discarded read results held by cancellation tracebacks, and releases process-local ledger admission after stream-close errors. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
 
 ## Table of Contents
 

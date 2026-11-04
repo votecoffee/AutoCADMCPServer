@@ -65,6 +65,9 @@ The app's framework-0.20 ledger adapter waits up to two seconds for the same byt
 lock, interoperating with existing owners. It retries acquisition only; the protected body
 executes once and its original failure remains a failure. No reservation or lock file is
 deleted to make capacity appear available.
+The process-local ledger mutex releases even if closing its lock stream raises.
+That close error still propagates; the existing OS byte lock and durable ownership
+records continue to gate subsequent effects. Unknown cleanup is not marked resolved.
 
 `cad_concurrency_status` reports active/queued counts for the answering MCP process and shared worker limits. It does not claim to count all requests in other chats. `cad_status` reports configured concurrency settings. Control calls use separate admission capacity so extraction saturation does not put them behind the normal work queue.
 

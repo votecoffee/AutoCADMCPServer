@@ -4,6 +4,7 @@ import os
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import pytest
 from universal_tools.resources import ResourceLedger
@@ -204,3 +205,47 @@ def test_app_cleanup_reuses_one_full_record_scan(tmp_path, monkeypatch):
     receipt = launch.close()
     assert receipt["outcome"] == "terminated"
     assert len(scans) == 1
+
+
+def test_ledger_close_error_releases_mutex_for_next_owned_helper(tmp_path, monkeypatch):
+    from autocad_mcp.resource_ledger import ResourceLedger as AppLedger
+
+    ledger = AppLedger(tmp_path, driver=Driver())
+    target, original_open = ledger.directory / "ledger.lock", Path.open
+    injected, bodies = [], []
+
+    class CloseFault:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+        def close(self):
+            self.stream.close()
+            raise OSError("original lock stream close failure")
+
+    def open_once(path, *args, **kwargs):
+        stream = original_open(path, *args, **kwargs)
+        if path == target and not injected:
+            injected.append(stream)
+            return CloseFault(stream)
+        return stream
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "open", open_once)
+        with pytest.raises(OSError, match="original lock stream close failure"):
+            with ledger._locked():
+                bodies.append("original effect once")
+    assert injected[0].closed
+
+    def next_operation():
+        resources = OwnedResources(ledger=ledger)
+        helper = resources.launch_worker(["synthetic"], (), "unit")
+        receipt = helper.close()
+        resources.close()
+        return receipt
+
+    with ThreadPoolExecutor(1) as pool:
+        assert pool.submit(next_operation).result(timeout=3)["outcome"] == "terminated"
+    assert bodies == ["original effect once"]
