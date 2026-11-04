@@ -25,7 +25,7 @@ def report(backend=False, config=None):
             "state": "configured" if profile == ODA_PROFILE else "disabled",
             "boundary": "Explicit Windows oda-read profile and pinned operator-installed converter; synthetic source tests do not establish installed/native acceptance",
         },
-        "framework": "26.1103.174507",
+        "framework": "26.1103.191358",
         "sdk": "2.3.0",
         "selected_surface": "drawing-engine backend"
         if backend

@@ -1,6 +1,6 @@
 # Resource ownership and lifecycle
 
-AutoCAD uses the reviewed shared framework 26.1103.174507 `ResourceLedger` and `ResourceOwner`. Each direct server is the actual supervisor of its private workers. A temporary registration helper never becomes the owner of surviving software. The independent AutoCAD plugin and native skill remain the only Codex installation; no universal plugin or connection is involved.
+AutoCAD uses the reviewed shared framework 26.1103.191358 `ResourceLedger` and `ResourceOwner`. Each direct server is the actual supervisor of its private workers. A temporary registration helper never becomes the owner of surviving software. The independent AutoCAD plugin and native skill remain the only Codex installation; no universal plugin or connection is involved.
 
 ## Launch paths
 
@@ -49,4 +49,4 @@ Pure/stub checks cover durable binding before resume, startup failures, cleanup 
 
 These results do not establish real MCP client EOF/reconnect, installed plugin/manager UI, AutoCAD COM/native validity or production acceptance. Those require staged authorization and disposable targets. The experimental host's missing stdio ownership integration is an implementation gap, independently of the runtime hold. A native shared-instance lease/close workflow and an app operator UI for recovery attestations are also not implemented.
 
-See the [pinned shared contract](https://github.com/votecoffee/CodexMCPBroker/blob/0efbb9473d61b42c774e3cf30af558116d747844/docs/resource-ownership.md), [record schema](https://github.com/votecoffee/CodexMCPBroker/blob/0efbb9473d61b42c774e3cf30af558116d747844/examples/resource-record.schema.json), and Autodesk's [Application object](https://help.autodesk.com/cloudhelp/2024/DEU/AutoCAD-ActiveX-Reference/files/GUID-0225808C-8C91-407B-990C-15AB966FFFA8.htm) for the HWND identity source. Native COM acceptance remains separate from those API contracts.
+See the [pinned shared contract](https://github.com/votecoffee/CodexMCPBroker/blob/6c76d8a2850fda30e027a73a3dd51665b1bc7739/docs/resource-ownership.md), [record schema](https://github.com/votecoffee/CodexMCPBroker/blob/6c76d8a2850fda30e027a73a3dd51665b1bc7739/examples/resource-record.schema.json), and Autodesk's [Application object](https://help.autodesk.com/cloudhelp/2024/DEU/AutoCAD-ActiveX-Reference/files/GUID-0225808C-8C91-407B-990C-15AB966FFFA8.htm) for the HWND identity source. Native COM acceptance remains separate from those API contracts.

@@ -17,7 +17,7 @@ from .config import Config, inside
 from .coordination import Coordinator
 from .integration import HIGHLIGHT, OFFLINE_WRITES
 
-FRAMEWORK_VERSION = "26.1103.174507"
+FRAMEWORK_VERSION = "26.1103.191358"
 SDK_STDIO_OWNERSHIP_SUPPORTED = False
 RUNTIME_BLOCKER = (
     "Experimental framework host/proxy startup is blocked pending app-owned SDK stdio resource ownership; "

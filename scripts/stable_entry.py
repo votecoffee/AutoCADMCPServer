@@ -22,7 +22,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = 1
-PINS = {"universal-codex-tools": "26.1103.174507", "mcp": "2.3.0", "mcp-types": "2.3.0"}
+PINS = {"universal-codex-tools": "26.1103.191358", "mcp": "2.3.0", "mcp-types": "2.3.0"}
 NUMERICAL = (
     "OPENBLAS_NUM_THREADS",
     "GOTO_NUM_THREADS",

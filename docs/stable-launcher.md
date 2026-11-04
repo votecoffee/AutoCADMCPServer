@@ -4,7 +4,7 @@ Published standalone connections use a dedicated installed root outside the chec
 build outputs and Codex plugin caches. The Windows adoption installer currently requires
 reviewed CPython 3.13.9 and `uv` for a fresh dependency install/build. A retained reviewed
 wheel and runtime seed support offline adoption. The general source package still supports
-Python 3.11 and later. Framework 26.1103.174507 and MCP/MCP-types 2.3.0 remain independently pinned.
+Python 3.11 and later. Framework 26.1103.191358 and MCP/MCP-types 2.3.0 remain independently pinned.
 
 ```text
 Installation root/

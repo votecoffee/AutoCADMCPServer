@@ -186,3 +186,21 @@ def test_app_ledger_reconciliation_requires_all_private_members_departed(tmp_pat
     driver.processes.pop(child["pid"])
     retired = owner.reconcile(record.resource_id, record.revision, "all private members observed departed")
     assert retired.state == "released"
+
+
+def test_app_cleanup_reuses_one_full_record_scan(tmp_path, monkeypatch):
+    from autocad_mcp.resource_ledger import ResourceLedger as AppLedger
+
+    ledger = AppLedger(tmp_path, driver=Driver())
+    resources = OwnedResources(ledger=ledger)
+    launch = resources.launch_worker(["synthetic"], (), "unit")
+    original, scans = ledger.records, []
+
+    def records():
+        scans.append(True)
+        return original()
+
+    monkeypatch.setattr(ledger, "records", records)
+    receipt = launch.close()
+    assert receipt["outcome"] == "terminated"
+    assert len(scans) == 1
