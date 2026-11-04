@@ -22,6 +22,7 @@ ROOT_FILES = (
     "assets/autocad.ico",
     "assets/autocad.png",
     "assets/README.md",
+    "src/autocad_mcp/discovery.json",
 )
 
 

@@ -371,6 +371,12 @@ def snapshot(home, wheel, config, registry, library_id, *, environment=None):
         "environment": env,
         "files": files(stage),
     }
+    descriptor = stage / "app/autocad_mcp/discovery.json"
+    if descriptor.exists():
+        captured = load_json(descriptor)
+        if captured.get("app_version") != app[0].version or captured.get("dependencies") != PINS:
+            raise ValueError("Regenerate discovery from this exact app and dependency closure")
+        manifest["discovery"] = {"path": "app/autocad_mcp/discovery.json", "sha256": sha256(descriptor)}
     raw = canonical_json(manifest)
     identity = hashlib.sha256(raw).hexdigest()
     immutable(stage / "manifest.json", raw)

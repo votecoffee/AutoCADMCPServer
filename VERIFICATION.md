@@ -194,3 +194,19 @@ closure through the app owner. Job closure must retain the raw value before
 detaching PyHANDLE: its Close method can consume the wrapper on an OS failure.
 Keep the old failing guard and test a newer framework separately from adoption;
 compatibility alone does not change the installed dependency pin.
+
+For lazy discovery, generate and check `scripts/generate_discovery.py` with the
+exact pinned dependency closure. Run `tests/test_lazy_discovery.py` plus the
+stable-selection and frontdoor-budget controls. Initial lists must match the
+reviewed backend across its declared protocol profiles. Verify complete Unicode
+responses within the existing tool budget, private handshake suppression,
+cancellation before first dispatch, mismatched-backend fencing, and EOF without
+service construction. Preserve the SDK's actual notification semantics.
+
+One installed actual-host discovery should record zero backend activations, exact
+catalog/version, retained creation identities, measured frontend commit and normal
+EOF. Include the host's actual startup/prefetch methods. One useful owned DXF read
+should activate the pinned service once and retain it through normal EOF without
+changing original ownership, receipts or admission. Keep the original selected
+route and any earlier failed controls intact; the coordinator publishes normal
+settings separately. A small frontend remains resident and still holds admission.

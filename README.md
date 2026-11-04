@@ -21,7 +21,14 @@ The stable runtime freshly verifies and retains sharing leases on loaded code/as
 with reviewed checked-hash bytecode to reduce simultaneous startup compilation. See
 [concurrency](docs/concurrency.md) and [launcher integrity](docs/stable-launcher.md).
 
-Current source release: **26.1104.41349**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1104.41349` (display `26.1104.041349`). [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. Failed original worker handles remain owned until a later explicit close completes; termination and durable cleanup outcomes are never replayed. Successfully closed handles stay closed, original errors remain available, and unknown records continue to block admission. Background index workers also clear their local activity after job-lease errors. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
+Installed offline stdio connections answer reviewed startup and catalog requests
+from an authenticated immutable descriptor before loading the full service. The
+first live request activates the backend once in the same admitted OS process;
+it remains present until EOF. Status, guidance reads and drawing operations stay
+live. Existing connection, memory and worker bounds remain in force. See
+[lazy discovery](docs/lazy-discovery.md) for protocol and verification details.
+
+Current source release: **26.1104.95913**, stamped once in `America/New_York`. The app and both plugin manifests share the canonical package version `26.1104.95913` (display `26.1104.095913`). [Versioning](docs/versioning.md) explains padded display timestamps, leading-zero normalization and release checks. Framework `26.1103.191358` and MCP SDK `2.3.0` remain independently pinned. Failed original worker handles remain owned until a later explicit close completes; termination and durable cleanup outcomes are never replayed. Successfully closed handles stay closed, original errors remain available, and unknown records continue to block admission. Background index workers also clear their local activity after job-lease errors. The twenty-connection policy remains subject to separate simultaneous-client and native acceptance.
 
 ## Table of Contents
 

@@ -202,11 +202,14 @@ def create_server(
     @tool(control=True)
     def cad_concurrency_status() -> dict:
         """Inspect per-process request admission, queue and worker limits; control calls remain responsive under load."""
+        from .lazy_stdio import status as lazy_status
+
         return {
             **scheduler.status(),
             "shared_worker_process_limit": service.config.max_worker_processes,
             "shared_oda_process_limit": service.config.max_oda_processes,
             "autocad_ui": "serialized across processes",
+            "lazy_discovery": lazy_status(),
         }
 
     @tool(control=True)

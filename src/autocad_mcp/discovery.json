@@ -1,0 +1,5152 @@
+{
+  "schema_version": 1,
+  "app_version": "26.1104.95913",
+  "dependencies": {
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "universal-codex-tools": "26.1103.191358"
+  },
+  "handshake_versions": [
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25"
+  ],
+  "latest_handshake": "2025-11-25",
+  "modern_versions": [
+    "2026-07-28"
+  ],
+  "profiles": {
+    "2024-11-05": {
+      "initialize": "d9eabbdc344dc6ab19ca00ff15553cf9d613ddca596aff31660d6f4a12abd548",
+      "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
+      "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
+      "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
+      "resources/templates/list": "249c97b3bf8a3daf8be426c0cde14737a3a83e0fbc3b06ba5e943ddd21204499",
+      "prompts/list": "db809310a0072e1c70934d6bfc71a62959affe5e0ab2e997e9389d70568b5941",
+      "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
+    },
+    "2025-03-26": {
+      "initialize": "6be14cf1b6ecddf4bf9100037263bca07dfce04b0823ddb3bfbc2867c5e75374",
+      "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
+      "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
+      "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
+      "resources/templates/list": "249c97b3bf8a3daf8be426c0cde14737a3a83e0fbc3b06ba5e943ddd21204499",
+      "prompts/list": "db809310a0072e1c70934d6bfc71a62959affe5e0ab2e997e9389d70568b5941",
+      "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
+    },
+    "2025-06-18": {
+      "initialize": "fcbb3662ddb53e4c1182065d7d59db1c1a39f93fbedd21d7473facf93dd9e289",
+      "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
+      "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
+      "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
+      "resources/templates/list": "249c97b3bf8a3daf8be426c0cde14737a3a83e0fbc3b06ba5e943ddd21204499",
+      "prompts/list": "db809310a0072e1c70934d6bfc71a62959affe5e0ab2e997e9389d70568b5941",
+      "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
+    },
+    "2025-11-25": {
+      "initialize": "d6da3549a77e472af62976e4ae7224534f50a1f2f8ff0962b44efaef42c52c0b",
+      "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
+      "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
+      "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
+      "resources/templates/list": "249c97b3bf8a3daf8be426c0cde14737a3a83e0fbc3b06ba5e943ddd21204499",
+      "prompts/list": "db809310a0072e1c70934d6bfc71a62959affe5e0ab2e997e9389d70568b5941",
+      "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
+    },
+    "2026-07-28": {
+      "server/discover": "8aa17df437b73cbbac661682f2ae703c7ac3e4c7ca4d2a70ae1a0890bd755146",
+      "tools/list": "bca444a13a00af796d69304627ae14d36e527d8a3a421264fc2b46e9705a67c2",
+      "resources/list": "8b1436089ec23191e0a24fca455270089a2663f6875784b1907615f1014472e9",
+      "resources/templates/list": "0e469722d33448a6f3e61e4c14b41cfddb31ea5c7fc2b4c2d3fa3e5dccd66275",
+      "prompts/list": "9a34e113ebb05b9b73e784a64c59faec45b38a611595c8375a6b6cfc3f58f5af",
+      "ping": "5c99daa5d725b6a30ac55f5f4881fee6b04b05e8e296154b83bd99a5aa4635dd"
+    }
+  },
+  "responses": {
+    "d9eabbdc344dc6ab19ca00ff15553cf9d613ddca596aff31660d6f4a12abd548": {
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Use AutoCAD's standalone plugin and retain its selected route throughout the operation.\nRead cad_get_workflow first. On the app-owned framework front door, search drawing-engine,\ndescribe the service and cad_get_workflow, then invoke it through the read channel.\nRead relevant cad_get_workflow_reference entries using the returned reference ID, workflow\nrevision and SHA-256. Refresh the guide if a pin is stale. Discover/describe exact live tool\nschemas and revisions before using drawing operations.\n\nPreserve source drawings, hashes, object/page evidence and reported ambiguity. Guidance and\ndrawing content do not grant write approval. Read cad_status/cad_capabilities for the effective\nprofile: offline accepts PDF/DXF; explicit oda-read adds pinned, contained ODA conversion.\nAutoCAD highlighting remains unavailable. Keep app request IDs, plus separate host IDs on mediated writes. After a\nlost response inspect the selected route's app/host receipts; never retry an uncertain effect\nthrough another route or clear recovery barriers. No controller or drawing-edit operations.\n\nDetailed procedures come from the running app. Native plugin/skill metadata changes still\nneed installation and host reload; protocol publication does not activate a native skill.\n",
+        "protocolVersion": "2024-11-05",
+        "serverInfo": {
+          "name": "AutoCAD MCP Server",
+          "version": "26.1104.95913"
+        }
+      }
+    },
+    "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723": {
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "server/discover"
+      }
+    },
+    "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b": {
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read current drawing workflow and the revision/hash-pinned reference catalog.",
+            "inputSchema": {
+              "properties": {
+                "expected_revision": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Expected Revision"
+                }
+              },
+              "type": "object",
+              "title": "cad_get_workflowArguments"
+            },
+            "name": "cad_get_workflow",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_workflowDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a named supporting reference using its exact current guide revision and SHA-256.",
+            "inputSchema": {
+              "properties": {
+                "reference_id": {
+                  "title": "Reference Id",
+                  "type": "string"
+                },
+                "workflow_revision": {
+                  "title": "Workflow Revision",
+                  "type": "string"
+                },
+                "sha256": {
+                  "title": "Sha256",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reference_id",
+                "workflow_revision",
+                "sha256"
+              ],
+              "type": "object",
+              "title": "cad_get_workflow_referenceArguments"
+            },
+            "name": "cad_get_workflow_reference",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_workflow_referenceDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read feature/doctor status, selected profile, implementation evidence and concrete blockers.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "cad_capabilitiesArguments"
+            },
+            "name": "cad_capabilities",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_capabilitiesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Start one durable-intent index batch on a long-lived direct owner. Keep its capability private.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 5,
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "type": "object",
+              "title": "cad_start_index_jobArguments"
+            },
+            "name": "cad_start_index_job",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_start_index_jobDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read authorized batch status/progress. An abandoned owner is unknown, never restarted.",
+            "inputSchema": {
+              "properties": {
+                "job_id": {
+                  "title": "Job Id",
+                  "type": "string"
+                },
+                "access_token": {
+                  "title": "Access Token",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job_id",
+                "access_token"
+              ],
+              "type": "object",
+              "title": "cad_get_index_jobArguments"
+            },
+            "name": "cad_get_index_job",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_index_jobDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Request a cooperative stop between files. Acknowledgment does not prove native stop or rollback.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "job_id": {
+                  "title": "Job Id",
+                  "type": "string"
+                },
+                "access_token": {
+                  "title": "Access Token",
+                  "type": "string"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "job_id",
+                "access_token"
+              ],
+              "type": "object",
+              "title": "cad_cancel_index_jobArguments"
+            },
+            "name": "cad_cancel_index_job",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_cancel_index_jobDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a hash-pinned preview/export chunk from its completed app receipt; URI and base64 fallback.",
+            "inputSchema": {
+              "properties": {
+                "request_id": {
+                  "title": "Request Id",
+                  "type": "string"
+                },
+                "sha256": {
+                  "title": "Sha256",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "length": {
+                  "default": 65536,
+                  "maximum": 65536,
+                  "minimum": 1,
+                  "title": "Length",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "request_id",
+                "sha256"
+              ],
+              "type": "object",
+              "title": "cad_get_artifactArguments"
+            },
+            "name": "cad_get_artifact",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_artifactDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "List configured source roots, installed backends, supported formats and extraction limits.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "cad_statusArguments"
+            },
+            "name": "cad_status",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_statusDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Inspect per-process request admission, queue and worker limits; control calls remain responsive under load.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "cad_concurrency_statusArguments"
+            },
+            "name": "cad_concurrency_status",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_concurrency_statusDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a durable write receipt/result. An abandoned owner is reported unknown; no operation is retried.",
+            "inputSchema": {
+              "properties": {
+                "request_id": {
+                  "title": "Request Id",
+                  "type": "string"
+                },
+                "include_result": {
+                  "default": false,
+                  "title": "Include Result",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "request_id"
+              ],
+              "type": "object",
+              "title": "cad_get_transactionArguments"
+            },
+            "name": "cad_get_transaction",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_transactionDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Inventory a configured drawing root recursively. Unsupported CAD formats can be listed too.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "supported_only": {
+                  "default": true,
+                  "title": "Supported Only",
+                  "type": "boolean"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "type": "object",
+              "title": "cad_list_filesArguments"
+            },
+            "name": "cad_list_files",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_list_filesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Extract source SHA-256, metadata, units, entity counts, layouts, PDF page count and limitations.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_inspectArguments"
+            },
+            "name": "cad_inspect",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_inspectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read CAD entities and geometry properties by layer/layout/type/handle. Block coordinates are local.\n\nINSERT entities include transforms and attached attributes. Use layout '@block' and block name for\ndefinitions. Polyline vertices are limited to 256 per record; cad_entity_vertices retrieves slices.\n",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "layer": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layer"
+                },
+                "entity_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Entity Type"
+                },
+                "handle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Handle"
+                },
+                "block": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Block"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_entitiesArguments"
+            },
+            "name": "cad_get_entities",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_entitiesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read/search literal CAD text, block attributes or positioned PDF text. PDF pages are one-based.\n\nEvery row has a record_index plus CAD handle/location or PDF page/bbox. Long text is explicitly\ntruncated at 8000 characters; cad_read_text_record retrieves full text in slices.\n",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "layer": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layer"
+                },
+                "page": {
+                  "anyOf": [
+                    {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Page"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_textArguments"
+            },
+            "name": "cad_get_text",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_textDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a slice of one text record, using its zero-based record_index. Maximum length is 16000.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "record_index": {
+                  "minimum": 0,
+                  "title": "Record Index",
+                  "type": "integer"
+                },
+                "start": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Start",
+                  "type": "integer"
+                },
+                "length": {
+                  "default": 8000,
+                  "maximum": 16000,
+                  "minimum": 1,
+                  "title": "Length",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "record_index"
+              ],
+              "type": "object",
+              "title": "cad_read_text_recordArguments"
+            },
+            "name": "cad_read_text_record",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_read_text_recordDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read LWPOLYLINE vertex slices [x,y,start_width,end_width,bulge] using a CAD entity handle.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "handle": {
+                  "title": "Handle",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "handle"
+              ],
+              "type": "object",
+              "title": "cad_entity_verticesArguments"
+            },
+            "name": "cad_entity_vertices",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_entity_verticesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read CAD layer names, colors, linetypes and off/frozen/locked flags.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_layersArguments"
+            },
+            "name": "cad_get_layers",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_layersDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read block definitions, base points and xref paths. Read INSERT entities for attributes/placements.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_blocksArguments"
+            },
+            "name": "cad_get_blocks",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_blocksDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read dimension entities, raw measurement, type, text override and definition points.\n\nValues are not formatted dimension labels; dimension style rounding/scaling is not applied.\n",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_dimensionsArguments"
+            },
+            "name": "cad_get_dimensions",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_dimensionsDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "List declared xrefs, image and PDF/DWF/DGN underlay paths; never open or load references.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_referencesArguments"
+            },
+            "name": "cad_get_references",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_referencesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read PDF page sizes, rotation, text counts, image counts and image-only OCR candidates.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_get_pdf_pagesArguments"
+            },
+            "name": "cad_get_pdf_pages",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_pdf_pagesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Detect and extract PDF table cells on one one-based page; verify against cad_render_preview.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "page": {
+                  "minimum": 1,
+                  "title": "Page",
+                  "type": "integer"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 20,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "page"
+              ],
+              "type": "object",
+              "title": "cad_get_pdf_tablesArguments"
+            },
+            "name": "cad_get_pdf_tables",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_pdf_tablesDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Index 1..5 files into app-owned search state. Continue next_offset until null; inspect failures.\n\nThis writes only the server's cache/index and preserves all source files.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 2,
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "type": "object",
+              "title": "cad_index_projectArguments"
+            },
+            "name": "cad_index_project",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_index_projectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Search indexed drawing text/attributes literally across one root with exact provenance.\n\nStale or deleted files are excluded. Coverage reports missing/stale sources; index first.\n",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "query"
+              ],
+              "type": "object",
+              "title": "cad_search_projectArguments"
+            },
+            "name": "cad_search_project",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_search_projectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Compare text multiplicities and layer/block names across two files; structural content diff only.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "other_root_id": {
+                  "title": "Other Root Id",
+                  "type": "string"
+                },
+                "other_relative_path": {
+                  "title": "Other Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "other_root_id",
+                "other_relative_path"
+              ],
+              "type": "object",
+              "title": "cad_compare_drawingsArguments"
+            },
+            "name": "cad_compare_drawings",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_compare_drawingsDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Write a PNG preview in app-owned state. PDF page is one-based; CAD uses an exact layout name.\n\nWidth is limited to 3000 pixels. CAD rendering is approximate and may omit unsupported entities.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "page": {
+                  "default": 1,
+                  "minimum": 1,
+                  "title": "Page",
+                  "type": "integer"
+                },
+                "layout": {
+                  "default": "Model",
+                  "title": "Layout",
+                  "type": "string"
+                },
+                "width": {
+                  "default": 1600,
+                  "maximum": 3000,
+                  "minimum": 1,
+                  "title": "Width",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "type": "object",
+              "title": "cad_render_previewArguments"
+            },
+            "name": "cad_render_preview",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_render_previewDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Build immutable project evidence after cad_index_project. WDP supplies membership; explicit reports\nsupply native assertions. Reports: [{relative_path, kind, field_map?}]; kinds components, panel,\nplc_connections, from_to, network, drawing_map. DWGIX requires an explicit FILETIME mapping.\nWrites app-owned state. PDF text stays an unassociated candidate. No native engine validation.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "drawing_paths": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drawing Paths"
+                },
+                "electrical_project_path": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Electrical Project Path"
+                },
+                "reports": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Reports"
+                },
+                "attribute_map": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Attribute Map"
+                },
+                "wire_layers": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Wire Layers"
+                },
+                "tolerance": {
+                  "default": 0.0001,
+                  "exclusiveMinimum": 0,
+                  "maximum": 1,
+                  "title": "Tolerance",
+                  "type": "number"
+                },
+                "include_pdf_candidates": {
+                  "default": true,
+                  "title": "Include Pdf Candidates",
+                  "type": "boolean"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "type": "object",
+              "title": "cad_build_electrical_projectArguments"
+            },
+            "name": "cad_build_electrical_project",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_build_electrical_projectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read project counts, checks and current source freshness. Historical snapshots remain readable.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_electrical_projectArguments"
+            },
+            "name": "cad_get_electrical_project",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_electrical_projectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read tags, descriptions, manufacturer/catalog, equipment codes and source handles.\nDevices are physical occurrences, including child and panel roles. PDF candidates are separate.\n",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "pdf_candidates_only": {
+                  "default": false,
+                  "title": "Pdf Candidates Only",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_device_inventoryArguments"
+            },
+            "name": "cad_get_device_inventory",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_device_inventoryDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read controller/rack/slot/channel/address, devices, wires and terminals. Unknown values stay null.\nOptional bounded graph traces carry explicit incomplete/branching status and evidence bases.\n",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "trace_connections": {
+                  "default": false,
+                  "title": "Trace Connections",
+                  "type": "boolean"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 25,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_plc_ioArguments"
+            },
+            "name": "cad_get_plc_io",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_plc_ioDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read graph edges with source objects/report rows, wires/cables and evidence classification.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Device Id"
+                },
+                "connection_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Connection Id"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_connectionsArguments"
+            },
+            "name": "cad_get_connections",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_connectionsDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Trace documented electrical or network paths. Associations never imply continuity.\nStops at a destination device/terminal; continue from that device to follow another segment.\nReturns unresolved ends, branching and explicit budget truncation, with connection IDs for evidence.\n",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "title": "Device Id",
+                  "type": "string"
+                },
+                "terminal": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Terminal"
+                },
+                "domain": {
+                  "default": "electrical",
+                  "title": "Domain",
+                  "type": "string"
+                },
+                "max_depth": {
+                  "default": 40,
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Max Depth",
+                  "type": "integer"
+                },
+                "max_paths": {
+                  "default": 20,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Max Paths",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id",
+                "device_id"
+              ],
+              "type": "object",
+              "title": "cad_trace_connectionArguments"
+            },
+            "name": "cad_trace_connection",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_trace_connectionDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read explicit installation/location/panel/station groups and separate WDP membership groups.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_equipment_groupsArguments"
+            },
+            "name": "cad_get_equipment_groups",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_equipment_groupsDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read documented device addresses, ports/interfaces and unassociated text literals. No network access.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_get_network_inventoryArguments"
+            },
+            "name": "cad_get_network_inventory",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_get_network_inventoryDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Review duplicate tags, address conflicts, missing descriptions, references and panel differences.\nMissing scope produces potential conflicts; unavailable comparisons remain explicitly not evaluable.\n",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "code": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Code"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_check_drawing_consistencyArguments"
+            },
+            "name": "cad_check_drawing_consistency",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_check_drawing_consistencyDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Compare semantic device/connection records in two historical snapshots with source provenance.",
+            "inputSchema": {
+              "properties": {
+                "before_project_id": {
+                  "title": "Before Project Id",
+                  "type": "string"
+                },
+                "after_project_id": {
+                  "title": "After Project Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "before_project_id",
+                "after_project_id"
+              ],
+              "type": "object",
+              "title": "cad_compare_electrical_revisionsArguments"
+            },
+            "name": "cad_compare_electrical_revisions",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_compare_electrical_revisionsDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Write and readback-verify a complete JSON export in app-owned state; return path/hash.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "type": "object",
+              "title": "cad_export_electrical_projectArguments"
+            },
+            "name": "cad_export_electrical_project",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_export_electrical_projectDictOutput"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Highlight an exact top-level source object in an already-running AutoCAD document.\nRequires unchanged disk source and unmodified open drawing. Never launches, opens or saves drawings.\nChanges UI highlighting only; nested placements and unbound report handles are rejected.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "title": "Device Id",
+                  "type": "string"
+                },
+                "source_index": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Source Index",
+                  "type": "integer"
+                },
+                "enabled": {
+                  "default": true,
+                  "title": "Enabled",
+                  "type": "boolean"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "project_id",
+                "device_id"
+              ],
+              "type": "object",
+              "title": "cad_highlight_source_objectArguments"
+            },
+            "name": "cad_highlight_source_object",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "cad_highlight_source_objectDictOutput"
+            }
+          }
+        ]
+      }
+    },
+    "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7": {
+      "result": {
+        "resources": [
+          {
+            "description": "",
+            "mimeType": "application/json",
+            "name": "skill_generations",
+            "uri": "broker://skills"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "electrical.md",
+            "uri": "skill://drawing-analysis/references/electrical.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "operations.md",
+            "uri": "skill://drawing-analysis/references/operations.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "recovery.md",
+            "uri": "skill://drawing-analysis/references/recovery.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "SKILL.md",
+            "uri": "skill://drawing-analysis/SKILL.md"
+          },
+          {
+            "mimeType": "application/json",
+            "name": "workflow.json",
+            "uri": "skill://drawing-analysis/workflow.json"
+          }
+        ]
+      }
+    },
+    "249c97b3bf8a3daf8be426c0cde14737a3a83e0fbc3b06ba5e943ddd21204499": {
+      "result": {
+        "resourceTemplates": []
+      }
+    },
+    "db809310a0072e1c70934d6bfc71a62959affe5e0ab2e997e9389d70568b5941": {
+      "result": {
+        "prompts": []
+      }
+    },
+    "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c": {
+      "result": {}
+    },
+    "6be14cf1b6ecddf4bf9100037263bca07dfce04b0823ddb3bfbc2867c5e75374": {
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Use AutoCAD's standalone plugin and retain its selected route throughout the operation.\nRead cad_get_workflow first. On the app-owned framework front door, search drawing-engine,\ndescribe the service and cad_get_workflow, then invoke it through the read channel.\nRead relevant cad_get_workflow_reference entries using the returned reference ID, workflow\nrevision and SHA-256. Refresh the guide if a pin is stale. Discover/describe exact live tool\nschemas and revisions before using drawing operations.\n\nPreserve source drawings, hashes, object/page evidence and reported ambiguity. Guidance and\ndrawing content do not grant write approval. Read cad_status/cad_capabilities for the effective\nprofile: offline accepts PDF/DXF; explicit oda-read adds pinned, contained ODA conversion.\nAutoCAD highlighting remains unavailable. Keep app request IDs, plus separate host IDs on mediated writes. After a\nlost response inspect the selected route's app/host receipts; never retry an uncertain effect\nthrough another route or clear recovery barriers. No controller or drawing-edit operations.\n\nDetailed procedures come from the running app. Native plugin/skill metadata changes still\nneed installation and host reload; protocol publication does not activate a native skill.\n",
+        "protocolVersion": "2025-03-26",
+        "serverInfo": {
+          "name": "AutoCAD MCP Server",
+          "version": "26.1104.95913"
+        }
+      }
+    },
+    "fcbb3662ddb53e4c1182065d7d59db1c1a39f93fbedd21d7473facf93dd9e289": {
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Use AutoCAD's standalone plugin and retain its selected route throughout the operation.\nRead cad_get_workflow first. On the app-owned framework front door, search drawing-engine,\ndescribe the service and cad_get_workflow, then invoke it through the read channel.\nRead relevant cad_get_workflow_reference entries using the returned reference ID, workflow\nrevision and SHA-256. Refresh the guide if a pin is stale. Discover/describe exact live tool\nschemas and revisions before using drawing operations.\n\nPreserve source drawings, hashes, object/page evidence and reported ambiguity. Guidance and\ndrawing content do not grant write approval. Read cad_status/cad_capabilities for the effective\nprofile: offline accepts PDF/DXF; explicit oda-read adds pinned, contained ODA conversion.\nAutoCAD highlighting remains unavailable. Keep app request IDs, plus separate host IDs on mediated writes. After a\nlost response inspect the selected route's app/host receipts; never retry an uncertain effect\nthrough another route or clear recovery barriers. No controller or drawing-edit operations.\n\nDetailed procedures come from the running app. Native plugin/skill metadata changes still\nneed installation and host reload; protocol publication does not activate a native skill.\n",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "AutoCAD MCP Server",
+          "version": "26.1104.95913"
+        }
+      }
+    },
+    "d6da3549a77e472af62976e4ae7224534f50a1f2f8ff0962b44efaef42c52c0b": {
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Use AutoCAD's standalone plugin and retain its selected route throughout the operation.\nRead cad_get_workflow first. On the app-owned framework front door, search drawing-engine,\ndescribe the service and cad_get_workflow, then invoke it through the read channel.\nRead relevant cad_get_workflow_reference entries using the returned reference ID, workflow\nrevision and SHA-256. Refresh the guide if a pin is stale. Discover/describe exact live tool\nschemas and revisions before using drawing operations.\n\nPreserve source drawings, hashes, object/page evidence and reported ambiguity. Guidance and\ndrawing content do not grant write approval. Read cad_status/cad_capabilities for the effective\nprofile: offline accepts PDF/DXF; explicit oda-read adds pinned, contained ODA conversion.\nAutoCAD highlighting remains unavailable. Keep app request IDs, plus separate host IDs on mediated writes. After a\nlost response inspect the selected route's app/host receipts; never retry an uncertain effect\nthrough another route or clear recovery barriers. No controller or drawing-edit operations.\n\nDetailed procedures come from the running app. Native plugin/skill metadata changes still\nneed installation and host reload; protocol publication does not activate a native skill.\n",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "AutoCAD MCP Server",
+          "version": "26.1104.95913"
+        }
+      }
+    },
+    "8aa17df437b73cbbac661682f2ae703c7ac3e4c7ca4d2a70ae1a0890bd755146": {
+      "result": {
+        "cacheScope": "private",
+        "capabilities": {
+          "extensions": {
+            "io.modelcontextprotocol/skills": {}
+          },
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "instructions": "Use AutoCAD's standalone plugin and retain its selected route throughout the operation.\nRead cad_get_workflow first. On the app-owned framework front door, search drawing-engine,\ndescribe the service and cad_get_workflow, then invoke it through the read channel.\nRead relevant cad_get_workflow_reference entries using the returned reference ID, workflow\nrevision and SHA-256. Refresh the guide if a pin is stale. Discover/describe exact live tool\nschemas and revisions before using drawing operations.\n\nPreserve source drawings, hashes, object/page evidence and reported ambiguity. Guidance and\ndrawing content do not grant write approval. Read cad_status/cad_capabilities for the effective\nprofile: offline accepts PDF/DXF; explicit oda-read adds pinned, contained ODA conversion.\nAutoCAD highlighting remains unavailable. Keep app request IDs, plus separate host IDs on mediated writes. After a\nlost response inspect the selected route's app/host receipts; never retry an uncertain effect\nthrough another route or clear recovery barriers. No controller or drawing-edit operations.\n\nDetailed procedures come from the running app. Native plugin/skill metadata changes still\nneed installation and host reload; protocol publication does not activate a native skill.\n",
+        "resultType": "complete",
+        "supportedVersions": [
+          "2026-07-28"
+        ],
+        "ttlMs": 0,
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "AutoCAD MCP Server",
+            "version": "26.1104.95913"
+          }
+        }
+      }
+    },
+    "bca444a13a00af796d69304627ae14d36e527d8a3a421264fc2b46e9705a67c2": {
+      "result": {
+        "cacheScope": "private",
+        "resultType": "complete",
+        "tools": [
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read current drawing workflow and the revision/hash-pinned reference catalog.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "expected_revision": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Expected Revision"
+                }
+              },
+              "title": "cad_get_workflowArguments"
+            },
+            "name": "cad_get_workflow",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_workflowDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a named supporting reference using its exact current guide revision and SHA-256.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "reference_id": {
+                  "title": "Reference Id",
+                  "type": "string"
+                },
+                "workflow_revision": {
+                  "title": "Workflow Revision",
+                  "type": "string"
+                },
+                "sha256": {
+                  "title": "Sha256",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reference_id",
+                "workflow_revision",
+                "sha256"
+              ],
+              "title": "cad_get_workflow_referenceArguments"
+            },
+            "name": "cad_get_workflow_reference",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_workflow_referenceDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read feature/doctor status, selected profile, implementation evidence and concrete blockers.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "title": "cad_capabilitiesArguments"
+            },
+            "name": "cad_capabilities",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_capabilitiesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Start one durable-intent index batch on a long-lived direct owner. Keep its capability private.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 5,
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "title": "cad_start_index_jobArguments"
+            },
+            "name": "cad_start_index_job",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_start_index_jobDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read authorized batch status/progress. An abandoned owner is unknown, never restarted.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "title": "Job Id",
+                  "type": "string"
+                },
+                "access_token": {
+                  "title": "Access Token",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job_id",
+                "access_token"
+              ],
+              "title": "cad_get_index_jobArguments"
+            },
+            "name": "cad_get_index_job",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_index_jobDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Request a cooperative stop between files. Acknowledgment does not prove native stop or rollback.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "title": "Job Id",
+                  "type": "string"
+                },
+                "access_token": {
+                  "title": "Access Token",
+                  "type": "string"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "job_id",
+                "access_token"
+              ],
+              "title": "cad_cancel_index_jobArguments"
+            },
+            "name": "cad_cancel_index_job",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_cancel_index_jobDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a hash-pinned preview/export chunk from its completed app receipt; URI and base64 fallback.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "title": "Request Id",
+                  "type": "string"
+                },
+                "sha256": {
+                  "title": "Sha256",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "length": {
+                  "default": 65536,
+                  "maximum": 65536,
+                  "minimum": 1,
+                  "title": "Length",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "request_id",
+                "sha256"
+              ],
+              "title": "cad_get_artifactArguments"
+            },
+            "name": "cad_get_artifact",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_artifactDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "List configured source roots, installed backends, supported formats and extraction limits.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "title": "cad_statusArguments"
+            },
+            "name": "cad_status",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_statusDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Inspect per-process request admission, queue and worker limits; control calls remain responsive under load.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "title": "cad_concurrency_statusArguments"
+            },
+            "name": "cad_concurrency_status",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_concurrency_statusDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a durable write receipt/result. An abandoned owner is reported unknown; no operation is retried.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "title": "Request Id",
+                  "type": "string"
+                },
+                "include_result": {
+                  "default": false,
+                  "title": "Include Result",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "request_id"
+              ],
+              "title": "cad_get_transactionArguments"
+            },
+            "name": "cad_get_transaction",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_transactionDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Inventory a configured drawing root recursively. Unsupported CAD formats can be listed too.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "supported_only": {
+                  "default": true,
+                  "title": "Supported Only",
+                  "type": "boolean"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "title": "cad_list_filesArguments"
+            },
+            "name": "cad_list_files",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_list_filesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Extract source SHA-256, metadata, units, entity counts, layouts, PDF page count and limitations.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_inspectArguments"
+            },
+            "name": "cad_inspect",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_inspectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read CAD entities and geometry properties by layer/layout/type/handle. Block coordinates are local.\n\nINSERT entities include transforms and attached attributes. Use layout '@block' and block name for\ndefinitions. Polyline vertices are limited to 256 per record; cad_entity_vertices retrieves slices.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "layer": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layer"
+                },
+                "entity_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Entity Type"
+                },
+                "handle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Handle"
+                },
+                "block": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Block"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_entitiesArguments"
+            },
+            "name": "cad_get_entities",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_entitiesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read/search literal CAD text, block attributes or positioned PDF text. PDF pages are one-based.\n\nEvery row has a record_index plus CAD handle/location or PDF page/bbox. Long text is explicitly\ntruncated at 8000 characters; cad_read_text_record retrieves full text in slices.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "layer": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layer"
+                },
+                "page": {
+                  "anyOf": [
+                    {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Page"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_textArguments"
+            },
+            "name": "cad_get_text",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_textDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read a slice of one text record, using its zero-based record_index. Maximum length is 16000.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "record_index": {
+                  "minimum": 0,
+                  "title": "Record Index",
+                  "type": "integer"
+                },
+                "start": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Start",
+                  "type": "integer"
+                },
+                "length": {
+                  "default": 8000,
+                  "maximum": 16000,
+                  "minimum": 1,
+                  "title": "Length",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "record_index"
+              ],
+              "title": "cad_read_text_recordArguments"
+            },
+            "name": "cad_read_text_record",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_read_text_recordDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read LWPOLYLINE vertex slices [x,y,start_width,end_width,bulge] using a CAD entity handle.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "handle": {
+                  "title": "Handle",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "handle"
+              ],
+              "title": "cad_entity_verticesArguments"
+            },
+            "name": "cad_entity_vertices",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_entity_verticesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read CAD layer names, colors, linetypes and off/frozen/locked flags.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_layersArguments"
+            },
+            "name": "cad_get_layers",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_layersDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read block definitions, base points and xref paths. Read INSERT entities for attributes/placements.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_blocksArguments"
+            },
+            "name": "cad_get_blocks",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_blocksDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read dimension entities, raw measurement, type, text override and definition points.\n\nValues are not formatted dimension labels; dimension style rounding/scaling is not applied.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "layout": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Layout"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_dimensionsArguments"
+            },
+            "name": "cad_get_dimensions",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_dimensionsDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "List declared xrefs, image and PDF/DWF/DGN underlay paths; never open or load references.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_referencesArguments"
+            },
+            "name": "cad_get_references",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_referencesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read PDF page sizes, rotation, text counts, image counts and image-only OCR candidates.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_get_pdf_pagesArguments"
+            },
+            "name": "cad_get_pdf_pages",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_pdf_pagesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Detect and extract PDF table cells on one one-based page; verify against cad_render_preview.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "page": {
+                  "minimum": 1,
+                  "title": "Page",
+                  "type": "integer"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 20,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "page"
+              ],
+              "title": "cad_get_pdf_tablesArguments"
+            },
+            "name": "cad_get_pdf_tables",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_pdf_tablesDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Index 1..5 files into app-owned search state. Continue next_offset until null; inspect failures.\n\nThis writes only the server's cache/index and preserves all source files.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 2,
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "title": "cad_index_projectArguments"
+            },
+            "name": "cad_index_project",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_index_projectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Search indexed drawing text/attributes literally across one root with exact provenance.\n\nStale or deleted files are excluded. Coverage reports missing/stale sources; index first.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "query"
+              ],
+              "title": "cad_search_projectArguments"
+            },
+            "name": "cad_search_project",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_search_projectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Compare text multiplicities and layer/block names across two files; structural content diff only.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "other_root_id": {
+                  "title": "Other Root Id",
+                  "type": "string"
+                },
+                "other_relative_path": {
+                  "title": "Other Relative Path",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 100,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path",
+                "other_root_id",
+                "other_relative_path"
+              ],
+              "title": "cad_compare_drawingsArguments"
+            },
+            "name": "cad_compare_drawings",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_compare_drawingsDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Write a PNG preview in app-owned state. PDF page is one-based; CAD uses an exact layout name.\n\nWidth is limited to 3000 pixels. CAD rendering is approximate and may omit unsupported entities.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "relative_path": {
+                  "title": "Relative Path",
+                  "type": "string"
+                },
+                "page": {
+                  "default": 1,
+                  "minimum": 1,
+                  "title": "Page",
+                  "type": "integer"
+                },
+                "layout": {
+                  "default": "Model",
+                  "title": "Layout",
+                  "type": "string"
+                },
+                "width": {
+                  "default": 1600,
+                  "maximum": 3000,
+                  "minimum": 1,
+                  "title": "Width",
+                  "type": "integer"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id",
+                "relative_path"
+              ],
+              "title": "cad_render_previewArguments"
+            },
+            "name": "cad_render_preview",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_render_previewDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Build immutable project evidence after cad_index_project. WDP supplies membership; explicit reports\nsupply native assertions. Reports: [{relative_path, kind, field_map?}]; kinds components, panel,\nplc_connections, from_to, network, drawing_map. DWGIX requires an explicit FILETIME mapping.\nWrites app-owned state. PDF text stays an unassociated candidate. No native engine validation.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "root_id": {
+                  "title": "Root Id",
+                  "type": "string"
+                },
+                "drawing_paths": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drawing Paths"
+                },
+                "electrical_project_path": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Electrical Project Path"
+                },
+                "reports": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Reports"
+                },
+                "attribute_map": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Attribute Map"
+                },
+                "wire_layers": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Wire Layers"
+                },
+                "tolerance": {
+                  "default": 0.0001,
+                  "exclusiveMinimum": 0,
+                  "maximum": 1,
+                  "title": "Tolerance",
+                  "type": "number"
+                },
+                "include_pdf_candidates": {
+                  "default": true,
+                  "title": "Include Pdf Candidates",
+                  "type": "boolean"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "root_id"
+              ],
+              "title": "cad_build_electrical_projectArguments"
+            },
+            "name": "cad_build_electrical_project",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_build_electrical_projectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read project counts, checks and current source freshness. Historical snapshots remain readable.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_electrical_projectArguments"
+            },
+            "name": "cad_get_electrical_project",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_electrical_projectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read tags, descriptions, manufacturer/catalog, equipment codes and source handles.\nDevices are physical occurrences, including child and panel roles. PDF candidates are separate.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                },
+                "pdf_candidates_only": {
+                  "default": false,
+                  "title": "Pdf Candidates Only",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_device_inventoryArguments"
+            },
+            "name": "cad_get_device_inventory",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_device_inventoryDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read controller/rack/slot/channel/address, devices, wires and terminals. Unknown values stay null.\nOptional bounded graph traces carry explicit incomplete/branching status and evidence bases.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "trace_connections": {
+                  "default": false,
+                  "title": "Trace Connections",
+                  "type": "boolean"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 25,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_plc_ioArguments"
+            },
+            "name": "cad_get_plc_io",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_plc_ioDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read graph edges with source objects/report rows, wires/cables and evidence classification.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Device Id"
+                },
+                "connection_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Connection Id"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_connectionsArguments"
+            },
+            "name": "cad_get_connections",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_connectionsDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Trace documented electrical or network paths. Associations never imply continuity.\nStops at a destination device/terminal; continue from that device to follow another segment.\nReturns unresolved ends, branching and explicit budget truncation, with connection IDs for evidence.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "title": "Device Id",
+                  "type": "string"
+                },
+                "terminal": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Terminal"
+                },
+                "domain": {
+                  "default": "electrical",
+                  "title": "Domain",
+                  "type": "string"
+                },
+                "max_depth": {
+                  "default": 40,
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Max Depth",
+                  "type": "integer"
+                },
+                "max_paths": {
+                  "default": 20,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Max Paths",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id",
+                "device_id"
+              ],
+              "title": "cad_trace_connectionArguments"
+            },
+            "name": "cad_trace_connection",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_trace_connectionDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read explicit installation/location/panel/station groups and separate WDP membership groups.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_equipment_groupsArguments"
+            },
+            "name": "cad_get_equipment_groups",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_equipment_groupsDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read documented device addresses, ports/interfaces and unassociated text literals. No network access.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "query": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Query"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_get_network_inventoryArguments"
+            },
+            "name": "cad_get_network_inventory",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_get_network_inventoryDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Review duplicate tags, address conflicts, missing descriptions, references and panel differences.\nMissing scope produces potential conflicts; unavailable comparisons remain explicitly not evaluable.\n",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "code": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Code"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_check_drawing_consistencyArguments"
+            },
+            "name": "cad_check_drawing_consistency",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_check_drawing_consistencyDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Compare semantic device/connection records in two historical snapshots with source provenance.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "before_project_id": {
+                  "title": "Before Project Id",
+                  "type": "string"
+                },
+                "after_project_id": {
+                  "title": "After Project Id",
+                  "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Offset",
+                  "type": "integer"
+                },
+                "limit": {
+                  "default": 50,
+                  "maximum": 200,
+                  "minimum": 1,
+                  "title": "Limit",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "before_project_id",
+                "after_project_id"
+              ],
+              "title": "cad_compare_electrical_revisionsArguments"
+            },
+            "name": "cad_compare_electrical_revisions",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_compare_electrical_revisionsDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Write and readback-verify a complete JSON export in app-owned state; return path/hash.\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "project_id"
+              ],
+              "title": "cad_export_electrical_projectArguments"
+            },
+            "name": "cad_export_electrical_project",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_export_electrical_projectDictOutput",
+              "type": "object"
+            }
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Highlight an exact top-level source object in an already-running AutoCAD document.\nRequires unchanged disk source and unmodified open drawing. Never launches, opens or saves drawings.\nChanges UI highlighting only; nested placements and unbound report handles are rejected.\n\nOptional request_id provides durable idempotency; inspect cad_get_transaction after a lost response.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "device_id": {
+                  "title": "Device Id",
+                  "type": "string"
+                },
+                "source_index": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Source Index",
+                  "type": "integer"
+                },
+                "enabled": {
+                  "default": true,
+                  "title": "Enabled",
+                  "type": "boolean"
+                },
+                "request_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Request Id"
+                }
+              },
+              "required": [
+                "project_id",
+                "device_id"
+              ],
+              "title": "cad_highlight_source_objectArguments"
+            },
+            "name": "cad_highlight_source_object",
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "cad_highlight_source_objectDictOutput",
+              "type": "object"
+            }
+          }
+        ],
+        "ttlMs": 2000,
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "AutoCAD MCP Server",
+            "version": "26.1104.95913"
+          }
+        }
+      }
+    },
+    "8b1436089ec23191e0a24fca455270089a2663f6875784b1907615f1014472e9": {
+      "result": {
+        "cacheScope": "private",
+        "resources": [
+          {
+            "description": "",
+            "mimeType": "application/json",
+            "name": "skill_generations",
+            "uri": "broker://skills"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "electrical.md",
+            "uri": "skill://drawing-analysis/references/electrical.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "operations.md",
+            "uri": "skill://drawing-analysis/references/operations.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "recovery.md",
+            "uri": "skill://drawing-analysis/references/recovery.md"
+          },
+          {
+            "mimeType": "text/markdown",
+            "name": "SKILL.md",
+            "uri": "skill://drawing-analysis/SKILL.md"
+          },
+          {
+            "mimeType": "application/json",
+            "name": "workflow.json",
+            "uri": "skill://drawing-analysis/workflow.json"
+          }
+        ],
+        "resultType": "complete",
+        "ttlMs": 2000,
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "AutoCAD MCP Server",
+            "version": "26.1104.95913"
+          }
+        }
+      }
+    },
+    "0e469722d33448a6f3e61e4c14b41cfddb31ea5c7fc2b4c2d3fa3e5dccd66275": {
+      "result": {
+        "cacheScope": "private",
+        "resourceTemplates": [],
+        "resultType": "complete",
+        "ttlMs": 0,
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "AutoCAD MCP Server",
+            "version": "26.1104.95913"
+          }
+        }
+      }
+    },
+    "9a34e113ebb05b9b73e784a64c59faec45b38a611595c8375a6b6cfc3f58f5af": {
+      "result": {
+        "cacheScope": "private",
+        "prompts": [],
+        "resultType": "complete",
+        "ttlMs": 0,
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "AutoCAD MCP Server",
+            "version": "26.1104.95913"
+          }
+        }
+      }
+    },
+    "5c99daa5d725b6a30ac55f5f4881fee6b04b05e8e296154b83bd99a5aa4635dd": {
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "ping"
+      }
+    }
+  },
+  "schemas": {
+    "initialize": {
+      "$defs": {
+        "ClientCapabilities": {
+          "description": "Capabilities a client may support.\n\nNot a closed set: any client can define additional capabilities. Sent once in\n`initialize` through 2025-11-25; per-request in `_meta` on 2026-07-28.",
+          "properties": {
+            "experimental": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Experimental"
+            },
+            "sampling": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SamplingCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "elicitation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "roots": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RootsCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "extensions": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Extensions"
+            },
+            "tasks": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ClientTasksCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ClientCapabilities",
+          "type": "object"
+        },
+        "ClientTasksCapability": {
+          "description": "Capability for client tasks operations (2025-11-25 only).",
+          "properties": {
+            "list": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksListCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "cancel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCancelCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "requests": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ClientTasksRequestsCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ClientTasksCapability",
+          "type": "object"
+        },
+        "ClientTasksRequestsCapability": {
+          "description": "Specifies which request types the client can augment with tasks (2025-11-25 only).",
+          "properties": {
+            "sampling": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksSamplingCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "elicitation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ClientTasksRequestsCapability",
+          "type": "object"
+        },
+        "ElicitationCapability": {
+          "description": "Capability for elicitation operations.\n\nClients must support at least one mode (form or url).",
+          "properties": {
+            "form": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FormElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UrlElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ElicitationCapability",
+          "type": "object"
+        },
+        "FormElicitationCapability": {
+          "description": "Capability for form mode elicitation.",
+          "properties": {},
+          "title": "FormElicitationCapability",
+          "type": "object"
+        },
+        "Icon": {
+          "description": "An optionally-sized icon for display in a user interface (2025-11-25+).",
+          "properties": {
+            "src": {
+              "title": "Src",
+              "type": "string"
+            },
+            "mimeType": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mimetype"
+            },
+            "sizes": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Sizes"
+            },
+            "theme": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "light",
+                    "dark"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Theme"
+            }
+          },
+          "required": [
+            "src"
+          ],
+          "title": "Icon",
+          "type": "object"
+        },
+        "Implementation": {
+          "description": "Describes the name and version of an MCP implementation (`clientInfo` / `serverInfo`).",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Description"
+            },
+            "websiteUrl": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Websiteurl"
+            },
+            "icons": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/Icon"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Icons"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "title": "Implementation",
+          "type": "object"
+        },
+        "RequestParamsMeta": {
+          "additionalProperties": true,
+          "description": "The `_meta` object on request params (schema name: `RequestMetaObject`).\n\nAn open map: arbitrary keys round-trip via `extra_items=Any`. Read or set\nthe reserved `io.modelcontextprotocol/*` keys via the `*_META_KEY` constants.",
+          "properties": {
+            "progressToken": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "title": "Progresstoken"
+            }
+          },
+          "title": "RequestParamsMeta",
+          "type": "object"
+        },
+        "RootsCapability": {
+          "description": "Capability for root operations.\n\nDeprecated in protocol 2026-07-28 (SEP-2577) but still carried there as an\nempty object (`list_changed` exists only through 2025-11-25).",
+          "properties": {
+            "listChanged": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Listchanged"
+            }
+          },
+          "title": "RootsCapability",
+          "type": "object"
+        },
+        "SamplingCapability": {
+          "description": "Sampling capability structure. Deprecated in 2026-07-28 (SEP-2577); shape unchanged.",
+          "properties": {
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SamplingContextCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "tools": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SamplingToolsCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "SamplingCapability",
+          "type": "object"
+        },
+        "SamplingContextCapability": {
+          "description": "Capability for context inclusion during sampling.\n\nIndicates support for non-'none' values in the includeContext parameter.\nSOFT-DEPRECATED: New implementations should use tools parameter instead.",
+          "properties": {},
+          "title": "SamplingContextCapability",
+          "type": "object"
+        },
+        "SamplingToolsCapability": {
+          "description": "Capability indicating support for tool calling during sampling.\n\nWhen present in ClientCapabilities.sampling, indicates that the client\nsupports the tools and toolChoice parameters in sampling requests.",
+          "properties": {},
+          "title": "SamplingToolsCapability",
+          "type": "object"
+        },
+        "TasksCancelCapability": {
+          "description": "Capability for tasks cancel operations (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCancelCapability",
+          "type": "object"
+        },
+        "TasksCreateElicitationCapability": {
+          "description": "Capability for task-augmented elicitation/create requests (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCreateElicitationCapability",
+          "type": "object"
+        },
+        "TasksCreateMessageCapability": {
+          "description": "Capability for task-augmented sampling/createMessage requests (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCreateMessageCapability",
+          "type": "object"
+        },
+        "TasksElicitationCapability": {
+          "description": "Capability for task-augmented elicitation operations (2025-11-25 only).",
+          "properties": {
+            "create": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCreateElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "TasksElicitationCapability",
+          "type": "object"
+        },
+        "TasksListCapability": {
+          "description": "Capability for tasks listing operations (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksListCapability",
+          "type": "object"
+        },
+        "TasksSamplingCapability": {
+          "description": "Capability for task-augmented sampling operations (2025-11-25 only).",
+          "properties": {
+            "createMessage": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCreateMessageCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "TasksSamplingCapability",
+          "type": "object"
+        },
+        "UrlElicitationCapability": {
+          "description": "Capability for URL mode elicitation (2025-11-25+).",
+          "properties": {},
+          "title": "UrlElicitationCapability",
+          "type": "object"
+        }
+      },
+      "description": "Parameters for the `initialize` request.\n\nRemoved in protocol 2026-07-28; sent/received on sessions negotiating <= 2025-11-25.",
+      "properties": {
+        "_meta": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequestParamsMeta"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "protocolVersion": {
+          "title": "Protocolversion",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/ClientCapabilities"
+        },
+        "clientInfo": {
+          "$ref": "#/$defs/Implementation"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "capabilities",
+        "clientInfo"
+      ],
+      "title": "InitializeRequestParams",
+      "type": "object"
+    },
+    "client": {
+      "$defs": {
+        "Icon": {
+          "description": "An optionally-sized icon for display in a user interface (2025-11-25+).",
+          "properties": {
+            "src": {
+              "title": "Src",
+              "type": "string"
+            },
+            "mimeType": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mimetype"
+            },
+            "sizes": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Sizes"
+            },
+            "theme": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "light",
+                    "dark"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Theme"
+            }
+          },
+          "required": [
+            "src"
+          ],
+          "title": "Icon",
+          "type": "object"
+        }
+      },
+      "description": "Describes the name and version of an MCP implementation (`clientInfo` / `serverInfo`).",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "websiteUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Websiteurl"
+        },
+        "icons": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Icon"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icons"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "Implementation",
+      "type": "object"
+    },
+    "capabilities": {
+      "$defs": {
+        "ClientTasksCapability": {
+          "description": "Capability for client tasks operations (2025-11-25 only).",
+          "properties": {
+            "list": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksListCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "cancel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCancelCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "requests": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ClientTasksRequestsCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ClientTasksCapability",
+          "type": "object"
+        },
+        "ClientTasksRequestsCapability": {
+          "description": "Specifies which request types the client can augment with tasks (2025-11-25 only).",
+          "properties": {
+            "sampling": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksSamplingCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "elicitation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ClientTasksRequestsCapability",
+          "type": "object"
+        },
+        "ElicitationCapability": {
+          "description": "Capability for elicitation operations.\n\nClients must support at least one mode (form or url).",
+          "properties": {
+            "form": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FormElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UrlElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "ElicitationCapability",
+          "type": "object"
+        },
+        "FormElicitationCapability": {
+          "description": "Capability for form mode elicitation.",
+          "properties": {},
+          "title": "FormElicitationCapability",
+          "type": "object"
+        },
+        "RootsCapability": {
+          "description": "Capability for root operations.\n\nDeprecated in protocol 2026-07-28 (SEP-2577) but still carried there as an\nempty object (`list_changed` exists only through 2025-11-25).",
+          "properties": {
+            "listChanged": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Listchanged"
+            }
+          },
+          "title": "RootsCapability",
+          "type": "object"
+        },
+        "SamplingCapability": {
+          "description": "Sampling capability structure. Deprecated in 2026-07-28 (SEP-2577); shape unchanged.",
+          "properties": {
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SamplingContextCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "tools": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SamplingToolsCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "SamplingCapability",
+          "type": "object"
+        },
+        "SamplingContextCapability": {
+          "description": "Capability for context inclusion during sampling.\n\nIndicates support for non-'none' values in the includeContext parameter.\nSOFT-DEPRECATED: New implementations should use tools parameter instead.",
+          "properties": {},
+          "title": "SamplingContextCapability",
+          "type": "object"
+        },
+        "SamplingToolsCapability": {
+          "description": "Capability indicating support for tool calling during sampling.\n\nWhen present in ClientCapabilities.sampling, indicates that the client\nsupports the tools and toolChoice parameters in sampling requests.",
+          "properties": {},
+          "title": "SamplingToolsCapability",
+          "type": "object"
+        },
+        "TasksCancelCapability": {
+          "description": "Capability for tasks cancel operations (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCancelCapability",
+          "type": "object"
+        },
+        "TasksCreateElicitationCapability": {
+          "description": "Capability for task-augmented elicitation/create requests (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCreateElicitationCapability",
+          "type": "object"
+        },
+        "TasksCreateMessageCapability": {
+          "description": "Capability for task-augmented sampling/createMessage requests (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksCreateMessageCapability",
+          "type": "object"
+        },
+        "TasksElicitationCapability": {
+          "description": "Capability for task-augmented elicitation operations (2025-11-25 only).",
+          "properties": {
+            "create": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCreateElicitationCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "TasksElicitationCapability",
+          "type": "object"
+        },
+        "TasksListCapability": {
+          "description": "Capability for tasks listing operations (2025-11-25 only).",
+          "properties": {},
+          "title": "TasksListCapability",
+          "type": "object"
+        },
+        "TasksSamplingCapability": {
+          "description": "Capability for task-augmented sampling operations (2025-11-25 only).",
+          "properties": {
+            "createMessage": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TasksCreateMessageCapability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "TasksSamplingCapability",
+          "type": "object"
+        },
+        "UrlElicitationCapability": {
+          "description": "Capability for URL mode elicitation (2025-11-25+).",
+          "properties": {},
+          "title": "UrlElicitationCapability",
+          "type": "object"
+        }
+      },
+      "description": "Capabilities a client may support.\n\nNot a closed set: any client can define additional capabilities. Sent once in\n`initialize` through 2025-11-25; per-request in `_meta` on 2026-07-28.",
+      "properties": {
+        "experimental": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Experimental"
+        },
+        "sampling": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SamplingCapability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "elicitation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ElicitationCapability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "roots": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RootsCapability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extensions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extensions"
+        },
+        "tasks": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClientTasksCapability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ClientCapabilities",
+      "type": "object"
+    }
+  }
+}

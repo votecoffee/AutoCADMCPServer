@@ -61,6 +61,10 @@ def report(backend=False, config=None):
                 "state": "opt_in" if backend else "enabled",
                 "boundary": "Native modern listings carry two-second private hints; legacy clients get none. Default transient legacy backend has no watching/cache. Separate retained-modern publication requires dedicated host state. Catalog events invalidate discovery; no hints means no caching.",
             },
+            "lazy_discovery": {
+                "state": "installed_offline_stdio",
+                "boundary": "Authenticated initial catalog only; one full-service activation in the same admitted OS process. Live health, guidance and domain requests activate the retained backend. Base admission stays held until OS exit; no idle restart or automatic retry.",
+            },
             "index_progress": {
                 "state": "enabled",
                 "boundary": "Monotonic files-examined units; batch-job structured status remains available without notifications",

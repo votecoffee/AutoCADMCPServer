@@ -569,6 +569,14 @@ def verify(root, generation=None, *, check=lambda: None, full=True):
         raise ValueError("Only a reviewed standalone offline deployment is selected")
     if record.get("dependencies") != PINS:
         raise ValueError("Reviewed SDK/framework pins differ")
+    if record.get("discovery"):
+        descriptor = record["discovery"]
+        if (
+            set(descriptor) != {"path", "sha256"}
+            or descriptor["path"] != "app/autocad_mcp/discovery.json"
+            or record["files"].get(descriptor["path"], {}).get("sha256") != descriptor["sha256"]
+        ):
+            raise ValueError("Discovery descriptor is outside the authenticated selection")
     if not HEX.fullmatch(record.get("library_id", "")) or not HEX.fullmatch(record.get("bootstrap_id", "")):
         raise ValueError("Invalid retained runtime identity")
     bootstrap_manifest = member(root, "python-manifest.json")
@@ -682,6 +690,15 @@ def run(argv=None, script=None):
         expected = {**PINS, "autocad-mcp-server": observed["version"]}
         if any(importlib.metadata.version(name) != version for name, version in expected.items()):
             raise ValueError("Loaded dependency identities differ")
+        if not worker and not check_only and http_port is None and observed.get("discovery"):
+            from autocad_mcp.lazy_stdio import serve
+
+            try:
+                return serve(observed)
+            finally:
+                verifier.close()
+                if debug:
+                    faulthandler.cancel_dump_traceback_later()
         from autocad_mcp.config import Config
 
         Config.load(observed["config_path"])

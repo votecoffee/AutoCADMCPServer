@@ -144,7 +144,7 @@ def main():
         owned_resources.close()
 
 
-def _serve(config, args, *, closing=None):
+def _serve(config, args, *, closing=None, stdio_handoff=None):
     import time
 
     def trace(stage):
@@ -190,7 +190,14 @@ def _serve(config, args, *, closing=None):
         trace("management_ready")
         try:
             if args.transport == "stdio":
-                server.run(transport="stdio")
+                if stdio_handoff is None:
+                    server.run(transport="stdio")
+                else:
+                    import anyio
+
+                    from .lazy_stdio import run_backend
+
+                    anyio.run(run_backend, server, stdio_handoff)
             else:
                 server.run(transport="streamable-http", host="127.0.0.1", port=args.port)
         finally:
