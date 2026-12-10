@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "app_version": "26.1104.95913",
+  "app_version": "26.1210.133204",
   "dependencies": {
     "mcp": "2.3.0",
     "mcp-types": "2.3.0",
@@ -18,7 +18,7 @@
   ],
   "profiles": {
     "2024-11-05": {
-      "initialize": "d9eabbdc344dc6ab19ca00ff15553cf9d613ddca596aff31660d6f4a12abd548",
+      "initialize": "71bf14bf1666919d51570e5ea005e2d9a941264a3e0b4424fcbf2172747353c5",
       "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
       "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
       "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
@@ -27,7 +27,7 @@
       "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
     },
     "2025-03-26": {
-      "initialize": "6be14cf1b6ecddf4bf9100037263bca07dfce04b0823ddb3bfbc2867c5e75374",
+      "initialize": "b8a932e1abfb053dd2ff58b8e9d5e85e88bc9b8603ed79b34e26cfb5302164c1",
       "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
       "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
       "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
@@ -36,7 +36,7 @@
       "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
     },
     "2025-06-18": {
-      "initialize": "fcbb3662ddb53e4c1182065d7d59db1c1a39f93fbedd21d7473facf93dd9e289",
+      "initialize": "4d63786180ab9709505e1678c1ad4be141acdb8ff75da7cbc427c11d3e745be5",
       "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
       "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
       "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
@@ -45,7 +45,7 @@
       "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
     },
     "2025-11-25": {
-      "initialize": "d6da3549a77e472af62976e4ae7224534f50a1f2f8ff0962b44efaef42c52c0b",
+      "initialize": "4a7b7aa3a056a78988cb14fb92d9b78ace2f283504b6681bba9065f202f12e67",
       "server/discover": "fef052f1d28f3feffc98fd4e51681cfd2cdc548ff09cceada6d87f834e722723",
       "tools/list": "0ab6fe13917979d23ef55324e0e254140b701e96d269d5a0392d5a361f8c057b",
       "resources/list": "3b046ea71e8eec4f5f57eaf91adf5ff150da467cc890ad20e6f2de3256f5abf7",
@@ -54,16 +54,16 @@
       "ping": "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c"
     },
     "2026-07-28": {
-      "server/discover": "8aa17df437b73cbbac661682f2ae703c7ac3e4c7ca4d2a70ae1a0890bd755146",
-      "tools/list": "bca444a13a00af796d69304627ae14d36e527d8a3a421264fc2b46e9705a67c2",
-      "resources/list": "8b1436089ec23191e0a24fca455270089a2663f6875784b1907615f1014472e9",
-      "resources/templates/list": "0e469722d33448a6f3e61e4c14b41cfddb31ea5c7fc2b4c2d3fa3e5dccd66275",
-      "prompts/list": "9a34e113ebb05b9b73e784a64c59faec45b38a611595c8375a6b6cfc3f58f5af",
+      "server/discover": "f35818423c68ccf3220bc9a91b6f50e4d231a1810c15d2092b46c99fcba96404",
+      "tools/list": "c5bc2173d131fb0e882161225c0ffd82a6782dfabadf2ab855022e8c52f2a289",
+      "resources/list": "78eff3e300c3a6460ce30b4901e28b23f63e013f2ff93d61a3cd5d1fffc732ad",
+      "resources/templates/list": "416156a25265b7992ee95a1a75ebfb9f46b3e65034f7b70a93afc5ac93124449",
+      "prompts/list": "ac229f3d33a9690cd010f9de038556b7ab65ae993b67dcecd412f6b71aca02c1",
       "ping": "5c99daa5d725b6a30ac55f5f4881fee6b04b05e8e296154b83bd99a5aa4635dd"
     }
   },
   "responses": {
-    "d9eabbdc344dc6ab19ca00ff15553cf9d613ddca596aff31660d6f4a12abd548": {
+    "71bf14bf1666919d51570e5ea005e2d9a941264a3e0b4424fcbf2172747353c5": {
       "result": {
         "capabilities": {
           "prompts": {
@@ -81,7 +81,7 @@
         "protocolVersion": "2024-11-05",
         "serverInfo": {
           "name": "AutoCAD MCP Server",
-          "version": "26.1104.95913"
+          "version": "26.1210.133204"
         }
       }
     },
@@ -2081,7 +2081,7 @@
     "1c9d64ce7719748bf26cd81580ea58245e2a130baf32cd5fc92e08602626c26c": {
       "result": {}
     },
-    "6be14cf1b6ecddf4bf9100037263bca07dfce04b0823ddb3bfbc2867c5e75374": {
+    "b8a932e1abfb053dd2ff58b8e9d5e85e88bc9b8603ed79b34e26cfb5302164c1": {
       "result": {
         "capabilities": {
           "prompts": {
@@ -2099,11 +2099,11 @@
         "protocolVersion": "2025-03-26",
         "serverInfo": {
           "name": "AutoCAD MCP Server",
-          "version": "26.1104.95913"
+          "version": "26.1210.133204"
         }
       }
     },
-    "fcbb3662ddb53e4c1182065d7d59db1c1a39f93fbedd21d7473facf93dd9e289": {
+    "4d63786180ab9709505e1678c1ad4be141acdb8ff75da7cbc427c11d3e745be5": {
       "result": {
         "capabilities": {
           "prompts": {
@@ -2121,11 +2121,11 @@
         "protocolVersion": "2025-06-18",
         "serverInfo": {
           "name": "AutoCAD MCP Server",
-          "version": "26.1104.95913"
+          "version": "26.1210.133204"
         }
       }
     },
-    "d6da3549a77e472af62976e4ae7224534f50a1f2f8ff0962b44efaef42c52c0b": {
+    "4a7b7aa3a056a78988cb14fb92d9b78ace2f283504b6681bba9065f202f12e67": {
       "result": {
         "capabilities": {
           "prompts": {
@@ -2143,11 +2143,11 @@
         "protocolVersion": "2025-11-25",
         "serverInfo": {
           "name": "AutoCAD MCP Server",
-          "version": "26.1104.95913"
+          "version": "26.1210.133204"
         }
       }
     },
-    "8aa17df437b73cbbac661682f2ae703c7ac3e4c7ca4d2a70ae1a0890bd755146": {
+    "f35818423c68ccf3220bc9a91b6f50e4d231a1810c15d2092b46c99fcba96404": {
       "result": {
         "cacheScope": "private",
         "capabilities": {
@@ -2174,12 +2174,12 @@
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {
             "name": "AutoCAD MCP Server",
-            "version": "26.1104.95913"
+            "version": "26.1210.133204"
           }
         }
       }
     },
-    "bca444a13a00af796d69304627ae14d36e527d8a3a421264fc2b46e9705a67c2": {
+    "c5bc2173d131fb0e882161225c0ffd82a6782dfabadf2ab855022e8c52f2a289": {
       "result": {
         "cacheScope": "private",
         "resultType": "complete",
@@ -4122,12 +4122,12 @@
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {
             "name": "AutoCAD MCP Server",
-            "version": "26.1104.95913"
+            "version": "26.1210.133204"
           }
         }
       }
     },
-    "8b1436089ec23191e0a24fca455270089a2663f6875784b1907615f1014472e9": {
+    "78eff3e300c3a6460ce30b4901e28b23f63e013f2ff93d61a3cd5d1fffc732ad": {
       "result": {
         "cacheScope": "private",
         "resources": [
@@ -4168,12 +4168,12 @@
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {
             "name": "AutoCAD MCP Server",
-            "version": "26.1104.95913"
+            "version": "26.1210.133204"
           }
         }
       }
     },
-    "0e469722d33448a6f3e61e4c14b41cfddb31ea5c7fc2b4c2d3fa3e5dccd66275": {
+    "416156a25265b7992ee95a1a75ebfb9f46b3e65034f7b70a93afc5ac93124449": {
       "result": {
         "cacheScope": "private",
         "resourceTemplates": [],
@@ -4182,12 +4182,12 @@
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {
             "name": "AutoCAD MCP Server",
-            "version": "26.1104.95913"
+            "version": "26.1210.133204"
           }
         }
       }
     },
-    "9a34e113ebb05b9b73e784a64c59faec45b38a611595c8375a6b6cfc3f58f5af": {
+    "ac229f3d33a9690cd010f9de038556b7ab65ae993b67dcecd412f6b71aca02c1": {
       "result": {
         "cacheScope": "private",
         "prompts": [],
@@ -4196,7 +4196,7 @@
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {
             "name": "AutoCAD MCP Server",
-            "version": "26.1104.95913"
+            "version": "26.1210.133204"
           }
         }
       }

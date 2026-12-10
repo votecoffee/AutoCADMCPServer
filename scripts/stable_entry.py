@@ -639,6 +639,28 @@ def run(argv=None, script=None):
     check_only = not worker and argv == ["--check"]
     check_generation = not worker and len(argv) == 2 and argv[0] == "--check-generation"
     check_only = check_only or check_generation
+    cli = not worker and bool(argv) and argv[0] == "--cli"
+    if cli and (
+        len(argv) < 2
+        or argv[1]
+        not in {
+            "--help",
+            "--version",
+            "status",
+            "inventory",
+            "inspect",
+            "text",
+            "render",
+            "index",
+            "search",
+            "electrical-build",
+            "electrical-show",
+            "electrical-export",
+            "electrical-trace",
+            "electrical-compare",
+        }
+    ):
+        raise ValueError("Select a supported drawing CLI command after --cli")
     debug = os.environ.get("AUTOCAD_MCP_DIAGNOSTIC_STARTUP") == "1" and not check_only
 
     def trace(stage):
@@ -662,11 +684,11 @@ def run(argv=None, script=None):
         if script.parent.name != generation:
             raise ValueError("Worker generation differs")
     else:
-        if argv and not check_only and http_port is None:
+        if argv and not check_only and not cli and http_port is None:
             raise ValueError("Stable server entry accepts no runtime/profile overrides")
         generation = argv[1] if check_generation else None
     sys.dont_write_bytecode = True
-    with startup_guard(not worker and not check_only, stdio=http_port is None) as check:
+    with startup_guard(not worker and not check_only and not cli, stdio=http_port is None) as check:
         observed = verify(root, generation, check=check, full=check_only)
         trace("inventory_and_app_bytes_checked")
         for name in ("PYTHONPATH", "PYTHONHOME", "NODE_OPTIONS", "NODE_PATH", "AUTOCAD_MCP_OWNED_TREE"):
@@ -690,7 +712,7 @@ def run(argv=None, script=None):
         expected = {**PINS, "autocad-mcp-server": observed["version"]}
         if any(importlib.metadata.version(name) != version for name, version in expected.items()):
             raise ValueError("Loaded dependency identities differ")
-        if not worker and not check_only and http_port is None and observed.get("discovery"):
+        if not worker and not check_only and not cli and http_port is None and observed.get("discovery"):
             from autocad_mcp.lazy_stdio import serve
 
             try:
@@ -728,7 +750,10 @@ def run(argv=None, script=None):
         raise ValueError("App resolved outside its selected generation")
     bind_deployment(Path(observed["snapshot"]), observed["generation"], stable=True)
     bind_deployment_status(observed)
-    if worker:
+    if cli:
+        os.environ["AUTOCAD_MCP_MANAGEMENT_REGISTRY"] = observed["registry"]
+        sys.argv = [str(script), "--config", observed["config_path"], *argv[1:]]
+    elif worker:
         sys.argv = [str(script), *argv[1:]]
     else:
         sys.argv = [

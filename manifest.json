@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "26.1104.95913",
-  "display_version": "26.1104.095913",
+  "version": "26.1210.133204",
+  "display_version": "26.1210.133204",
   "version_timezone": "America/New_York",
   "files": {
     ".gitattributes": {
@@ -25,8 +25,8 @@
       "bytes": 1067
     },
     "README.md": {
-      "sha256": "635f7ee0f872028954ebc4f8a5ee6f237a7379c4cdca4a6f7ed5c07869024471",
-      "bytes": 28308
+      "sha256": "3be7ce01dae3c9869d7ce71fa7b099a9b5e63c993f7592bb1914938b45527851",
+      "bytes": 28310
     },
     "VERIFICATION.md": {
       "sha256": "07152075e4c82d14ae88b940d8dea92b01b33905e177fe31a73418256921d3d4",
@@ -43,6 +43,18 @@
     "assets/autocad.png": {
       "sha256": "d880fc4cfae98f5b0e5a54e09bc441f1cf417d8b41626ddde616ed0d0f19f692",
       "bytes": 45025
+    },
+    "assets/branding/README.md": {
+      "sha256": "d8c7ea87f27c0959a2af95e4f840bd9c7c321be2c76a52bbd6d47c0e125334ad",
+      "bytes": 1972
+    },
+    "assets/branding/logo.png": {
+      "sha256": "3f1582113d1db9eb15c25e63f0e64050a68af07b3836e346574306816004c578",
+      "bytes": 442844
+    },
+    "assets/branding/social-preview.jpg": {
+      "sha256": "8b9a313620bc82cbbfd5a20f95161b8d8cffbf3e8f7d81f5e9632a4701efe9f5",
+      "bytes": 181066
     },
     "docs/codex-integrations.md": {
       "sha256": "5b27c337a133b10ea9829d302974590c2b0604f02c8588af085192e22869e34e",
@@ -100,6 +112,10 @@
       "sha256": "ae391129062ae1e4b9531069572bd04c75f3f76d7890b1570a6b639ba0c2e5b5",
       "bytes": 2573
     },
+    "docs/windows-release.md": {
+      "sha256": "5e6a67457707c1916fa66cf12eae9665b609163565a4ad23954625bf4989801d",
+      "bytes": 3743
+    },
     "docs/workflow-guidance.md": {
       "sha256": "f3f238be07113f8459b77425e3d23e66268e30925bae838314d8ff829155b9a0",
       "bytes": 4989
@@ -108,13 +124,29 @@
       "sha256": "cb89cf824d8cee2112a885d03a1a579f96b3af6f735a4216bf16f91912448a0a",
       "bytes": 374
     },
+    "examples/demo/README.md": {
+      "sha256": "0bfceee26e08e5f00a0666f3730f77bcfb6e0db13e2f76527d4705d77ad2f267",
+      "bytes": 955
+    },
+    "examples/demo/control.dxf": {
+      "sha256": "941e7f4499924f377323415537ff21a080ad9066d3b192b72f08b173e557a30a",
+      "bytes": 27632
+    },
+    "examples/demo/control.pdf": {
+      "sha256": "ac68247889445987b60d2fde52e905d361e4191f8bb9904d57c8c77587a30ab7",
+      "bytes": 3082
+    },
+    "examples/demo/demo.wdp": {
+      "sha256": "0f956b065613c60b7c23989c34b8ed00e160b3142ff38a29de1c939adfc66c24",
+      "bytes": 45
+    },
     "examples/oda-read.config.example.json": {
       "sha256": "e4f4122d2169ae138bc30dc0c6fc53dda3acbd0e000ad37d14eaaf12a73ea6ac",
       "bytes": 378
     },
     "plugins/autocad/.codex-plugin/plugin.json": {
-      "sha256": "125b7d42b7356f04443fef6403c656edf809412854ccadaedad41940ab3be254",
-      "bytes": 994
+      "sha256": "aa011c8f56582d11df835e07ee15dff710812712ed52a529c0f16875c832699c",
+      "bytes": 995
     },
     "plugins/autocad/.mcp.json": {
       "sha256": "416318ad771a2e8892e59c6345f357e9860ad6095bc3978891c0ace7c81405e3",
@@ -129,16 +161,16 @@
       "bytes": 177
     },
     "plugins/autocad/plugin.json": {
-      "sha256": "79eb4f81fc353d5d42371b3a366b232bb1b92677cc9d4303467890ed29865d1d",
-      "bytes": 1129
+      "sha256": "8bb48ba103649e3f01e2670d2b1afa48d8e7cc61a7d8fe953ddc115142c72275",
+      "bytes": 1130
     },
     "plugins/autocad/skills/drawing-analysis/SKILL.md": {
       "sha256": "95c93c3a9f8c08a9ba8deff262aa59175645703d2fee5c77c140d0624b85a682",
       "bytes": 1460
     },
     "pyproject.toml": {
-      "sha256": "e2a9654ea73cbcb8a3cac6faebbe481765391abb380f743e3c840c0459c7c818",
-      "bytes": 999
+      "sha256": "4bb67585db2fe6d7b8f4353ce97278f455bb8e58c5fa1ef8736856df937a38c3",
+      "bytes": 1000
     },
     "requirements-dev-lock.txt": {
       "sha256": "a86f0906a6cdc481c10d13b8841c4301847149b7c821b3ddb21dbd80caf7e8c7",
@@ -152,6 +184,14 @@
       "sha256": "0c428a22c5d621592813fa6975a4690d9261ccc2be5513a88a81a8a03f412365",
       "bytes": 5264
     },
+    "scripts/WindowsViewer.cs": {
+      "sha256": "c5bf3a869ec12ea9fd2b878b023ff5e1b8525035005d652d061d70179292b833",
+      "bytes": 12109
+    },
+    "scripts/build_windows.py": {
+      "sha256": "0f3ab49a350815a30a1b3559cb4e8161d6e7420e31a81f6586ab0e6df8518938",
+      "bytes": 4518
+    },
     "scripts/codex_config.py": {
       "sha256": "137a0a1b07145ea0568d59143ac8fcfa2bb4610d298063f6b4bb41a229f8918a",
       "bytes": 1764
@@ -159,6 +199,10 @@
     "scripts/configure.py": {
       "sha256": "e68fb3132900efc17ebc83ec72fa216f97f91f477d6062d77412b6e609ee6d59",
       "bytes": 1437
+    },
+    "scripts/create_demo.py": {
+      "sha256": "260c844d4f6926f5848ebf9555b72464b28cd22e137ea9fa78c7798761e145ba",
+      "bytes": 2783
     },
     "scripts/create_shortcut.py": {
       "sha256": "f5559f933b9c75ae05e04907afdc4a6d14ffccfe9ff4300fd7dbb08dc3f26b13",
@@ -185,8 +229,8 @@
       "bytes": 8910
     },
     "scripts/package.py": {
-      "sha256": "abb9ba9e1317c9716e2afffc9a75ebfc175a01a8866197502c0e93ecdb7984ec",
-      "bytes": 4042
+      "sha256": "c7c4b335d72475aacbe5d232f629bba3e60a038c9cb3e17599c10208629edd8b",
+      "bytes": 4425
     },
     "scripts/protocol_smoke.py": {
       "sha256": "54ad16376acdf5d50eba9098cf11ded1e9227e5ce7136d8416cda61ecc32c493",
@@ -201,8 +245,8 @@
       "bytes": 3470
     },
     "scripts/stable_entry.py": {
-      "sha256": "95ad247283c07b138d8d8b8569381dbaefaf4a5b76d58ac8623a10e6a644201a",
-      "bytes": 33355
+      "sha256": "fa160726d84fab70dff0458dddf77b08b39d438b0a32f28289630d6302f22e9a",
+      "bytes": 34157
     },
     "scripts/stable_install.py": {
       "sha256": "25ab9d0fc47ddd958821ca99bf2561204e55b3a40cb125125d60c4830c32bd06",
@@ -211,6 +255,22 @@
     "scripts/validate_corpus.py": {
       "sha256": "f7bf3d0eb17954e1828bf65c71972dcdfcd2a10deba051ddd1a93adeb0b3013f",
       "bytes": 3600
+    },
+    "scripts/windows_app.cmd": {
+      "sha256": "034270c66ac287bdd3f154b437c1635759a428d3af0c0f2a448be42adfa74fdf",
+      "bytes": 130
+    },
+    "scripts/windows_app.py": {
+      "sha256": "b7dfda991c543e53d04a2f9cf6529aa64ef3000987c38675a8185c38dfbfa3e5",
+      "bytes": 4366
+    },
+    "scripts/windows_install.py": {
+      "sha256": "fad09df8d35d4caec1d770e4a1ca0675d4742a912351e21e3544b396e7c7dcf7",
+      "bytes": 2913
+    },
+    "scripts/windows_installer.nsi": {
+      "sha256": "c5afbc1271d5c98f46dd8abdfc07b9ce063e38c419843f824de668a31c496ea6",
+      "bytes": 3836
     },
     "src/autocad_mcp/__init__.py": {
       "sha256": "a0d2b237e65a2cf3777ba0a590c7b6cd1e44a8044f2fbb02ee774b3efd566a97",
@@ -249,8 +309,8 @@
       "bytes": 3603
     },
     "src/autocad_mcp/discovery.json": {
-      "sha256": "2eb2707c621e0cf37ec7b88b0113ace40fd8ebcc51bfe589d5f886ad966aa526",
-      "bytes": 173737
+      "sha256": "0432eed75148bce33537be4878b68ff82992a0d63db02d487fefa94966fe5989",
+      "bytes": 173747
     },
     "src/autocad_mcp/electrical.py": {
       "sha256": "5666773df38a1aa415e6a5e71a6826b98cdd547faca6e18848aee9854c70b436",
@@ -369,7 +429,7 @@
       "bytes": 6547
     },
     "src/autocad_mcp/version.py": {
-      "sha256": "e70d7a9316a3a72c4d3b6c968979be902b9e3b5f3955ab74990986b7c03de9d8",
+      "sha256": "edf22851e624733f4bf2549b1d073cecda5759ea37db50dfb851d86eccb84627",
       "bytes": 1035
     },
     "src/autocad_mcp/worker_capture.py": {
@@ -383,6 +443,10 @@
     "src/autocad_mcp/workflow_guidance.py": {
       "sha256": "6e9b014f85079e47f8cd263d3fbf255f387f22ea8cc768511f0d93ee8ed0cb10",
       "bytes": 7432
+    },
+    "tests/__init__.py": {
+      "sha256": "d44a6a819d6201cbd83647b7b3a3f7c7e0ae294fe6d8af05a9ab979e23fe323b",
+      "bytes": 76
     },
     "tests/conftest.py": {
       "sha256": "314efa0cfa6b840cf19a3b0d6171d9eb4a09d3d21e100b0725e6359da118e016",
@@ -539,6 +603,10 @@
     "tests/test_version.py": {
       "sha256": "8140bf39b529872333f238175075398fc1e6f236d3f36ce1d513dd9561e02610",
       "bytes": 5038
+    },
+    "tests/test_windows_release.py": {
+      "sha256": "02b53826397e0278307fde7065da656d336e5c0121f0f31e991fb7ff1e43044d",
+      "bytes": 501
     },
     "tests/test_worker_capture.py": {
       "sha256": "6f7c142a9c9b80d18e0c81afe1a512c460c7acc0413a44b3c84178c7f77fd7f3",

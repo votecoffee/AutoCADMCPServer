@@ -23,6 +23,9 @@ ROOT_FILES = (
     "assets/autocad.png",
     "assets/README.md",
     "src/autocad_mcp/discovery.json",
+    "scripts/windows_app.cmd",
+    "scripts/windows_installer.nsi",
+    "scripts/WindowsViewer.cs",
 )
 
 
@@ -41,6 +44,13 @@ def selected_files(repo):
     for path in (repo / "plugins" / "autocad").rglob("*"):
         if path.is_file() and path.suffix.lower() in {".json", ".md", ".png"}:
             files.append(path)
+    for folder in ("assets/branding", "docs/media", "examples/demo"):
+        files.extend(
+            path
+            for path in (repo / folder).rglob("*")
+            if path.is_file()
+            and path.suffix.lower() in {".png", ".jpg", ".gif", ".dxf", ".pdf", ".wdp", ".md"}
+        )
     return sorted(files, key=lambda path: path.relative_to(repo).as_posix())
 
 
