@@ -65,20 +65,31 @@ Section "Application"
   ${EndIf}
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   ${If} $TestMode == "1"
+    FileOpen $0 "$INSTDIR\TestMode.flag" w
+    FileWrite $0 "Isolated release acceptance"
+    FileClose $0
     Goto done
   ${EndIf}
   CreateDirectory "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}"
   CreateShortcut "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Drawing Review.lnk" "$INSTDIR\AutoCADMCPServer.exe"
-  CreateShortcut "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Sample extraction pipeline.lnk" "$SYSDIR\cmd.exe" '/K $"$INSTDIR\AutoCADMCPServer.cmd$" demo' "$INSTDIR\Source\assets\autocad.ico"
+  CreateShortcut "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Sample extraction pipeline.lnk" "$SYSDIR\cmd.exe" '/K ""$INSTDIR\AutoCADMCPServer.cmd" demo"' "$INSTDIR\Source\assets\autocad.ico"
   CreateShortcut "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}" "DisplayName" "AutoCAD MCP Server ${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}" "UninstallString" '$"$INSTDIR\Uninstall.exe$"'
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}" "Publisher" "votecoffee"
   done:
 SectionEnd
 
 Section "Uninstall"
+  IfFileExists "$INSTDIR\TestMode.flag" test_uninstall normal_uninstall
+  test_uninstall:
+    StrCpy $TestMode "1"
+    Delete "$INSTDIR\TestMode.flag"
+    Goto remove_files
+  normal_uninstall:
+    StrCpy $TestMode "0"
+  remove_files:
   Delete "$INSTDIR\AutoCADMCPServer.exe"
   Delete "$INSTDIR\AutoCADMCPServer.cmd"
   Delete "$INSTDIR\bundle.json"
@@ -88,10 +99,14 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\Samples"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
+  ${If} $TestMode == "1"
+    Goto uninstall_done
+  ${EndIf}
   Delete "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Sample extraction pipeline.lnk"
   Delete "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Drawing Review.lnk"
   Delete "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}\Uninstall.lnk"
   RMDir "$SMPROGRAMS\AutoCAD MCP Server\${VERSION}"
   RMDir "$SMPROGRAMS\AutoCAD MCP Server"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AutoCADMCPServer-${VERSION}"
+  uninstall_done:
 SectionEnd

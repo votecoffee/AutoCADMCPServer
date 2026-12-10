@@ -1,8 +1,14 @@
 # AutoCAD MCP Server _(AutoCADMCPServer)_
 
-<img src="assets/autocad.png" width="96" height="96" alt="AutoCAD MCP Server icon">
+<img src="assets/branding/logo.png" width="88" height="88" alt="AutoCAD MCP Server project logo">
 
 Source-preserving local DWG, DXF, PDF and AutoCAD Electrical information extraction for MCP
+
+**[Download the Windows x64 installer](https://github.com/votecoffee/AutoCADMCPServer/releases/latest/download/AutoCADMCPServer-windows-x64-setup.exe)** · [Watch the pipeline demo](#demo) · [Windows setup guide](docs/windows-release.md)
+
+![AutoCAD MCP Server Windows Drawing Review showing a completed synthetic DXF/PDF extraction pipeline](docs/media/application-screenshot.png)
+
+The Windows Drawing Review application displays real device inventories, PLC I/O counts, source object handles and a readback-verified JSON export. The screenshot uses the bundled repository-authored sample project.
 
 Extract drawing information through a shared Python service, command line interface and standalone Model Context Protocol server. Device and PLC I/O inventories, connection tracing, equipment grouping, documented network inventory, consistency checks, revision comparison and JSON exports retain source evidence. Native report assertions, observed attributes and interpretation stay distinct. The repository is named `AutoCADMCPServer`; the Python distribution is `autocad-mcp-server`.
 
@@ -36,6 +42,7 @@ Current source release: **26.1210.133204**, stamped once in `America/New_York`. 
 - [Install](#install)
   - [Dependencies](#dependencies)
 - [Usage](#usage)
+  - [Demo](#demo)
   - [CLI](#cli)
   - [Python](#python)
   - [Electrical projects](#electrical-projects)
@@ -56,6 +63,10 @@ Drawing review often requires finding text, part numbers, attributes, dimensions
 Retained DWG conversion code is disabled in the standalone offline profile. DXF parsing uses [ezdxf](https://ezdxf.readthedocs.io/), PDF extraction uses [PyMuPDF](https://pymupdf.readthedocs.io/), and the server uses the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk). Backend limitations are described under [Extraction boundaries](#extraction-boundaries).
 
 ## Install
+
+Windows users can install the [self-contained x64 setup EXE](https://github.com/votecoffee/AutoCADMCPServer/releases/latest/download/AutoCADMCPServer-windows-x64-setup.exe). It includes the Drawing Review application, Python runtime, locked dependencies, standalone MCP server and a working synthetic DXF/PDF pipeline. Open **Drawing Review** from the Start menu and select **Run sample pipeline**. The [Windows guide](docs/windows-release.md) covers CLI use, configuration, checksums and source builds. The current installer is unsigned.
+
+The following source-install workflow supports existing development checkouts.
 
 From the project root, `InstallAndRun.cmd --help` lists options without installing dependencies or changing configuration. The same CMD installs and runs the application; `--install-only` stops after setup, and `--stdio` selects MCP stdio. Quote paths with spaces:
 
@@ -122,6 +133,18 @@ py -3.13 -m venv .venv
 Repeat `--root name=directory` to configure multiple projects. Configuration, caches, search indexes, previews and local acceptance evidence live under ignored `.local/`. The state directory must be separate from all source roots. Existing configuration is preserved; edit `.local/config.json` explicitly to change roots. See `examples/config.example.json`.
 
 ## Usage
+
+### Demo
+
+![Twenty-second walkthrough of discovery, DXF/PDF extraction, device inventory and verified JSON export](docs/media/pipeline.gif)
+
+This 20-second walkthrough shows the actual Windows application running the bundled [synthetic control project](examples/demo). The service extracts DXF attributes and PDF content, assembles the device and PLC I/O inventory, retains source handles and writes a verified JSON export. Connections inferred from geometry remain explicitly labeled as interpreted. The animation presents successive application states and does not measure processing speed.
+
+The same pipeline is available from the installed version folder.
+
+```powershell
+.\AutoCADMCPServer.cmd demo
+```
 
 Server instances and worker descendants have explicit ownership limits and shared 0.20 durable records. See [resource ownership and launch coverage](docs/resource-ownership.md) for tested harmless fixtures, protected native attachments and remaining MCP/native acceptance checks. A service restart remains disabled.
 
@@ -285,4 +308,4 @@ Use synthetic fixtures for routine tests, preserve source drawings, and keep cus
 
 [MIT](LICENSE) Copyright (c) 2026 votecoffee.
 
-Third-party dependencies retain their own licenses. PyMuPDF is available under AGPL/commercial licensing; this repository does not supply a commercial license. ODA File Converter must be obtained separately under its own terms.
+Third-party dependencies retain their own licenses. PyMuPDF is available under AGPL/commercial licensing; this repository does not supply a commercial license. Matching dependency sources accompany the Windows release; see [bundled dependency sources](docs/third-party-sources.md). ODA File Converter must be obtained separately under its own terms.

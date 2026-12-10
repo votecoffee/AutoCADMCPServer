@@ -11,10 +11,12 @@ from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 
-async def run(config, root, project_id=None, *, management_registry):
+async def run(config, root, project_id=None, *, management_registry, stable_home=None):
     parameters = StdioServerParameters(
-        command=sys.executable,
-        args=["-m", "autocad_mcp", "--config", str(Path(config).resolve()), "serve"],
+        command=str(Path(stable_home) / "Python/python.exe") if stable_home else sys.executable,
+        args=["-I", "-S", "-B", "-X", "utf8", str(Path(stable_home) / "StartMcp.py")]
+        if stable_home
+        else ["-m", "autocad_mcp", "--config", str(Path(config).resolve()), "serve"],
         env={"AUTOCAD_MCP_MANAGEMENT_REGISTRY": str(management_registry)},
     )
     async with stdio_client(parameters) as (read, write):
@@ -67,6 +69,17 @@ if __name__ == "__main__":
     parser.add_argument("--config", default=".local/config.json")
     parser.add_argument("--root", required=True)
     parser.add_argument("--project-id", help="Also exercise electrical reads and app-owned JSON export")
+    parser.add_argument(
+        "--stable-home", type=Path, help="Exercise an installed immutable launcher instead of source"
+    )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="autocad-management-") as registry:
-        asyncio.run(run(args.config, args.root, args.project_id, management_registry=registry))
+        asyncio.run(
+            run(
+                args.config,
+                args.root,
+                args.project_id,
+                management_registry=registry,
+                stable_home=args.stable_home,
+            )
+        )

@@ -26,6 +26,10 @@ def main():
     args = parser.parse_args()
     if sys.platform != "win32" or sys.version_info[:3] != (3, 13, 9):
         parser.error("Build with reviewed CPython 3.13.9 on Windows x64")
+    if len(str(args.work.absolute() / "payload")) > 80:
+        parser.error(
+            "NSIS requires a short staging path. Keep the work/payload absolute path within 80 characters"
+        )
     repo = Path(__file__).resolve().parents[1]
     release = check(repo)
     args.work.mkdir(parents=True, exist_ok=False)
@@ -41,10 +45,23 @@ def main():
     shutil.copytree(repo / "examples/demo", payload / "Samples")
     shutil.copyfile(repo / "scripts/windows_app.cmd", payload / "AutoCADMCPServer.cmd")
     compiler = Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe")
-    subprocess.run([str(compiler), "/nologo", "/target:winexe", "/platform:x64", "/optimize+",
-                    "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll",
-                    "/reference:System.Web.Extensions.dll", f"/win32icon:{repo / 'assets/autocad.ico'}",
-                    f"/out:{payload / 'AutoCADMCPServer.exe'}", str(repo / "scripts/WindowsViewer.cs")], check=True)
+    subprocess.run(
+        [
+            str(compiler),
+            "/nologo",
+            "/target:winexe",
+            "/platform:x64",
+            "/optimize+",
+            "/warnaserror+",
+            "/reference:System.Windows.Forms.dll",
+            "/reference:System.Drawing.dll",
+            "/reference:System.Web.Extensions.dll",
+            f"/win32icon:{repo / 'assets/autocad.ico'}",
+            f"/out:{payload / 'AutoCADMCPServer.exe'}",
+            str(repo / "scripts/WindowsViewer.cs"),
+        ],
+        check=True,
+    )
     subprocess.run(["uv", "build", "--wheel", "--out-dir", str(args.work / "wheel"), str(repo)], check=True)
     (wheel,) = (args.work / "wheel").glob("*.whl")
     shutil.copyfile(wheel, payload / "App.whl")
@@ -58,6 +75,9 @@ def main():
         "",
         "The application's MIT license applies to its own source.",
         "Dependencies retain their respective licenses. Full license files ship in Service/libraries.",
+        "PyMuPDF/MuPDF are distributed under AGPL-3.0; see docs/third-party-sources.md.",
+        "Matching application and PyMuPDF/MuPDF source archives are available at:",
+        f"https://github.com/votecoffee/AutoCADMCPServer/releases/tag/v{release['version']}",
         "",
     ]
     for dist in sorted(
@@ -78,6 +98,7 @@ def main():
         [
             str(args.makensis),
             "/V2",
+            "/WX",
             f"/DVERSION={release['version']}",
             f"/DPAYLOAD={payload}",
             f"/DOUTPUT={output}",

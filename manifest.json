@@ -25,12 +25,12 @@
       "bytes": 1067
     },
     "README.md": {
-      "sha256": "3be7ce01dae3c9869d7ce71fa7b099a9b5e63c993f7592bb1914938b45527851",
-      "bytes": 28310
+      "sha256": "a65e4400f401d3daf5a8a36cc496c1ce871827046a2afa20cff564b86b8a5481",
+      "bytes": 30392
     },
     "VERIFICATION.md": {
-      "sha256": "07152075e4c82d14ae88b940d8dea92b01b33905e177fe31a73418256921d3d4",
-      "bytes": 25792
+      "sha256": "213d120fc1b50555e06a2c5d0424ff850280e5b8a8683e71823500f384da39d5",
+      "bytes": 26819
     },
     "assets/README.md": {
       "sha256": "8ea890834e8eaebd9855310d405310d4d4ef2437f1decd31513d4e844dd8b913",
@@ -80,6 +80,18 @@
       "sha256": "cc62a11fff10816fbe41713938091df88f001fc22bf5dfed6fe7a37b0f15c1c4",
       "bytes": 5230
     },
+    "docs/media/README.md": {
+      "sha256": "12e05a6464483c46fb0d72f393cc350c9bef6e73733bbb996c236b377f02e877",
+      "bytes": 949
+    },
+    "docs/media/application-screenshot.png": {
+      "sha256": "f26fd287c7fdd0cd806b546503700c96b84938d6da884beadbc3c6fea42cf7b3",
+      "bytes": 56950
+    },
+    "docs/media/pipeline.gif": {
+      "sha256": "1aee36b40d4d7ec0c806c56ff95c1aa4a738ff95eb841995a99cf59320b7fc18",
+      "bytes": 185079
+    },
     "docs/oda-read.md": {
       "sha256": "174cc4989248024ee94d4c02665435c80f059f37d05677d690fdf6b8f1a1493a",
       "bytes": 4829
@@ -108,13 +120,17 @@
       "sha256": "5e0af492035d3bcd4815775ec4fac59136d9cfec43bd649080b9c9c140f089e2",
       "bytes": 7488
     },
+    "docs/third-party-sources.md": {
+      "sha256": "f31128c074c3f23e500a26a06daa70fcbf22fd9c53b2a65cab3c75edfec32687",
+      "bytes": 1645
+    },
     "docs/versioning.md": {
       "sha256": "ae391129062ae1e4b9531069572bd04c75f3f76d7890b1570a6b639ba0c2e5b5",
       "bytes": 2573
     },
     "docs/windows-release.md": {
-      "sha256": "5e6a67457707c1916fa66cf12eae9665b609163565a4ad23954625bf4989801d",
-      "bytes": 3743
+      "sha256": "221a93383fb8b038d2384e96cf40ad098a201d5e84c35a267545a67fad51b3fb",
+      "bytes": 4092
     },
     "docs/workflow-guidance.md": {
       "sha256": "f3f238be07113f8459b77425e3d23e66268e30925bae838314d8ff829155b9a0",
@@ -129,16 +145,16 @@
       "bytes": 955
     },
     "examples/demo/control.dxf": {
-      "sha256": "941e7f4499924f377323415537ff21a080ad9066d3b192b72f08b173e557a30a",
-      "bytes": 27632
+      "sha256": "f46df070ee9554872e3de5331dee189852550d647dd680020477c60a52ae7b86",
+      "bytes": 23004
     },
     "examples/demo/control.pdf": {
       "sha256": "ac68247889445987b60d2fde52e905d361e4191f8bb9904d57c8c77587a30ab7",
       "bytes": 3082
     },
     "examples/demo/demo.wdp": {
-      "sha256": "0f956b065613c60b7c23989c34b8ed00e160b3142ff38a29de1c939adfc66c24",
-      "bytes": 45
+      "sha256": "97ed30e4a256bbee3a8c7d6d76ddd85a7bb074e913f89fc1d0c691bbc3f849ee",
+      "bytes": 43
     },
     "examples/oda-read.config.example.json": {
       "sha256": "e4f4122d2169ae138bc30dc0c6fc53dda3acbd0e000ad37d14eaaf12a73ea6ac",
@@ -185,12 +201,12 @@
       "bytes": 5264
     },
     "scripts/WindowsViewer.cs": {
-      "sha256": "c5bf3a869ec12ea9fd2b878b023ff5e1b8525035005d652d061d70179292b833",
-      "bytes": 12109
+      "sha256": "86399a2bb900cc7f358a6f1ec99d564c1021c813c195137238da1ae1b59fd662",
+      "bytes": 12403
     },
     "scripts/build_windows.py": {
-      "sha256": "0f3ab49a350815a30a1b3559cb4e8161d6e7420e31a81f6586ab0e6df8518938",
-      "bytes": 4518
+      "sha256": "a5a6171d14715ee4f403b029f2daf8a8793a7261b2dd452b01637d355b9859a5",
+      "bytes": 5135
     },
     "scripts/codex_config.py": {
       "sha256": "137a0a1b07145ea0568d59143ac8fcfa2bb4610d298063f6b4bb41a229f8918a",
@@ -201,8 +217,12 @@
       "bytes": 1437
     },
     "scripts/create_demo.py": {
-      "sha256": "260c844d4f6926f5848ebf9555b72464b28cd22e137ea9fa78c7798761e145ba",
-      "bytes": 2783
+      "sha256": "d845ec2ff5a2c619cab6c7af39bbb298491040e7a8048945e9f4c8ed8eaee266",
+      "bytes": 2909
+    },
+    "scripts/create_demo_media.py": {
+      "sha256": "728b89a6e844fd632d0adfc24115ac4de786f5b25243e71a4825d020312f5e51",
+      "bytes": 1542
     },
     "scripts/create_shortcut.py": {
       "sha256": "f5559f933b9c75ae05e04907afdc4a6d14ffccfe9ff4300fd7dbb08dc3f26b13",
@@ -229,12 +249,12 @@
       "bytes": 8910
     },
     "scripts/package.py": {
-      "sha256": "c7c4b335d72475aacbe5d232f629bba3e60a038c9cb3e17599c10208629edd8b",
-      "bytes": 4425
+      "sha256": "172b91159d1fb421712ed923b99e574f59d621b88dedfc0e4c636ef6ac2bc1a8",
+      "bytes": 4534
     },
     "scripts/protocol_smoke.py": {
-      "sha256": "54ad16376acdf5d50eba9098cf11ded1e9227e5ce7136d8416cda61ecc32c493",
-      "bytes": 3304
+      "sha256": "d0b29a0a58d7998c838eb6aac7cfc6aa9d6d04f0051fa6dbffd1ac703f552375",
+      "bytes": 3776
     },
     "scripts/release_version.py": {
       "sha256": "117f6eb3a7a016b24efad8841a7de57a6a4def39bb87bd5c2ba714499c822acd",
@@ -261,16 +281,16 @@
       "bytes": 130
     },
     "scripts/windows_app.py": {
-      "sha256": "b7dfda991c543e53d04a2f9cf6529aa64ef3000987c38675a8185c38dfbfa3e5",
-      "bytes": 4366
+      "sha256": "41043bee60483ee213e91ccc83438199663b5cf851b486a6beed72b10f70db3e",
+      "bytes": 4412
     },
     "scripts/windows_install.py": {
       "sha256": "fad09df8d35d4caec1d770e4a1ca0675d4742a912351e21e3544b396e7c7dcf7",
       "bytes": 2913
     },
     "scripts/windows_installer.nsi": {
-      "sha256": "c5afbc1271d5c98f46dd8abdfc07b9ce063e38c419843f824de668a31c496ea6",
-      "bytes": 3836
+      "sha256": "3ef753e22eb8e212a3aeb3d1952d733d4370f539ab77c66a0bf1772fbb502185",
+      "bytes": 4253
     },
     "src/autocad_mcp/__init__.py": {
       "sha256": "a0d2b237e65a2cf3777ba0a590c7b6cd1e44a8044f2fbb02ee774b3efd566a97",

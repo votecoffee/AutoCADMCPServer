@@ -210,3 +210,9 @@ should activate the pinned service once and retain it through normal EOF without
 changing original ownership, receipts or admission. Keep the original selected
 route and any earlier failed controls intact; the coordinator publishes normal
 settings separately. A small frontend remains resident and still holds admission.
+
+## Windows release acceptance
+
+The self-contained Windows release uses a fresh silent `/TESTMODE` installation to isolate configuration, state and Codex integration. Verify its immutable launcher with `Service\Python\python.exe -I -S -B Service\StartMcp.py --check`, run `AutoCADMCPServer.cmd demo` and confirm source hashes and JSON readback. Exercise the installed server using `python scripts/protocol_smoke.py --stable-home PATH_TO_SERVICE --root demo --project-id PROJECT_ID` from an environment with the pinned MCP client dependencies. The smoke initializes stdio, discovers 38 tools, inspects a drawing and exercises electrical inventories and export.
+
+The native viewer capture and 20-second animation are reproducible using [pipeline media instructions](docs/media/README.md). Capture only the synthetic sample for public documentation. Preserve installation-specific evidence privately. See the [Windows build and setup guide](docs/windows-release.md) and [matching dependency sources](docs/third-party-sources.md).

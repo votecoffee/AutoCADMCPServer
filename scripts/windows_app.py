@@ -69,7 +69,7 @@ def run_demo(command, delay):
     print("[4/5] Devices extracted from placed block attributes", flush=True)
     print("      TAG       DESCRIPTION                    CATALOG        LOCATION", flush=True)
     for device in devices["items"]:
-        fields = device["fields"]
+        fields = device
         print(
             f"      {fields.get('tag', ''):9} {fields.get('description', ''):30} "
             f"{fields.get('catalog', ''):14} {fields.get('location', '')}",

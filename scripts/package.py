@@ -51,7 +51,7 @@ def selected_files(repo):
             if path.is_file()
             and path.suffix.lower() in {".png", ".jpg", ".gif", ".dxf", ".pdf", ".wdp", ".md"}
         )
-    return sorted(files, key=lambda path: path.relative_to(repo).as_posix())
+    return sorted(set(files), key=lambda path: path.relative_to(repo).as_posix())
 
 
 def verify(repo):
@@ -101,7 +101,11 @@ def main():
             archive.write(path, "AutoCADMCPServer/" + path.relative_to(repo).as_posix())
     with zipfile.ZipFile(target) as archive:
         expected = {"AutoCADMCPServer/" + p.relative_to(repo).as_posix() for p in files + [manifest_path]}
-        if set(archive.namelist()) != expected or archive.testzip():
+        if (
+            len(archive.namelist()) != len(expected)
+            or set(archive.namelist()) != expected
+            or archive.testzip()
+        ):
             raise ValueError("ZIP contents failed verification")
         for path in files + [manifest_path]:
             name = "AutoCADMCPServer/" + path.relative_to(repo).as_posix()

@@ -40,6 +40,8 @@ def main():
         "SYNTHETIC CONTROL DRAWING - REV A", dxfattribs={"height": 3}
     ).set_placement((15, 80))
     drawing.saveas(target / "control.dxf")
+    path = target / "control.dxf"
+    path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
     document = pymupdf.open()
     page = document.new_page(width=842, height=595)
     page.insert_text((48, 48), "AUTOCAD MCP SERVER | SYNTHETIC DEMO", fontsize=20)
@@ -56,7 +58,9 @@ def main():
     page.insert_text((48, 510), "Example Devices | Installation DEMO | Location PANEL-01", fontsize=11)
     page.insert_text((48, 535), "Illustrative training data authored for this repository.", fontsize=10)
     document.save(target / "control.pdf", garbage=4, deflate=True)
-    (target / "demo.wdp").write_text("===Synthetic control schematic\ncontrol.dxf\n", encoding="utf-8")
+    (target / "demo.wdp").write_text(
+        "===Synthetic control schematic\ncontrol.dxf\n", encoding="utf-8", newline="\n"
+    )
 
 
 if __name__ == "__main__":

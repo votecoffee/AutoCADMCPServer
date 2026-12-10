@@ -1,6 +1,6 @@
 # Windows release
 
-The Windows x64 setup EXE bundles reviewed CPython 3.13.9, the locked extraction libraries, framework 26.1103.191358 and MCP Python SDK 2.3.0. It installs for the current user and includes a synthetic DXF/PDF project. Source drawings and third-party CAD/converter applications are supplied separately.
+The Windows x64 setup EXE includes the native Drawing Review viewer, reviewed CPython 3.13.9, the locked extraction libraries, framework 26.1103.191358 and MCP Python SDK 2.3.0. It installs for the current user and includes a synthetic DXF/PDF project. Source drawings and third-party CAD/converter applications are supplied separately.
 
 [Download the Windows installer](https://github.com/votecoffee/AutoCADMCPServer/releases/latest/download/AutoCADMCPServer-windows-x64-setup.exe). Release assets include checksums and the corresponding source package. The installer is unsigned. Installation is local and the bundled extraction pipeline runs offline.
 
@@ -18,7 +18,7 @@ Open the installed version folder in PowerShell to run the pipeline or individua
 .\AutoCADMCPServer.cmd --http 8796
 ```
 
-The Start menu includes a sample extraction pipeline shortcut. The command front door uses the bundled interpreter and selected immutable app generation. `--stdio` selects the independent MCP server. Other drawing commands use the same CLI service and preserve source evidence.
+The Start menu includes Drawing Review and a sample extraction pipeline shortcut. Drawing Review runs the same CLI pipeline and shows its actual structured results. The command front door uses the bundled interpreter and selected immutable app generation. `--stdio` selects the independent MCP server. Other drawing commands use the same CLI service and preserve source evidence.
 
 To configure drawing folders, edit the roots in the separate user configuration JSON, then rerun the bundled setup completion script from the installed version folder. It selects and verifies a fresh configuration snapshot while preserving prior generations.
 
@@ -31,6 +31,8 @@ The default profile extracts local PDF/DXF and Electrical reports. DWG/DWT/DWS c
 ## Building
 
 Build with CPython 3.13.9 on Windows x64, NSIS 3.11 or later, uv and a reviewed dependency seed matching every version in `requirements-lock.txt`. The seed is read-only. All payloads are copied and inventoried into a new build directory. No local configuration, customer drawing or application state is selected for packaging.
+
+The compiler also uses the .NET Framework 4.8 C# compiler included with supported Windows installations. Keep the absolute `work/payload` path within 80 characters to accommodate the NSIS compiler's path limit.
 
 ```powershell
 python scripts/build_windows.py --python-source C:\ReviewedPython3139 --seed-site C:\ReviewedRuntime\site-packages --makensis C:\Tools\NSIS\makensis.exe --work G:\CodexScratch\AutoCADMCPServer\build-run --output .local\releases

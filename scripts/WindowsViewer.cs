@@ -39,7 +39,7 @@ internal sealed class DrawingReview : Form
 
     private DrawingReview(string[] args)
     {
-        Text = "AutoCAD MCP Server â€” Drawing Review";
+        Text = "AutoCAD MCP Server - Drawing Review";
         ClientSize = new Size(1360, 850);
         MinimumSize = Size;
         MaximumSize = Size;
@@ -62,11 +62,11 @@ internal sealed class DrawingReview : Form
                 Location = new Point(25, 19), Size = new Size(70, 70) });
         header.Controls.Add(LabelAt("AutoCAD MCP Server", 114, 18, 620, 35, 23, Color.White));
         header.Controls.Add(LabelAt("DRAWING REVIEW  /  LOCAL ENGINEERING DATA", 116, 63, 850, 26, 10, Color.FromArgb(169, 192, 212)));
-        header.Controls.Add(LabelAt("STANDALONE MCP  Â·  WINDOWS", 1010, 42, 315, 26, 10, Color.White));
+        header.Controls.Add(LabelAt("STANDALONE MCP  /  WINDOWS", 1010, 42, 315, 26, 10, Color.White));
         Controls.Add(header);
 
         Controls.Add(LabelAt("Drawing-to-inventory pipeline", 30, 130, 950, 37, 22, ink));
-        Controls.Add(LabelAt("Synthetic control project Â· REV A Â· DXF + PDF Â· source-preserving extraction", 33, 175, 1100, 28, 11, Color.DimGray));
+        Controls.Add(LabelAt("Synthetic control project / REV A / DXF + PDF / source-preserving extraction", 33, 175, 1100, 28, 11, Color.DimGray));
         string[] names = { "01   DISCOVER", "02   EXTRACT", "03   INVENTORY", "04   EXPORT" };
         for (int index = 0; index < names.Length; index++)
         {
@@ -147,7 +147,7 @@ internal sealed class DrawingReview : Form
     {
         var panel = new Panel { Location = new Point(x, 292), Size = new Size(310, 78), BackColor = Color.White };
         panel.Controls.Add(LabelAt(title, 16, 10, 280, 20, 9, Color.DimGray));
-        value.Text = "â€”";
+        value.Text = "-";
         value.Location = new Point(14, 32);
         value.Size = new Size(280, 40);
         value.Font = new Font("Segoe UI", 22, FontStyle.Bold);
@@ -183,9 +183,9 @@ internal sealed class DrawingReview : Form
         Refresh();
         if (captureDirectory == null) return;
         Directory.CreateDirectory(captureDirectory);
-        using (var bitmap = new Bitmap(ClientSize.Width, ClientSize.Height))
+        using (var bitmap = new Bitmap(Width, Height))
         {
-            DrawToBitmap(bitmap, new Rectangle(Point.Empty, ClientSize));
+            DrawToBitmap(bitmap, new Rectangle(Point.Empty, Size));
             bitmap.Save(Path.Combine(captureDirectory, "stage-" + stage + ".png"));
         }
     }
@@ -204,6 +204,14 @@ internal sealed class DrawingReview : Form
         run.Enabled = false;
         devices.Rows.Clear();
         log.Clear();
+        fileCount.Text = deviceCount.Text = ioCount.Text = verification.Text = "-";
+        verification.ForeColor = ink;
+        hash.Text = "Provenance includes drawing hashes, sheet references and source object handles.";
+        foreach (var stage in stages)
+        {
+            stage.BackColor = Color.FromArgb(227, 233, 241);
+            stage.ForeColor = ink;
+        }
         try
         {
             SaveFrame(0);
@@ -222,7 +230,7 @@ internal sealed class DrawingReview : Form
             var records = await Invoke("electrical-show", Convert.ToString(project["project_id"]), "--collection", "devices");
             foreach (Dictionary<string, object> device in (IEnumerable)records["items"])
             {
-                var fields = (Dictionary<string, object>)device["fields"];
+                var fields = device;
                 var source = (Dictionary<string, object>)((IList)device["sources"])[0];
                 object handle;
                 source.TryGetValue("object_handle", out handle);
